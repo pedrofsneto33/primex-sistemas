@@ -1,0 +1,88 @@
+/**
+ * Produtos próprios da Primex Sistemas.
+ * Preços exibidos são apenas os já decididos comercialmente.
+ * Ofertas sem preço aprovado entram sem valor, com chamada para conversa.
+ */
+export interface Product {
+  id: string
+  title: string
+  audience: string
+  description: string
+  features: string[]
+  price?: string
+  ctaLabel: string
+  ctaHref: string
+  external?: boolean
+  icon: string
+}
+
+export const products: Product[] = [
+  {
+    id: "primex-credores",
+    title: "PrimeX Credores",
+    audience: "Para quem empresta dinheiro e cobra no caderno ou na planilha",
+    description:
+      "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para o WhatsApp. Funciona no celular e no computador.",
+    features: [
+      "Quem vence hoje e quem está atrasado, numa tela só",
+      "Parcelas com juros, multa e mora calculados",
+      "Pix copia-e-cola com o valor da parcela",
+      "Comprovantes, recibo em PDF e backup dos dados",
+    ],
+    price: "Teste grátis por 7 dias, sem cartão · R$ 497 único para os 10 primeiros ou R$ 49/mês",
+    ctaLabel: "Conhecer e testar grátis",
+    ctaHref: "https://credores.primexsistemas.com",
+    external: true,
+    icon: "Wallet",
+  },
+  {
+    id: "eternityos",
+    title: "EternityOS",
+    audience: "Para funerárias e planos assistenciais",
+    description:
+      "Gestão completa da funerária: associados e contratos, cobrança na conta da própria empresa, fila de inadimplência, ordens de serviço e operação do dia a dia num sistema só.",
+    features: [
+      "Cobrança por Pix, boleto e carnê na conta da funerária",
+      "Fila de inadimplência com mensagem pronta para o WhatsApp",
+      "Contratos, dependentes e carteirinha com QR Code",
+      "Ordens de serviço, capela, estoque e financeiro",
+    ],
+    price: "Preço fundador: R$ 197/mês para as 5 primeiras funerárias",
+    ctaLabel: "Conhecer o EternityOS",
+    ctaHref: "https://eternityos.primexsistemas.com/landing",
+    external: true,
+    icon: "HeartHandshake",
+  },
+  {
+    id: "presenca-local",
+    title: "Presença Local PrimeX",
+    audience: "Para negócio local que quer ser encontrado no Google",
+    description:
+      "Perfil da empresa no Google organizado, página profissional com botão de WhatsApp e serviços ou catálogo apresentados de forma clara para o cliente chamar.",
+    features: [
+      "Perfil no Google completo e conferido",
+      "Página profissional com botão direto para o WhatsApp",
+      "Serviços, horários e fotos organizados",
+      "Diagnóstico gratuito do perfil atual",
+    ],
+    ctaLabel: "Pedir diagnóstico gratuito",
+    ctaHref: "/contato",
+    icon: "MapPin",
+  },
+  {
+    id: "crm-prospeccao",
+    title: "CRM e Automação de Prospecção",
+    audience: "Para quem vende para empresas e perde o controle das abordagens",
+    description:
+      "Funil de prospecção com fila do dia, follow-up automático, histórico de cada negócio e mensagem de abordagem pronta. A oferta certa para cada perfil de cliente, sem ofertar o produto errado.",
+    features: [
+      "Novos prospectos qualificados entrando todo dia",
+      "Fila do dia com follow-ups e prioridades",
+      "Classificação da melhor oferta por setor",
+      "Mensagem pronta para o WhatsApp, envio no seu controle",
+    ],
+    ctaLabel: "Conversar sobre o CRM",
+    ctaHref: "/contato",
+    icon: "TrendingUp",
+  },
+]

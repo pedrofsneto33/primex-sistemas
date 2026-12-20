@@ -1,10 +1,26 @@
 import type { Solution } from "@/types"
+import { products } from "@/data/products"
 
 /**
- * Soluções detalhadas da Primex Sistemas
- * Usada na página /solucoes com descrições completas
+ * Soluções da Primex Sistemas: produtos próprios primeiro,
+ * depois serviços sob medida. Preço só quando já decidido.
  */
+const productSolutions: Solution[] = products.map((product) => ({
+  id: `produto-${product.id}`,
+  title: product.title,
+  description: `${product.audience}. ${product.description}`,
+  category: "produtos",
+  features: product.features,
+  icon: product.icon,
+  slug: product.id,
+  price: product.price,
+  ctaLabel: product.ctaLabel,
+  ctaHref: product.ctaHref,
+  external: product.external,
+}))
+
 export const solutions: Solution[] = [
+  ...productSolutions,
   {
     id: "solutions-web",
     title: "Desenvolvimento Web",

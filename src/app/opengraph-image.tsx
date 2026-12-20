@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Primex Sistemas — Soluções Inteligentes"
+export const alt = "PrimeX Sistemas — Teresina, CNPJ e 10 anos de tecnologia"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 

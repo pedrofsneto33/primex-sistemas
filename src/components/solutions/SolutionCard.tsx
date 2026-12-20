@@ -3,7 +3,7 @@
 import Link from "next/link"
 import {
   Globe, Smartphone, Settings, Brain, Shield, Wallet, HeartHandshake,
-  MapPin, TrendingUp, Shield, Check, ArrowRight, type LucideIcon,
+  MapPin, TrendingUp, Check, ArrowRight, type LucideIcon,
 } from "lucide-react"
 import { motion } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"

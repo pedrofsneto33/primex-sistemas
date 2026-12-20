@@ -27,7 +27,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
             <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium">
               <Sparkles className="w-4 h-4" />
-              Soluções Inteligentes
+              Teresina · CNPJ · 10 anos de tecnologia
             </span>
           </motion.div>
           <motion.h1
@@ -40,8 +40,7 @@ export default function Home() {
             className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto mb-10"
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Produtos próprios e sistemas sob medida para cobrar melhor,
-            gerir com controle e vender todos os dias.
+            Somos de Teresina e fazemos sistemas para quem cobra, vende e atende pelo WhatsApp: credores, funerárias e negócios locais. Sem promessa milagrosa — produto pronto, preço na página e suporte de verdade.
           </motion.p>
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center"

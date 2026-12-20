@@ -42,7 +42,7 @@ export default function FaqSection() {
             transition={{ delay: 0.2 }}
             className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
           >
-            Respostas para as principais dúvidas sobre nossos serviços
+            Preço, prazo e suporte — direto, sem letra miúda
           </motion.p>
         </div>
 

@@ -23,9 +23,9 @@ export const solutions: Solution[] = [
   ...productSolutions,
   {
     id: "solutions-web",
-    title: "Desenvolvimento Web",
+    title: "Sites e páginas que vendem",
     description:
-      "Criamos aplicações web modernas, rápidas e escaláveis. Do site institucional ao dashboard complexo, entregamos experiências digitais completas.",
+      "Página profissional com botão de WhatsApp, serviços e preços claros. É o mesmo trabalho da Presença Local: o cliente encontra, entende e chama.",
     category: "web",
     features: [
       "Aplicações React/Next.js",
@@ -40,9 +40,9 @@ export const solutions: Solution[] = [
   },
   {
     id: "solutions-mobile",
-    title: "Apps Mobile",
+    title: "Sistema no celular, sem loja de aplicativo",
     description:
-      "Desenvolvimento nativo e multiplataforma para iOS e Android. Aplicativos intuitivos que engajam usuários e geram resultados.",
+      "Sistema que abre no navegador do celular e instala como aplicativo, no Android e no iPhone. Sem custo de loja e sem esperar aprovação para atualizar.",
     category: "mobile",
     features: [
       "Apps nativos (Swift/Kotlin)",
@@ -57,9 +57,9 @@ export const solutions: Solution[] = [
   },
   {
     id: "solutions-sistemas",
-    title: "Sistemas Sob Medida",
+    title: "Sistema sob medida para a sua operação",
     description:
-      "Sistemas corporativos integrados que automatizam processos e gerenciam operações. ERP, CRM e soluções customizadas para cada necessidade.",
+      "Quando o produto pronto não resolve: controle de clientes, cobrança, estoque ou agenda do jeito que a sua empresa já trabalha — sem obrigar a equipe a mudar tudo.",
     category: "sistemas",
     features: [
       "ERP (Enterprise Resource Planning)",
@@ -74,9 +74,9 @@ export const solutions: Solution[] = [
   },
   {
     id: "solutions-ia",
-    title: "IA e Automação",
+    title: "Automação do trabalho repetitivo",
     description:
-      "Soluções inteligentes que utilizam machine learning, processamento de linguagem natural e automação para transformar operações em resultados.",
+      "Fila do dia, lembrete de vencimento, mensagem pronta e relatório automático. A automação prepara; quem envia e decide é você.",
     category: "ia",
     features: [
       "Chatbots e assistentes virtuais",

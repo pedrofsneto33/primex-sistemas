@@ -32,7 +32,7 @@ export default function CtaSection() {
               transition={{ delay: 0.1 }}
               className="inline-block px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/10 text-primex-green text-sm font-medium"
             >
-              Vamos começar?
+              Fala com a gente
             </motion.span>
 
             <motion.h2
@@ -42,9 +42,9 @@ export default function CtaSection() {
               transition={{ delay: 0.2 }}
               className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primex-white mb-6 leading-tight"
             >
-              Pronto para transformar
+              Quer sair do caderno
               <br />
-              <span className="text-primex-green">o seu negócio?</span>
+              <span className="text-primex-green">e da planilha?</span>
             </motion.h2>
 
             <motion.p
@@ -54,8 +54,7 @@ export default function CtaSection() {
               transition={{ delay: 0.3 }}
               className="text-primex-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10"
             >
-              Fale com nossa equipe e descubra como a Primex Sistemas
-              pode acelerar os resultados da sua empresa.
+              Chama no WhatsApp e conta como você cobra, vende ou atende hoje. A gente responde com o produto certo para o seu caso — ou diz, com franqueza, se não é para você.
             </motion.p>
 
             <motion.div
@@ -71,7 +70,7 @@ export default function CtaSection() {
                 className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold h-14 px-8 text-base"
               >
                 <Link href="/contato">
-                  Iniciar Projeto
+                  Pedir diagnóstico
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>

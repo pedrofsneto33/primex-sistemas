@@ -7,26 +7,26 @@ import type { LucideIcon } from "lucide-react"
 const steps: { number: string; title: string; description: string; icon: LucideIcon }[] = [
   {
     number: "01",
-    title: "Descoberta",
-    description: "Entendemos seu negócio, desafios e objetivos para desenhar a solução ideal.",
+    title: "Conversa e diagnóstico",
+    description: "Você mostra como trabalha hoje — caderno, planilha ou sistema antigo. A gente aponta o que dá para resolver com produto pronto e o que precisa ser sob medida.",
     icon: Search,
   },
   {
     number: "02",
-    title: "Design",
-    description: "Criamos protótipos e definimos a experiência do usuário com foco em resultado.",
+    title: "Proposta com preço fechado",
+    description: "Escopo, prazo e valor por escrito antes de começar. Sem surpresa no meio do caminho.",
     icon: Pencil,
   },
   {
     number: "03",
-    title: "Desenvolvimento",
-    description: "Codificamos com as melhores tecnologias, testes automatizados e padrões de qualidade.",
+    title: "Construção e teste",
+    description: "Desenvolvemos em etapas curtas, com teste antes de publicar — inclusive tentando quebrar o que foi feito.",
     icon: Code2,
   },
   {
     number: "04",
-    title: "Entrega & Suporte",
-    description: "Publicamos, monitoramos e evoluímos continuamente junto com o seu negócio.",
+    title: "Entrega e suporte",
+    description: "Publicamos, ensinamos a usar e seguimos no suporte pelo WhatsApp, de segunda a sexta à tarde.",
     icon: Rocket,
   },
 ]
@@ -62,7 +62,7 @@ export default function ProcessSection() {
             transition={{ delay: 0.2 }}
             className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
           >
-            Um método claro e comprovado em cada projeto
+            Sem enrolação: diagnóstico, preço fechado, entrega e suporte
           </motion.p>
         </div>
 

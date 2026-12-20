@@ -33,8 +33,7 @@ export function Footer() {
           <div className="space-y-4">
             <Logo size={40} />
             <p className="text-primex-gray-300 text-sm leading-relaxed mt-2">
-              <span className="text-primex-green font-semibold">Soluções Inteligentes</span>{" "}
-              para transformar seu negócio.
+              <span className="text-primex-green font-semibold">Empresa de Teresina</span>, com CNPJ e 10 anos no mercado de tecnologia.
             </p>
           </div>
           <div className="space-y-3">

@@ -53,7 +53,7 @@ export default function ServicesSection() {
             transition={{ delay: 0.2 }}
             className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
           >
-            Soluções completas para transformar seu negócio digitalmente
+            Além dos produtos prontos, fazemos sob medida quando o problema não cabe num sistema de prateleira
           </motion.p>
         </div>
 

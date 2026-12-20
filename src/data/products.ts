@@ -87,4 +87,39 @@ export const products: Product[] = [
     ctaHref: "/contato",
     icon: "TrendingUp",
   },
+  {
+    id: "atendimento-whatsapp",
+    title: "PrimeX Atendimento WhatsApp",
+    audience: "Para loja, clínica e oficina que atende e orça pelo WhatsApp",
+    description:
+      "Atendimento organizado na API oficial da Meta: caixa compartilhada, funil de conversa, respostas prontas e histórico de cada cliente. Sem robô não oficial e sem risco de banir o número da empresa.",
+    features: [
+      "Número oficial da empresa, com vários atendentes",
+      "Funil: novo contato, orçamento, fechado e retorno",
+      "Respostas prontas e histórico de cada conversa",
+      "Quem envia e decide é a sua equipe; nada de envio automático escondido",
+      "Comparação honesta: montar atendimento com IA no mercado custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado",
+    ],
+    price: "Para os 10 primeiros: R$ 997 de implantação + R$ 197/mês · Depois: R$ 1.497 + R$ 297/mês · Custos de conversa/template da Meta são do cliente, cobrados pela Meta à parte",
+    ctaLabel: "Conversar sobre o atendimento",
+    ctaHref: "/contato",
+    icon: "MessageCircle",
+  },
+  {
+    id: "agenda-online",
+    title: "Agenda Online com Lembrete",
+    audience: "Para salão, barbearia, clínica e quem vive de horário marcado",
+    description:
+      "O cliente marca sozinho pelo celular, escolhe serviço e horário livre, e recebe lembrete para faltar menos. Você para de responder mensagem o dia todo só para agendar.",
+    features: [
+      "Página de agendamento com serviços e horários",
+      "Lembrete de confirmação para reduzir falta",
+      "Agenda do dia numa tela, no celular e no computador",
+      "Histórico do cliente e retorno programado",
+    ],
+    price: "Para os 10 primeiros: R$ 497 de implantação + R$ 97/mês · Depois: R$ 797 + R$ 147/mês · Lembrete por WhatsApp oficial tem custo de conversa/template da Meta à parte, do cliente",
+    ctaLabel: "Conversar sobre a agenda",
+    ctaHref: "/contato",
+    icon: "CalendarCheck",
+  },
 ]

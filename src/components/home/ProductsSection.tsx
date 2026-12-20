@@ -6,6 +6,8 @@ import {
   HeartHandshake,
   MapPin,
   TrendingUp,
+  MessageCircle,
+  CalendarCheck,
   Check,
   ArrowRight,
   type LucideIcon,
@@ -19,6 +21,8 @@ const iconMap: Record<string, LucideIcon> = {
   HeartHandshake,
   MapPin,
   TrendingUp,
+  MessageCircle,
+  CalendarCheck,
 }
 
 export default function ProductsSection() {

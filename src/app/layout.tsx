@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://primexsistemas.com"),
   title: "Primex Sistemas — Soluções Inteligentes",
   description:
-    "Desenvolvimento de softwares e soluções inteligentes para transformar seu negócio. Soluções em web, mobile, sistemas sob medida e IA.",
+    "PrimeX Credores, EternityOS, Presença Local PrimeX, CRM de prospecção e sistemas sob medida para transformar seu negócio.",
   keywords: [
     "desenvolvimento de software",
     "soluções inteligentes",
@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     "sistemas sob medida",
     "IA",
     "automação",
+    "PrimeX Credores",
+    "EternityOS",
+    "presença local",
+    "CRM",
+    "prospecção",
   ],
   authors: [{ name: "Primex Sistemas" }],
   creator: "Primex Sistemas",
@@ -45,11 +50,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://primexsistemas.com.br",
+    url: "https://primexsistemas.com",
     siteName: "Primex Sistemas Ltda",
     title: "Primex Sistemas — Soluções Inteligentes",
     description:
-      "Desenvolvimento de softwares e soluções inteligentes para transformar seu negócio.",
+      "Produtos próprios e sistemas sob medida para cobrar melhor, gerir com controle e vender todos os dias.",
     images: [
       {
         url: "/opengraph-image",
@@ -63,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Primex Sistemas — Soluções Inteligentes",
     description:
-      "Desenvolvimento de softwares e soluções inteligentes para transformar seu negócio.",
+      "Produtos próprios e sistemas sob medida para cobrar melhor, gerir com controle e vender todos os dias.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -129,15 +134,13 @@ export default function RootLayout({
               url: "https://primexsistemas.com",
               logo: "https://primexsistemas.com/brand/logo-horizontal-verde-preto.svg",
               description:
-                "Empresa de desenvolvimento de software e soluções inteligentes com sede em Teresina (PI), atendendo todo o Brasil.",
+                "Empresa de desenvolvimento de software e soluções inteligentes, atendendo todo o Brasil. Produtos: PrimeX Credores, EternityOS, Presença Local PrimeX e CRM de prospecção.",
               email: "pedrofsneto33@gmail.com",
               telephone: "+55-86-98811-7925",
               taxID: "55.536.885/0001-30",
               foundingDate: "2018",
               address: {
                 "@type": "PostalAddress",
-                addressLocality: "Teresina",
-                addressRegion: "PI",
                 addressCountry: "BR",
               },
               areaServed: {
@@ -175,8 +178,6 @@ export default function RootLayout({
               priceRange: "$$",
               address: {
                 "@type": "PostalAddress",
-                addressLocality: "Teresina",
-                addressRegion: "PI",
                 addressCountry: "BR",
               },
               geo: {

@@ -1,25 +1,15 @@
 // Tipos globais do projeto Primex Sistemas
 
-/**
- * Categoria de solução ou case
- * Define o tipo de serviço oferecido
- */
-export type Category = "web" | "mobile" | "sistemas" | "ia"
+export type Category = "produtos" | "web" | "mobile" | "sistemas" | "ia"
 
-/**
- * Serviço oferecido pela Primex
- */
 export interface Service {
   id: string
   title: string
   description: string
-  icon: string // nome do ícone lucide-react
+  icon: string
   slug: string
 }
 
-/**
- * Solução detalhada (página /solucoes)
- */
 export interface Solution {
   id: string
   title: string
@@ -28,33 +18,31 @@ export interface Solution {
   features: string[]
   icon: string
   slug: string
+  price?: string
+  ctaLabel?: string
+  ctaHref?: string
+  external?: boolean
 }
 
-/**
- * Case de portfólio (página /cases)
- */
 export interface Case {
   id: string
   title: string
   client: string
   description: string
   category: Category
-  image: string // URL da imagem ou caminho local
+  image: string
   technologies: string[]
   result: string
   slug: string
-  video?: string // caminho do vídeo de demonstração
-  gallery?: string[] // array de imagens da galeria
+  video?: string
+  gallery?: string[]
 }
 
-/**
- * Membro da equipe (página /sobre)
- */
 export interface TeamMember {
   id: string
   name: string
   role: string
-  image: string // URL da imagem ou caminho local
+  image: string
   bio?: string
   social?: {
     linkedin?: string
@@ -66,21 +54,15 @@ export interface TeamMember {
   }
 }
 
-/**
- * Depoimento de prova social (página Home)
- */
 export interface Testimonial {
   id: string
   name: string
   company: string
   role: string
   content: string
-  rating: number // 1-5 estrelas
+  rating: number
 }
 
-/**
- * Valor da empresa (página /sobre)
- */
 export interface Value {
   id: string
   title: string

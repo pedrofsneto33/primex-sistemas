@@ -1,40 +1,35 @@
 "use client"
 
-import { Globe, Smartphone, Settings, Brain, Shield, Check } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import Link from "next/link"
+import {
+  Globe, Smartphone, Settings, Brain, Shield, Wallet, HeartHandshake,
+  MapPin, TrendingUp, Shield, Check, ArrowRight, type LucideIcon,
+} from "lucide-react"
 import { motion } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Solution } from "@/types"
 
-interface SolutionCardProps {
-  solution: Solution
-  index: number
-}
-
 const iconMap: Record<string, LucideIcon> = {
-  Globe,
-  Smartphone,
-  Settings,
-  Brain,
-  Shield,
+  Globe, Smartphone, Settings, Brain, Shield, Wallet, HeartHandshake, MapPin, TrendingUp,
 }
 
 const categoryMap: Record<string, string> = {
+  produtos: "Produto Primex",
   web: "Web",
   mobile: "Mobile",
   sistemas: "Sistemas",
   ia: "IA & Automação",
 }
 
-export function SolutionCard({ solution, index }: SolutionCardProps) {
+export function SolutionCard({ solution, index }: { solution: Solution; index: number }) {
   const IconComponent = iconMap[solution.icon] || Globe
-
   return (
     <motion.div
+      id={solution.slug}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="h-full"
+      className="h-full scroll-mt-24"
     >
       <Card className="h-full bg-primex-dark border-primex-gray-800 hover:border-primex-green transition-all duration-300 flex flex-col justify-between group">
         <CardHeader>
@@ -51,17 +46,28 @@ export function SolutionCard({ solution, index }: SolutionCardProps) {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 flex-1 flex flex-col justify-between">
-          <p className="text-primex-gray-300 text-sm leading-relaxed">
-            {solution.description}
-          </p>
+          <p className="text-primex-gray-300 text-sm leading-relaxed">{solution.description}</p>
           <div className="space-y-2 pt-4 border-t border-primex-gray-800">
-            {solution.features.map((feature, i) => (
-              <div key={i} className="flex items-center gap-2 text-xs text-primex-gray-300">
+            {solution.features.map((feature) => (
+              <div key={feature} className="flex items-center gap-2 text-xs text-primex-gray-300">
                 <Check className="w-4 h-4 text-primex-green shrink-0" />
                 <span>{feature}</span>
               </div>
             ))}
           </div>
+          {solution.price && (
+            <p className="text-primex-white text-sm font-semibold">{solution.price}</p>
+          )}
+          {solution.ctaHref && solution.ctaLabel && (
+            <Link
+              href={solution.ctaHref}
+              {...(solution.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex items-center gap-2 text-primex-green text-sm font-medium hover:gap-3 transition-all"
+            >
+              {solution.ctaLabel}
+              <ArrowRight size={16} />
+            </Link>
+          )}
         </CardContent>
       </Card>
     </motion.div>

@@ -11,7 +11,7 @@ import ProcessSection from "@/components/home/ProcessSection"
 import FaqSection from "@/components/home/FaqSection"
 import CtaSection from "@/components/home/CtaSection"
 
-const Hero3D = dynamic(() => import("@/components/home/HeroBackground"), {
+const Hero3D = dynamic(() => import("@/components/home/Hero3D"), {
   ssr: false,
   loading: () => (
     <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primex-black via-primex-dark to-primex-black" />

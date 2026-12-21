@@ -140,10 +140,10 @@ export const products: Product[] = [
       "Android: baixe o APK direto. iPhone: instale pela tela inicial do Safari",
     ],
     ctaLabel: "Abrir o PrimeX Ata",
-    ctaHref: "https://primex-ata.pedrofsneto33.workers.dev/app",
+    ctaHref: "https://ata.primexsistemas.com/app",
     external: true,
     secondaryCtaLabel: "Baixar o aplicativo Android (APK)",
-    secondaryCtaHref: "https://primex-ata.pedrofsneto33.workers.dev/PrimeX-Ata.apk",
+    secondaryCtaHref: "https://ata.primexsistemas.com/PrimeX-Ata.apk",
     icon: "Mic",
   },
 ]

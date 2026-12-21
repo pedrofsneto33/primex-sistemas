@@ -123,7 +123,7 @@ export const products: Product[] = [
     ctaLabel: "Conversar sobre a agenda",
     ctaHref: "/contato",
     icon: "CalendarCheck",
-  },,
+  },
   {
     id: "primex-ata",
     title: "PrimeX Ata",

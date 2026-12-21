@@ -17,6 +17,8 @@ const productSolutions: Solution[] = products.map((product) => ({
   ctaLabel: product.ctaLabel,
   ctaHref: product.ctaHref,
   external: product.external,
+  secondaryCtaLabel: product.secondaryCtaLabel,
+  secondaryCtaHref: product.secondaryCtaHref,
 }))
 
 export const solutions: Solution[] = [

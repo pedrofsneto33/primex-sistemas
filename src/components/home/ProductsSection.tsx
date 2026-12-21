@@ -8,6 +8,8 @@ import {
   TrendingUp,
   MessageCircle,
   CalendarCheck,
+  Mic,
+  Download,
   Check,
   ArrowRight,
   type LucideIcon,
@@ -23,6 +25,7 @@ const iconMap: Record<string, LucideIcon> = {
   TrendingUp,
   MessageCircle,
   CalendarCheck,
+  Mic,
 }
 
 export default function ProductsSection() {
@@ -103,7 +106,7 @@ export default function ProductsSection() {
                         {product.price}
                       </p>
                     )}
-                    <div className="mt-auto">
+                    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
                       <Link
                         href={product.ctaHref}
                         {...(product.external
@@ -114,6 +117,15 @@ export default function ProductsSection() {
                         {product.ctaLabel}
                         <ArrowRight size={16} />
                       </Link>
+                      {product.secondaryCtaHref && product.secondaryCtaLabel && (
+                        <a
+                          href={product.secondaryCtaHref}
+                          className="inline-flex items-center gap-2 rounded-full border border-primex-green/50 px-4 py-2 text-sm font-semibold text-primex-green hover:bg-primex-green/10 transition-colors"
+                        >
+                          <Download size={16} />
+                          {product.secondaryCtaLabel}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </Card>

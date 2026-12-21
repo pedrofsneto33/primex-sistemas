@@ -3,14 +3,14 @@
 import Link from "next/link"
 import {
   Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake,
-  MapPin, TrendingUp, MessageCircle, CalendarCheck, Check, ArrowRight, type LucideIcon,
+  MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic, Download, Check, ArrowRight, type LucideIcon,
 } from "lucide-react"
 import { motion } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Solution } from "@/types"
 
 const iconMap: Record<string, LucideIcon> = {
-  Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake, MapPin, TrendingUp, MessageCircle, CalendarCheck,
+  Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake, MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic,
 }
 
 const categoryMap: Record<string, string> = {
@@ -67,6 +67,15 @@ export function SolutionCard({ solution, index }: { solution: Solution; index: n
               {solution.ctaLabel}
               <ArrowRight size={16} />
             </Link>
+          )}
+          {solution.secondaryCtaHref && solution.secondaryCtaLabel && (
+            <a
+              href={solution.secondaryCtaHref}
+              className="inline-flex items-center gap-2 rounded-full border border-primex-green/50 px-4 py-2 text-sm font-semibold text-primex-green hover:bg-primex-green/10 transition-colors"
+            >
+              <Download size={16} />
+              {solution.secondaryCtaLabel}
+            </a>
           )}
         </CardContent>
       </Card>

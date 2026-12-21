@@ -22,6 +22,8 @@ export interface Solution {
   ctaLabel?: string
   ctaHref?: string
   external?: boolean
+  secondaryCtaLabel?: string
+  secondaryCtaHref?: string
 }
 
 export interface Case {

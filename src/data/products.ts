@@ -13,6 +13,8 @@ export interface Product {
   ctaLabel: string
   ctaHref: string
   external?: boolean
+  secondaryCtaLabel?: string
+  secondaryCtaHref?: string
   icon: string
 }
 
@@ -121,5 +123,27 @@ export const products: Product[] = [
     ctaLabel: "Conversar sobre a agenda",
     ctaHref: "/contato",
     icon: "CalendarCheck",
+  },,
+  {
+    id: "primex-ata",
+    title: "PrimeX Ata",
+    audience: "Para advogado, contador, consultor e quem faz reunião toda semana",
+    description:
+      "Você deixa o celular ou o computador gravando a reunião que já está acontecendo — presencial, no Meet, Zoom ou WhatsApp — e ele transcreve e monta a ata com decisões, tarefas, responsáveis e prazos. Sem robô entrando na sala e sem mandar a reunião para servidor de terceiros.",
+    features: [
+      "Grava pelo microfone ou pelo áudio compartilhado da chamada no computador",
+      "Transcrição no próprio aparelho e ata pronta para conferir",
+      "Decisões, tarefas com responsável e prazo, separados automaticamente",
+      "Exporta em PDF, Word e mensagem pronta para o WhatsApp",
+      "Tradutor da ata em português, inglês e espanhol",
+      "Funciona sem conta; cadastro opcional sincroniza celular e computador",
+      "Android: baixe o APK direto. iPhone: instale pela tela inicial do Safari",
+    ],
+    ctaLabel: "Abrir o PrimeX Ata",
+    ctaHref: "https://primex-ata.pedrofsneto33.workers.dev/app",
+    external: true,
+    secondaryCtaLabel: "Baixar o aplicativo Android (APK)",
+    secondaryCtaHref: "https://primex-ata.pedrofsneto33.workers.dev/PrimeX-Ata.apk",
+    icon: "Mic",
   },
 ]

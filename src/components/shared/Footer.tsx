@@ -17,6 +17,10 @@ const produtos = [
   { href: "https://eternityos.primexsistemas.com/landing", label: "EternityOS", external: true },
   { href: "/solucoes#presenca-local", label: "Presença Local PrimeX", external: false },
   { href: "/solucoes#crm-prospeccao", label: "CRM e Automação de Prospecção", external: false },
+  { href: "/solucoes#atendimento-whatsapp", label: "PrimeX Atendimento WhatsApp", external: false },
+  { href: "/solucoes#agenda-online", label: "Agenda Online com Lembrete", external: false },
+  { href: "https://primex-ata.pedrofsneto33.workers.dev/app", label: "PrimeX Ata", external: true },
+  { href: "https://primex-ata.pedrofsneto33.workers.dev/PrimeX-Ata.apk", label: "Baixar PrimeX Ata (Android)", external: true },
 ]
 
 const contactInfo = [

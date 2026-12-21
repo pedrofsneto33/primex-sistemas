@@ -60,17 +60,19 @@ export const products: Product[] = [
     title: "Presença Local PrimeX",
     audience: "Para negócio local que quer ser encontrado no Google",
     description:
-      "Perfil da empresa no Google organizado, página profissional com botão de WhatsApp e serviços ou catálogo apresentados de forma clara para o cliente chamar.",
+      "Organizamos as informações da empresa no Google e criamos página profissional com botão de WhatsApp, serviços, catálogo ou agenda conforme o negócio. E, se precisar, criamos sistema sob medida para gestão, atendimentos e rotina da empresa.",
     features: [
-      "Perfil no Google completo e conferido",
+      "Informações da empresa no Google completas e conferidas",
       "Página profissional com botão direto para o WhatsApp",
       "Serviços, horários e fotos organizados",
-      "Diagnóstico gratuito do perfil atual",
+      "Mostramos de graça como vocês aparecem na internet hoje",
       "Comparação honesta: no mercado local, só o perfil no Google costuma custar R$ 297–450, uma landing page R$ 900–2.500 e a gestão R$ 250–500/mês. Aqui vem tudo junto, sem promessa de resultado, ranking ou vendas",
     ],
     price: "Para os 10 primeiros negócios: R$ 497 de implantação + R$ 97/mês · Depois: R$ 797 + R$ 147/mês",
-    ctaLabel: "Pedir diagnóstico gratuito",
+    ctaLabel: "Pedir avaliação gratuita",
     ctaHref: "/contato",
+    secondaryCtaLabel: "Ver página modelo",
+    secondaryCtaHref: "https://presenca.primexsistemas.com/modelo",
     icon: "MapPin",
   },
   {

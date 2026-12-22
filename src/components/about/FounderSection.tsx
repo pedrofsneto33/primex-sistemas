@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Code2, User } from "lucide-react"
+import { Mail, User } from "lucide-react"
 import { site } from "@/data/site"
 
 export function FounderSection() {
@@ -34,13 +34,11 @@ export function FounderSection() {
               Cada projeto da Primex passa pelas mãos dele.
             </p>
             <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${site.email}`}
               className="inline-flex items-center gap-2 text-sm text-primex-gray-300 hover:text-primex-green transition-colors"
             >
-              <Code2 className="w-4 h-4" />
-              GitHub
+              <Mail className="w-4 h-4" />
+              {site.email}
             </a>
           </div>
         </motion.div>

@@ -12,7 +12,6 @@ export const site = {
   phoneDisplay: "(86) 98811-7925",
   phoneTel: "+5586988117925",
   whatsappNumber: "5586988117925",
-  github: "https://github.com/pedrofsneto33",
 } as const
 
 export const whatsappLink = (message: string) =>

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Code2, Mail, Phone, MapPin } from "lucide-react"
+import { Mail, Phone, MapPin } from "lucide-react"
 import { Logo } from "@/components/shared/Logo"
 import { site } from "@/data/site"
 
@@ -77,14 +77,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="pt-4 border-t border-primex-gray-800">
-              <p className="text-primex-gray-300 text-xs mb-3 uppercase tracking-wider">Redes Sociais</p>
-              <div className="flex gap-3">
-                <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                  className="p-2 rounded-lg bg-primex-gray-900 text-primex-gray-300 hover:text-primex-green hover:bg-primex-gray-800 transition-colors">
-                  <Code2 size={18} />
-                </a>
-              </div>
             </div>
           </div>
         </div>

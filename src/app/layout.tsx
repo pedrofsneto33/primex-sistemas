@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org", "@type": "Organization", name: site.name, legalName: site.legalName,
   url: site.url, email: site.email, telephone: site.phoneTel,
-  address: { "@type": "PostalAddress", addressCountry: "BR" }, sameAs: [site.github],
+  address: { "@type": "PostalAddress", addressCountry: "BR" },
 }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

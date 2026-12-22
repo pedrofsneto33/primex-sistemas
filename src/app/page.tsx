@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import dynamic from "next/dynamic"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 // Bola 3D: chunk próprio, montada só depois que a página pinta e o navegador
@@ -29,10 +29,10 @@ function HeroPlaceholder() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 overflow-hidden bg-gradient-to-br from-primex-black via-primex-dark to-primex-black"
+      className="absolute inset-0 overflow-hidden bg-gradient-to-br from-primex-black via-primex-dark to-primex-black"
     >
       <div
-        className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 animate-pulse"
+        className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 animate-pulse"
         style={{
           background:
             "radial-gradient(circle at 35% 35%, #69F0AE 0%, #00C853 45%, #0A0A0A 78%)",
@@ -67,43 +67,60 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {showHero3D ? <Hero3D /> : <HeroPlaceholder />}
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <div>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium">
-              <Sparkles className="w-4 h-4" />
-              Teresina · CNPJ · 10 anos de tecnologia
-            </span>
-          </div>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primex-white mb-6 tracking-tight">
-            PRIMEX <span className="text-primex-green">SISTEMAS</span>
-          </h1>
-          <p className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto mb-10">
-            Somos de Teresina e fazemos sistemas para quem cobra, vende e atende pelo WhatsApp: credores, funerárias, barbearias, lojas e negócios locais. Sem promessa milagrosa — produto pronto, preço na página e suporte de verdade.
+      <section className="relative flex min-h-screen items-center overflow-hidden">
+        {/* Bola giratória deslocada para a direita: assinatura da marca,
+            sem ficar atrás do texto como papel de parede genérico */}
+        <div className="absolute inset-y-0 right-0 w-full opacity-45 sm:opacity-60 lg:w-[58%] lg:opacity-100">
+          {showHero3D ? <Hero3D /> : <HeroPlaceholder />}
+        </div>
+        <div className="container relative z-10 mx-auto px-6 pb-40 pt-28 lg:pb-48">
+          <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-primex-green">
+            <span className="inline-block h-px w-10 bg-primex-green" />
+            Teresina · CNPJ 55.536.885/0001-30 · 10 anos de tecnologia
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold">
+          <h1 className="max-w-3xl font-display text-[13vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-8xl">
+            Cobrar, agendar
+            <br />
+            e vender<span className="text-primex-green">.</span>
+            <br />
+            <span className="text-primex-gray-500">Sem caderno.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-primex-gray-100 md:text-xl">
+            Nove sistemas prontos para quem empresta, funerária, barbearia,
+            loja e negócio local. Preço publicado na página, teste antes de
+            pagar onde está escrito, e suporte seg–sex à tarde com gente de
+            verdade.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="min-h-14 rounded-none bg-primex-green px-8 text-base font-bold text-primex-black hover:bg-primex-green-hover">
               <Link href="/#produtos">
-                Ver Produtos
-                <ArrowRight className="ml-2 w-4 h-4" />
+                Ver os 9 produtos e preços
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primex-gray-700 text-primex-white hover:bg-primex-gray-900">
-              <Link href="/contato">Fale Conosco</Link>
+            <Button asChild size="lg" variant="outline" className="min-h-14 rounded-none border-primex-gray-700 px-8 text-base font-semibold text-primex-white hover:bg-primex-gray-900">
+              <Link href="/contato">Falar com a PrimeX</Link>
             </Button>
           </div>
+          <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-primex-gray-800 pt-6">
+            <div>
+              <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
+              <dd className="mt-1 font-display text-3xl font-bold tabular-nums text-primex-white">9</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-widest text-primex-gray-500">A partir de</dt>
+              <dd className="mt-1 font-display text-3xl font-bold tabular-nums text-primex-white">R$ 49<span className="text-base text-primex-gray-500">/mês</span></dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Suporte</dt>
+              <dd className="mt-1 font-display text-3xl font-bold text-primex-white">Seg–sex</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="absolute bottom-0 inset-x-0 z-10 border-t border-primex-gray-800/80 bg-primex-black/85 lg:bg-primex-black/70 lg:backdrop-blur">
-          <div className="container mx-auto px-6 py-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs sm:text-sm text-primex-gray-300">
-            <span><strong className="text-primex-white">9 produtos</strong> no ar</span>
-            <span>Preço <strong className="text-primex-white">na página</strong></span>
-            <span>Suporte <strong className="text-primex-white">seg–sex à tarde</strong></span>
-            <span className="hidden sm:inline">Celular e computador</span>
-          </div>
-          <div className="overflow-hidden border-t border-primex-gray-800/60 py-2" aria-hidden="true">
-            <p className="whitespace-nowrap text-center text-[11px] uppercase tracking-[0.25em] text-primex-green/80">
+        <div className="absolute bottom-0 inset-x-0 z-10 border-t border-primex-gray-800 bg-primex-black/90">
+          <div className="overflow-x-auto py-3" aria-hidden="true">
+            <p className="whitespace-nowrap px-6 text-[11px] font-semibold uppercase tracking-[0.25em] text-primex-gray-300">
               PrimeX Credores · EternityOS · Presença Local · CRM · Atendimento WhatsApp · Agenda Online · PrimeX Ata · Cadeira Cheia · PrimeX Fiscal
             </p>
           </div>

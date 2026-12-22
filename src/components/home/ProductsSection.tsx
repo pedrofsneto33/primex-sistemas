@@ -1,145 +1,98 @@
-"use client"
-
-import { motion } from "motion/react"
-import {
-  Wallet,
-  HeartHandshake,
-  MapPin,
-  TrendingUp,
-  MessageCircle,
-  CalendarCheck,
-  Mic,
-  Scissors,
-  ReceiptText,
-  Download,
-  Check,
-  ArrowRight,
-  type LucideIcon,
-} from "lucide-react"
 import Link from "next/link"
-import { Card } from "@/components/ui/card"
+import { ArrowUpRight, Download } from "lucide-react"
 import { products } from "@/data/products"
 
-const iconMap: Record<string, LucideIcon> = {
-  Wallet,
-  HeartHandshake,
-  MapPin,
-  TrendingUp,
-  MessageCircle,
-  CalendarCheck,
-  Mic,
-  Scissors,
-  ReceiptText,
-}
-
+// Índice editorial de produtos: lista numerada com preço à direita,
+// sem grade de cards iguais nem ícone decorativo.
 export default function ProductsSection() {
   return (
-    <section id="produtos" className="py-24 px-6 bg-primex-dark relative overflow-hidden scroll-mt-16">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primex-green/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 mb-4 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium"
-          >
-            Produtos Primex
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold text-primex-white mb-4"
-          >
-            NOSSOS <span className="text-primex-green">PRODUTOS</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
-          >
-            Nove sistemas prontos, criados e mantidos pela Primex: cobrança,
-            funerária, barbearia, cadastro fiscal, reunião e negócio local.
-            Preço na página, sem promessa milagrosa.
-          </motion.p>
+    <section id="produtos" className="scroll-mt-16 bg-primex-dark px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-4 flex items-baseline justify-between gap-6 border-b-2 border-primex-white pb-5">
+          <h2 className="font-display text-4xl font-bold uppercase leading-none tracking-tight text-primex-white sm:text-6xl">
+            Produtos
+            <span className="text-primex-green">.</span>
+          </h2>
+          <p className="hidden max-w-xs text-right text-sm leading-snug text-primex-gray-300 md:block">
+            Nove sistemas no ar, criados e mantidos pela PrimeX em Teresina.
+            Preço publicado, sem promessa milagrosa.
+          </p>
+          <span className="font-display text-lg font-bold text-primex-green md:hidden">
+            09
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {products.map((product, index) => {
-            const Icon = iconMap[product.icon] ?? Wallet
-            return (
-              <motion.div
-                key={product.id}
-                id={product.id}
-                className="scroll-mt-24"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-              >
-                <Card className="relative overflow-hidden h-full p-6 md:p-8 bg-gradient-to-br from-primex-black to-primex-dark border-primex-gray-800 hover:border-primex-green/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primex-green/10 transition-all duration-500">
-                  <Icon
-                    size={180}
-                    strokeWidth={1}
-                    className="absolute -bottom-8 -right-8 text-primex-green/[0.04] pointer-events-none"
-                  />
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="w-14 h-14 rounded-2xl bg-primex-green/10 flex items-center justify-center mb-5">
-                      <Icon size={28} className="text-primex-green" />
-                    </div>
-                    <p className="text-primex-green text-sm font-medium mb-1">
-                      {product.audience}
-                    </p>
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-primex-white mb-3">
+        <ol>
+          {products.map((product, index) => (
+            <li
+              key={product.id}
+              id={product.id}
+              className="scroll-mt-24 border-b border-primex-gray-800 py-8 md:py-10"
+            >
+              <div className="grid gap-5 md:grid-cols-12 md:gap-8">
+                <div className="flex items-start gap-4 md:col-span-5">
+                  <span className="pt-1 font-display text-sm font-bold tabular-nums text-primex-green">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-3xl font-bold leading-tight text-primex-white md:text-4xl">
                       {product.title}
                     </h3>
-                    <p className="text-primex-gray-300 leading-relaxed mb-5">
-                      {product.description}
+                    <p className="mt-1 text-sm font-medium text-primex-green">
+                      {product.audience}
                     </p>
-                    <ul className="space-y-2 mb-6">
-                      {product.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-primex-gray-300">
-                          <Check className="w-4 h-4 text-primex-green shrink-0 mt-0.5" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {product.price && (
-                      <p className="text-primex-white font-semibold mb-5">
-                        {product.price}
-                      </p>
-                    )}
-                    <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <Link
-                        href={product.ctaHref}
-                        {...(product.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="inline-flex items-center gap-2 text-primex-green font-medium hover:gap-3 transition-all"
-                      >
-                        {product.ctaLabel}
-                        <ArrowRight size={16} />
-                      </Link>
-                      {product.secondaryCtaHref && product.secondaryCtaLabel && (
-                        <a
-                          href={product.secondaryCtaHref}
-                          className="inline-flex items-center gap-2 rounded-full border border-primex-green/50 px-4 py-2 text-sm font-semibold text-primex-green hover:bg-primex-green/10 transition-colors"
-                        >
-                          <Download size={16} />
-                          {product.secondaryCtaLabel}
-                        </a>
-                      )}
-                    </div>
                   </div>
-                </Card>
-              </motion.div>
-            )
-          })}
-        </div>
+                </div>
+
+                <div className="md:col-span-4">
+                  <p className="leading-relaxed text-primex-gray-300">
+                    {product.description}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-primex-gray-500">
+                    {product.features.join(" · ")}
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-start gap-4 md:col-span-3 md:items-end md:text-right">
+                  {product.price ? (
+                    <p className="font-display text-lg font-bold leading-snug tabular-nums text-primex-white">
+                      {product.price}
+                    </p>
+                  ) : (
+                    <p className="font-display text-lg font-bold text-primex-gray-500">
+                      Preço sob conversa
+                    </p>
+                  )}
+                  <Link
+                    href={product.ctaHref}
+                    {...(product.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="inline-flex min-h-12 items-center gap-2 bg-primex-green px-5 py-3 font-semibold text-primex-black transition-colors hover:bg-primex-green-hover"
+                  >
+                    {product.ctaLabel}
+                    <ArrowUpRight size={18} />
+                  </Link>
+                  {product.secondaryCtaHref && product.secondaryCtaLabel && (
+                    <a
+                      href={product.secondaryCtaHref}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-primex-green underline decoration-primex-green/40 underline-offset-4 hover:decoration-primex-green"
+                    >
+                      <Download size={16} />
+                      {product.secondaryCtaLabel}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-primex-gray-500">
+          Não achou o seu caso na lista? A gente também faz sistema sob medida
+          para gestão, atendimento e agenda — conversa primeiro, preço fechado
+          antes de começar.
+        </p>
       </div>
     </section>
   )

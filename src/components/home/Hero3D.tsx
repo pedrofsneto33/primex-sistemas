@@ -212,7 +212,7 @@ export default function Hero3D() {
   }, [])
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 -z-10" aria-hidden="true">
+    <div ref={wrapRef} className="absolute inset-0" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
         // Celular renderiza em 1x (antes até 2x = 4x os pixels); desktop até 1.75x

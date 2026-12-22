@@ -77,7 +77,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            </div>
           </div>
         </div>
         <div className="mt-12 pt-6 border-t border-primex-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2">

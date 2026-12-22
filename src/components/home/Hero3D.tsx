@@ -1,53 +1,78 @@
 "use client"
 
-import { Suspense, useMemo, useRef } from "react"
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
-import { Float } from "@react-three/drei"
-import { EffectComposer, Bloom } from "@react-three/postprocessing"
 import * as THREE from "three"
 
-function CoreShape() {
+// Bloom (post-processing) só no desktop: no celular é o maior custo de GPU.
+// Carregado sob demanda para nem baixar esse código no mobile.
+const HeroEffects = lazy(() => import("./HeroEffects"))
+
+function useIsMobile() {
+  const [isMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 768px), (pointer: coarse)").matches
+  )
+  return isMobile
+}
+
+function CoreShape({ isMobile }: { isMobile: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null)
 
   const geometry = useMemo(() => new THREE.IcosahedronGeometry(1.4, 1), [])
 
   const material = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
-        color: "#00C853",
-        emissive: "#00C853",
-        emissiveIntensity: 0.4,
-        metalness: 0.9,
-        roughness: 0.15,
-        clearcoat: 1,
-        clearcoatRoughness: 0.1,
-      }),
-    []
+      isMobile
+        ? // Material padrão no celular: o físico com clearcoat pesa no fragment shader
+          new THREE.MeshStandardMaterial({
+            color: "#00C853",
+            emissive: "#00C853",
+            emissiveIntensity: 0.35,
+            metalness: 0.85,
+            roughness: 0.2,
+          })
+        : new THREE.MeshPhysicalMaterial({
+            color: "#00C853",
+            emissive: "#00C853",
+            emissiveIntensity: 0.4,
+            metalness: 0.9,
+            roughness: 0.15,
+            clearcoat: 1,
+            clearcoatRoughness: 0.1,
+          }),
+    [isMobile]
   )
 
   useFrame((state, delta) => {
     if (!meshRef.current) return
-    meshRef.current.rotation.x += delta * 0.15
-    meshRef.current.rotation.y += delta * 0.2
+    const d = Math.min(delta, 0.05)
+    meshRef.current.rotation.x += d * 0.15
+    meshRef.current.rotation.y += d * 0.2
 
     const targetX = state.pointer.y * 0.15
     const targetY = state.pointer.x * 0.15
     meshRef.current.rotation.x += (targetX - meshRef.current.rotation.x) * 0.02
     meshRef.current.rotation.y += (targetY - meshRef.current.rotation.y) * 0.02
 
-    meshRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.08
+    // Flutuação (antes vinha do drei/Float; inline evita baixar a lib inteira)
+    meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.2) * 0.1
   })
 
   return <mesh ref={meshRef} geometry={geometry} material={material} />
 }
 
-function OrbitRings() {
+function OrbitRings({ isMobile }: { isMobile: boolean }) {
   const ring1Ref = useRef<THREE.Mesh>(null)
   const ring2Ref = useRef<THREE.Mesh>(null)
 
   const geometry = useMemo(
-    () => new THREE.TorusGeometry(2.2, 0.03, 16, 100),
-    []
+    () =>
+      isMobile
+        ? new THREE.TorusGeometry(2.2, 0.03, 8, 64)
+        : new THREE.TorusGeometry(2.2, 0.03, 16, 100),
+    [isMobile]
   )
 
   const material = useMemo(
@@ -60,14 +85,15 @@ function OrbitRings() {
     []
   )
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
+    const d = Math.min(delta, 0.05)
     if (ring1Ref.current) {
-      ring1Ref.current.rotation.x += delta * 0.3
-      ring1Ref.current.rotation.y += delta * 0.2
+      ring1Ref.current.rotation.x += d * 0.3
+      ring1Ref.current.rotation.y += d * 0.2
     }
     if (ring2Ref.current) {
-      ring2Ref.current.rotation.x -= delta * 0.2
-      ring2Ref.current.rotation.y += delta * 0.4
+      ring2Ref.current.rotation.x -= d * 0.2
+      ring2Ref.current.rotation.y += d * 0.4
     }
   })
 
@@ -89,9 +115,8 @@ function OrbitRings() {
   )
 }
 
-function Particles() {
+function Particles({ count }: { count: number }) {
   const meshRef = useRef<THREE.InstancedMesh>(null)
-  const count = 250
   const dummy = useMemo(() => new THREE.Object3D(), [])
 
   const positions = useMemo(() => {
@@ -117,10 +142,10 @@ function Particles() {
       )
     }
     return pos
-  }, [])
+  }, [count])
 
   const particleGeometry = useMemo(
-    () => new THREE.SphereGeometry(0.02, 8, 8),
+    () => new THREE.SphereGeometry(0.02, 6, 6),
     []
   )
 
@@ -148,11 +173,11 @@ function Particles() {
     }
     m.instanceMatrix.needsUpdate = true
     return m
-  }, [particleGeometry, particleMaterial, positions, dummy])
+  }, [particleGeometry, particleMaterial, positions, dummy, count])
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (meshRef.current) {
-      meshRef.current.rotation.y += delta * 0.02
+      meshRef.current.rotation.y += Math.min(delta, 0.05) * 0.02
     }
   })
 
@@ -160,12 +185,40 @@ function Particles() {
 }
 
 export default function Hero3D() {
+  const isMobile = useIsMobile()
+  const wrapRef = useRef<HTMLDivElement>(null)
+  // Pausa a renderização quando o hero sai da tela ou a aba fica oculta:
+  // rolando o resto da página, a GPU do celular fica livre.
+  const [active, setActive] = useState(true)
+
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    let visible = true
+    const update = () => setActive(visible && !document.hidden)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        update()
+      },
+      { threshold: 0.02 }
+    )
+    observer.observe(el)
+    document.addEventListener("visibilitychange", update)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", update)
+    }
+  }, [])
+
   return (
-    <div className="absolute inset-0 -z-10">
+    <div ref={wrapRef} className="absolute inset-0 -z-10" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: false }}
+        // Celular renderiza em 1x (antes até 2x = 4x os pixels); desktop até 1.75x
+        dpr={isMobile ? 1 : [1, 1.75]}
+        frameloop={active ? "always" : "never"}
+        gl={{ antialias: !isMobile, alpha: false, powerPreference: "high-performance" }}
         style={{ width: "100%", height: "100%", background: "#0A0A0A" }}
       >
         <Suspense fallback={null}>
@@ -173,19 +226,14 @@ export default function Hero3D() {
           <ambientLight intensity={0.4} />
           <pointLight position={[5, 5, 5]} intensity={2} color="#00C853" />
           <pointLight position={[-5, -5, -5]} intensity={1} color="#00E676" />
-          <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.6}>
-            <CoreShape />
-          </Float>
-          <OrbitRings />
-          <Particles />
-          <EffectComposer>
-            <Bloom
-              intensity={0.8}
-              luminanceThreshold={0.2}
-              luminanceSmoothing={0.9}
-              mipmapBlur
-            />
-          </EffectComposer>
+          <CoreShape isMobile={isMobile} />
+          <OrbitRings isMobile={isMobile} />
+          <Particles count={isMobile ? 90 : 250} />
+          {!isMobile && (
+            <Suspense fallback={null}>
+              <HeroEffects />
+            </Suspense>
+          )}
         </Suspense>
       </Canvas>
     </div>

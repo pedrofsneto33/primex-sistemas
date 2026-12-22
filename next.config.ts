@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     "@react-three/drei",
     "@react-three/postprocessing",
   ],
+  experimental: {
+    // Importa só os ícones usados, sem arrastar a biblioteca inteira no bundle
+    optimizePackageImports: ["lucide-react"],
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
 }
 
 export default nextConfig

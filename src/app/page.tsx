@@ -40,7 +40,7 @@ export default function Home() {
             className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto mb-10"
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Somos de Teresina e fazemos sistemas para quem cobra, vende e atende pelo WhatsApp: credores, funerárias e negócios locais. Sem promessa milagrosa — produto pronto, preço na página e suporte de verdade.
+            Somos de Teresina e fazemos sistemas para quem cobra, vende e atende pelo WhatsApp: credores, funerárias, barbearias, lojas e negócios locais. Sem promessa milagrosa — produto pronto, preço na página e suporte de verdade.
           </motion.p>
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -56,6 +56,20 @@ export default function Home() {
               <Link href="/contato">Fale Conosco</Link>
             </Button>
           </motion.div>
+        </div>
+
+        <div className="absolute bottom-0 inset-x-0 z-10 border-t border-primex-gray-800/80 bg-primex-black/70 backdrop-blur">
+          <div className="container mx-auto px-6 py-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs sm:text-sm text-primex-gray-300">
+            <span><strong className="text-primex-white">9 produtos</strong> no ar</span>
+            <span>Preço <strong className="text-primex-white">na página</strong></span>
+            <span>Suporte <strong className="text-primex-white">seg–sex à tarde</strong></span>
+            <span className="hidden sm:inline">Celular e computador</span>
+          </div>
+          <div className="overflow-hidden border-t border-primex-gray-800/60 py-2" aria-hidden="true">
+            <p className="whitespace-nowrap text-center text-[11px] uppercase tracking-[0.25em] text-primex-green/80">
+              PrimeX Credores · EternityOS · Presença Local · CRM · Atendimento WhatsApp · Agenda Online · PrimeX Ata · Cadeira Cheia · PrimeX Fiscal
+            </p>
+          </div>
         </div>
       </section>
 

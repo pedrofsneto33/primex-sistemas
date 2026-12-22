@@ -62,8 +62,9 @@ export default function ProductsSection() {
             transition={{ delay: 0.2 }}
             className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
           >
-            Sistemas prontos, criados e mantidos pela Primex para resolver
-            problemas reais de cobrança, gestão e vendas.
+            Nove sistemas prontos, criados e mantidos pela Primex: cobrança,
+            funerária, barbearia, cadastro fiscal, reunião e negócio local.
+            Preço na página, sem promessa milagrosa.
           </motion.p>
         </div>
 
@@ -73,6 +74,8 @@ export default function ProductsSection() {
             return (
               <motion.div
                 key={product.id}
+                id={product.id}
+                className="scroll-mt-24"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

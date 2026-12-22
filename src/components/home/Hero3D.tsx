@@ -31,6 +31,7 @@ function CoreShape({ isMobile }: { isMobile: boolean }) {
             emissive: "#00C853",
             emissiveIntensity: 0.35,
             metalness: 0.85,
+            flatShading: true,
             roughness: 0.2,
           })
         : new THREE.MeshPhysicalMaterial({
@@ -38,6 +39,7 @@ function CoreShape({ isMobile }: { isMobile: boolean }) {
             emissive: "#00C853",
             emissiveIntensity: 0.4,
             metalness: 0.9,
+            flatShading: true,
             roughness: 0.15,
             clearcoat: 1,
             clearcoatRoughness: 0.1,
@@ -214,7 +216,7 @@ export default function Hero3D() {
   return (
     <div ref={wrapRef} className="absolute inset-0" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0, 5], fov: 45 }}
+        camera={{ position: [0, 0, isMobile ? 8.5 : 7.5], fov: 45 }}
         // Celular renderiza em 1x (antes até 2x = 4x os pixels); desktop até 1.75x
         dpr={isMobile ? 1 : [1, 1.75]}
         frameloop={active ? "always" : "never"}

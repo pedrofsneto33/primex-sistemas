@@ -3,14 +3,14 @@
 import Link from "next/link"
 import {
   Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake,
-  MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic, Download, Check, ArrowRight, type LucideIcon,
+  MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic, Scissors, ReceiptText, Download, Check, ArrowRight, type LucideIcon,
 } from "lucide-react"
 import { motion } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Solution } from "@/types"
 
 const iconMap: Record<string, LucideIcon> = {
-  Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake, MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic,
+  Globe, Smartphone, Settings, Brain, Wallet, HeartHandshake, MapPin, TrendingUp, MessageCircle, CalendarCheck, Mic, Scissors, ReceiptText,
 }
 
 const categoryMap: Record<string, string> = {

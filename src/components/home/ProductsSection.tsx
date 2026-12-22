@@ -9,6 +9,8 @@ import {
   MessageCircle,
   CalendarCheck,
   Mic,
+  Scissors,
+  ReceiptText,
   Download,
   Check,
   ArrowRight,
@@ -26,6 +28,8 @@ const iconMap: Record<string, LucideIcon> = {
   MessageCircle,
   CalendarCheck,
   Mic,
+  Scissors,
+  ReceiptText,
 }
 
 export default function ProductsSection() {

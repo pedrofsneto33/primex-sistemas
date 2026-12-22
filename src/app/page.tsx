@@ -70,13 +70,13 @@ export default function Home() {
       <section className="relative flex min-h-screen items-center overflow-hidden">
         {/* Bola giratória deslocada para a direita: assinatura da marca,
             sem ficar atrás do texto como papel de parede genérico */}
-        <div className="absolute inset-y-0 right-0 w-full opacity-45 sm:opacity-60 lg:w-[58%] lg:opacity-100">
+        <div className="absolute inset-x-0 top-0 h-[52%] opacity-50 sm:opacity-60 lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[58%] lg:opacity-100">
           {showHero3D ? <Hero3D /> : <HeroPlaceholder />}
         </div>
         <div className="container relative z-10 mx-auto px-6 pb-40 pt-28 lg:pb-48">
-          <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-primex-green">
+          <p className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] sm:text-xs text-primex-green">
             <span className="inline-block h-px w-10 bg-primex-green" />
-            Teresina · CNPJ 55.536.885/0001-30 · 10 anos de tecnologia
+            Teresina · 10 anos de tecnologia
           </p>
           <h1 className="max-w-3xl font-display text-[13vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-8xl">
             Cobrar, agendar

@@ -123,7 +123,7 @@ export const products: Product[] = [
       "Agenda do dia numa tela, no celular e no computador",
       "Histórico do cliente e retorno programado",
     ],
-    price: "Para os 10 primeiros: R$ 497 de implantação + R$ 97/mês · Depois: R$ 797 + R$ 147/mês · Lembrete por WhatsApp oficial tem custo de conversa/template da Meta à parte, do cliente",
+    price: "Para os 10 primeiros: R$ 297 de implantação + R$ 49/mês · Depois: R$ 797 + R$ 147/mês · Lembrete por WhatsApp oficial tem custo de conversa/template da Meta à parte, do cliente",
     ctaLabel: "Conversar sobre a agenda",
     ctaHref: "/contato",
     icon: "CalendarCheck",

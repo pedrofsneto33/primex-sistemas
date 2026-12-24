@@ -59,8 +59,10 @@ export function WhatsAppButton() {
         whileTap={{ scale: 0.95 }}
         className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#25D366] hover:bg-[#20BD5A] flex items-center justify-center text-white shadow-lg shadow-[#25D366]/40 transition-colors"
       >
-        {/* Pulso */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-75 animate-ping pointer-events-none" />
+        {/* Pulso: inset-2 (não inset-0) — o animate-ping dobra o
+            tamanho e, colado na borda direita (right-6), estourava
+            até ~11px para fora da tela no celular (24/12/2026). */}
+        <span className="absolute inset-2 rounded-full bg-[#25D366] opacity-75 animate-ping pointer-events-none" />
         <span className="relative z-10">
           <WhatsAppIcon size={28} />
         </span>

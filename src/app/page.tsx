@@ -119,7 +119,9 @@ export default function Home() {
         </div>
 
         <div className="absolute bottom-0 inset-x-0 z-10 border-t border-primex-gray-800 bg-primex-black/90">
-          <div className="overflow-x-auto py-3" aria-hidden="true">
+          {/* Faixa decorativa: overflow-hidden, não auto — com auto ela
+              arrastava de lado no celular (página "solta", 24/12/2026). */}
+          <div className="overflow-hidden py-3" aria-hidden="true">
             <p className="whitespace-nowrap px-6 text-[11px] font-semibold uppercase tracking-[0.25em] text-primex-gray-300">
               PrimeX Credores · EternityOS · Presença Local · CRM · Atendimento WhatsApp · Agenda Online · PrimeX Ata · Cadeira Cheia · PrimeX Fiscal
             </p>

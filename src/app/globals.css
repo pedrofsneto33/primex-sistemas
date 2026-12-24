@@ -147,6 +147,12 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    /* Página "solta" no celular (24/12/2026): trava lateral no html
+       e no body. `clip` não cria contêiner de rolagem (hidden
+       quebraria sticky/fixed); o menu mobile continua podendo
+       travar o body com overflow:hidden inline. */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -157,6 +163,8 @@
 
   body {
     @apply bg-primex-black text-primex-white antialiased;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 }
 

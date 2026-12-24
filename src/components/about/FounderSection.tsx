@@ -1,8 +1,9 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Mail, User } from "lucide-react"
+import { Mail } from "lucide-react"
 import { site } from "@/data/site"
+import { founderPhoto } from "@/data/founder-photo"
 
 export function FounderSection() {
   return (
@@ -21,9 +22,14 @@ export function FounderSection() {
           transition={{ duration: 0.5 }}
           className="flex flex-col sm:flex-row items-center sm:items-start gap-6 rounded-2xl border border-primex-gray-800 bg-primex-dark p-8"
         >
-          <div className="w-24 h-24 shrink-0 rounded-full bg-primex-green/10 flex items-center justify-center text-primex-green border border-primex-green/20">
-            <User className="w-10 h-10" />
-          </div>
+          <img
+            src={founderPhoto}
+            alt="Pedro, fundador da Primex Sistemas"
+            width={800}
+            height={1000}
+            loading="lazy"
+            className="w-44 h-56 sm:w-48 sm:h-60 shrink-0 rounded-2xl object-cover object-top border border-primex-green/25 shadow-lg shadow-black/40"
+          />
           <div className="text-center sm:text-left">
             <h3 className="font-display text-xl text-primex-white font-semibold">Pedro</h3>
             <p className="text-primex-green text-sm font-medium mb-3">

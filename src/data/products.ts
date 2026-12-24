@@ -80,7 +80,7 @@ export const products: Product[] = [
     title: "CRM e Automação de Prospecção",
     audience: "Para quem vende para empresas e perde o controle das abordagens",
     description:
-      "Funil de prospecção com fila do dia, follow-up automático, histórico de cada negócio e mensagem de abordagem pronta. A oferta certa para cada perfil de cliente, sem ofertar o produto errado.",
+      "Funil de prospecção com fila do dia, follow-up de quem respondeu, no seu controle, histórico de cada negócio e mensagem de abordagem pronta. A oferta certa para cada perfil de cliente, sem ofertar o produto errado.",
     features: [
       "Fila do dia com prioridades, temperatura e funil de vendas",
       "Mensagem por nicho pronta para o WhatsApp, envio no seu controle",

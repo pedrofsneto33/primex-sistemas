@@ -13,7 +13,7 @@ export default function FaqSection() {
   }
 
   return (
-    <section className="py-24 md:py-32 px-6 bg-primex-offwhite text-primex-ink relative overflow-hidden">
+    <section className="py-20 md:py-28 px-6 bg-primex-offwhite text-primex-ink relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(0,200,83,0.06),transparent_60%)] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative z-10">
@@ -22,7 +22,7 @@ export default function FaqSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 mb-4 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium"
+            className="inline-block px-4 py-1.5 mb-4 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green-text text-sm font-medium"
           >
             Dúvidas frequentes
           </motion.span>
@@ -31,9 +31,9 @@ export default function FaqSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="font-display text-[11vw] sm:text-6xl font-bold leading-[1.02] tracking-tight mb-4"
+            className="font-display text-4xl sm:text-5xl font-bold leading-[1.02] tracking-tight mb-4"
           >
-            Perguntas <span className="text-primex-green">frequentes.</span>
+            Antes de contratar<span className="text-primex-green">.</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export default function FaqSection() {
                   <span
                     className={[
                       "font-display font-semibold text-base md:text-lg transition-colors pr-4",
-                      isOpen ? "text-primex-green" : "text-primex-ink",
+                      isOpen ? "text-primex-green-text" : "text-primex-ink",
                     ].join(" ")}
                   >
                     {item.question}

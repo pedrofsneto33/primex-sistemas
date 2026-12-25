@@ -4,9 +4,10 @@ import type { JSX } from "react"
 interface LogoProps {
   className?: string
   size?: number
+  dark?: boolean
 }
 
-export function Logo({ className, size = 32 }: LogoProps): JSX.Element {
+export function Logo({ className, size = 32, dark = false }: LogoProps): JSX.Element {
   return (
     <Link
       href="/"
@@ -67,7 +68,7 @@ export function Logo({ className, size = 32 }: LogoProps): JSX.Element {
 
       {/* Wordmark */}
       <span>
-        <span style={{ fontFamily: "var(--font-display)", fontWeight: 700 }} className="text-[color:var(--primex-white)] tracking-tight">
+        <span style={{ fontFamily: "var(--font-display)", fontWeight: 700 }} className={`${dark ? "text-primex-ink" : "text-[color:var(--primex-white)]"} tracking-tight`}>
           PRIMEX
         </span>
         <span className="text-[color:var(--primex-green)] font-medium tracking-[0.15em] uppercase text-xs">

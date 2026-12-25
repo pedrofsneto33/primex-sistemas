@@ -33,15 +33,15 @@ export function Navbar() {
 
   return (
     <header className={["fixed top-3 left-3 right-3 z-50 rounded-full transition-all duration-500",
-      isScrolled ? "bg-primex-black/95 shadow-2xl shadow-primex-black/30"
-        : "bg-primex-black/90 shadow-xl shadow-primex-black/20"].join(" ")}>
+      isScrolled ? "bg-primex-white/95 shadow-lg shadow-primex-black/10 ring-1 ring-primex-black/10"
+        : "bg-primex-white/90 shadow-md shadow-primex-black/5 ring-1 ring-primex-black/10"].join(" ")}>
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primex-green/40 to-transparent" />
       <nav className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-        <Logo size={32} />
+        <Logo size={32} dark />
         <ul className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="text-sm text-primex-gray-100 hover:text-primex-green transition-colors relative group">
+              <Link href={link.href} className="text-sm font-medium text-primex-ink hover:text-primex-green-text transition-colors relative group">
                 {link.label}
                 <span className="absolute -bottom-1 left-0 right-0 h-px bg-primex-green scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
@@ -53,7 +53,7 @@ export function Navbar() {
             <Link href="/contato">Fale Conosco</Link>
           </Button>
         </div>
-        <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-primex-white p-2 rounded-lg hover:bg-primex-white/5 transition-colors" aria-label={isOpen ? "Fechar menu" : "Abrir menu"}>
+        <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-primex-ink p-2 rounded-lg hover:bg-primex-white/5 transition-colors" aria-label={isOpen ? "Fechar menu" : "Abrir menu"}>
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>

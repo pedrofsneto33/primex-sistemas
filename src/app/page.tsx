@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import dynamic from "next/dynamic"
-import { motion, useScroll, useTransform } from "motion/react"
-import { ArrowRight, ArrowDown } from "lucide-react"
+import { motion } from "motion/react"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const ProductsSection = dynamic(() => import("@/components/home/ProductsSection"))
@@ -20,17 +20,14 @@ const hoje = [
 ]
 
 export default function Home() {
-  const { scrollYProgress } = useScroll()
-  const yPanel = useTransform(scrollYProgress, [0, 0.15], [0, -24])
-  const yTitle = useTransform(scrollYProgress, [0, 0.15], [0, 24])
 
   return (
     <>
       {/* HERO — base clara (Nubank), tipografia gigante (MRM) */}
       <section className="relative overflow-hidden bg-primex-offwhite text-primex-ink">
         <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-16 text-center md:pt-24 lg:pb-28">
-          <motion.div style={{ y: yTitle }} className="flex w-full flex-col items-center">
-            <p className="mb-8 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-primex-green sm:text-xs">
+          <div className="flex w-full flex-col items-center">
+            <p className="mb-8 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-primex-green-text sm:text-xs">
               <span className="inline-block h-px w-10 bg-primex-green" />
               Teresina · 10 anos de experiência
             </p>
@@ -39,39 +36,23 @@ export default function Home() {
               <span className="text-primex-green">crescer.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
-              Sistemas prontos para o dia a dia da sua empresa — e, além deles, criamos sob medida o que a sua empresa pedir.
-              Preço publicado, teste antes de pagar onde está escrito e
-              suporte seg–sex à tarde com gente de verdade.
+              Produtos prontos para cobrar, agendar e vender — e, além deles, criamos sob medida o que a sua empresa pedir.
             </p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className="min-h-14 rounded-full bg-primex-black px-8 text-base font-bold text-primex-white hover:bg-primex-gray-900">
+              <Button asChild size="lg" className="min-h-14 rounded-full bg-primex-green px-8 text-base font-bold text-primex-black hover:bg-primex-green-hover">
                 <Link href="/#produtos">
                   Ver produtos e preços
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="min-h-14 rounded-full border-primex-black/30 bg-transparent px-8 text-base font-semibold text-primex-ink hover:bg-primex-black/5">
+              <Button asChild size="lg" variant="outline" className="min-h-14 rounded-full border-primex-black/50 bg-transparent px-8 text-base font-semibold text-primex-ink hover:bg-primex-black/5">
                 <Link href="/#servicos">O que fazemos</Link>
               </Button>
             </div>
-            <dl className="relative z-10 mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t text-center border-primex-black/15 pt-6">
-              <div>
-                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
-                <dd className="mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums">9</dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">A partir de</dt>
-                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold tabular-nums">R$ 49<span className="text-base text-primex-gray-500">/mês</span></dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Suporte</dt>
-                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold">Seg–sex</dd>
-              </div>
-            </dl>
-          </motion.div>
+          </div>
 
           {/* Produto como herói */}
-          <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative mt-16 w-full max-w-3xl text-left">
+          <div className="relative mt-14 w-full max-w-3xl text-left">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -95,35 +76,36 @@ export default function Home() {
               </ul>
               <p className="mt-6 text-sm text-primex-gray-300">Tela de exemplo. É assim que a rotina fica: uma tela só, sem caderno.</p>
             </motion.div>
-          </motion.div>
+          </div>
+            <dl className="relative z-10 mt-12 grid w-full max-w-2xl grid-cols-3 gap-6 border-t text-center border-primex-black/15 pt-6">
+              <div>
+                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
+                <dd className="mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums">9</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">A partir de</dt>
+                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold tabular-nums">R$ 49<span className="text-base text-primex-gray-500">/mês</span></dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Suporte</dt>
+                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold">Seg–sex</dd>
+              </div>
+            </dl>
         </div>
 
-        {/* Marquee de produtos */}
-        <div className="overflow-hidden border-y border-primex-black/10 py-4" aria-hidden="true">
-          <div className="primex-marquee flex w-max whitespace-nowrap">
-            {[0, 1].map((n) => (
-              <p key={n} className="px-4 font-display text-sm font-bold uppercase tracking-[0.25em] text-primex-gray-700">
-                PrimeX Credores · EternityOS · Presença Local · CRM · Atendimento WhatsApp · Agenda Online · PrimeX Ata · Cadeira Cheia · PrimeX Fiscal ·&nbsp;
-              </p>
-            ))}
-          </div>
-        </div>
-        <div className="flex justify-center py-6 text-primex-gray-500" aria-hidden="true">
-          <ArrowDown className="h-5 w-5 animate-bounce" />
-        </div>
       </section>
 
       <ServicesSection />
 
       {/* PROVA — cena escura tela cheia, estilo MRM */}
-      <section className="relative overflow-hidden bg-primex-black px-6 py-28 text-primex-white md:py-40">
+      <section className="relative overflow-hidden bg-primex-black px-6 py-20 text-primex-white md:py-28">
         <div className="mx-auto max-w-7xl">
           <motion.h2
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8 }}
-            data-scrub-title className="font-display text-[11vw] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.5rem]"
+            data-scrub-title className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
           >
             Nove produtos no ar.
             <br />
@@ -131,7 +113,7 @@ export default function Home() {
             <br />
             Feito para negócio de verdade.
           </motion.h2>
-          <div className="mt-16 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {[
               { t: "Cobrar", d: "Quem vence hoje e quem está atrasado, numa tela só — PrimeX Credores." },
               { t: "Agendar", d: "Cliente marca sozinho e recebe lembrete para faltar menos — Agenda e Cadeira Cheia." },

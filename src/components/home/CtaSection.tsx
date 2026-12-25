@@ -8,7 +8,7 @@ import { whatsappLink } from "@/data/site"
 
 export default function CtaSection() {
   return (
-    <section className="py-24 md:py-32 px-6 bg-primex-offwhite relative overflow-hidden">
+    <section className="py-20 md:py-28 px-6 bg-primex-offwhite relative overflow-hidden">
       {/* Glow verde central */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-primex-green/10 rounded-full blur-[140px] pointer-events-none" />
 
@@ -18,7 +18,7 @@ export default function CtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-[2.5rem] bg-primex-green p-10 md:p-20 text-center overflow-hidden"
+          className="relative rounded-3xl bg-primex-green p-10 md:p-20 text-center overflow-hidden"
         >
           {/* Detalhe decorativo */}
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primex-green/20 rounded-full blur-3xl pointer-events-none" />
@@ -40,7 +40,7 @@ export default function CtaSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="font-display text-[11vw] sm:text-6xl lg:text-[5rem] font-bold text-primex-black mb-6 leading-[1.02] tracking-tight"
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-primex-black mb-6 leading-[1.02] tracking-tight"
             >
               Quer sair do caderno
               <br />
@@ -70,7 +70,7 @@ export default function CtaSection() {
                 className="bg-primex-black hover:bg-primex-gray-900 text-primex-white font-semibold h-14 px-8 text-base rounded-full"
               >
                 <Link href="/contato">
-                  Pedir diagnóstico
+                  Contar meu caso
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>

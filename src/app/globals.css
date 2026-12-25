@@ -11,6 +11,7 @@
      ======================================== */
   --color-primex-green: #00C853;
   --color-primex-green-hover: #00E676;
+  --color-primex-green-text: #007A33;
   --color-primex-green-light: #69F0AE;
   --color-primex-black: #0A0A0A;
   --color-primex-dark: #121212;
@@ -201,7 +202,7 @@
    FOCES ACCESSÍVEIS
    ======================================== */
 :focus-visible {
-  @apply outline-none ring-2 ring-primex-green ring-offset-2 ring-offset-primex-black;
+  @apply outline-none ring-2 ring-primex-green ring-offset-2 ring-offset-primex-offwhite;
 }
 /* Redesign 25/12/2026: marquee MRM + revelação suave */
 @keyframes primex-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

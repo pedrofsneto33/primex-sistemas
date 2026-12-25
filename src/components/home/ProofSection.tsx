@@ -125,9 +125,9 @@ const PRODUCTS: Product[] = [
     href: "https://barbearia.primexsistemas.com",
     name: "Cadeira Cheia",
     audience: {
-      pt: "Agenda online da barbearia",
-      es: "Agenda en línea de la barbería",
-      en: "Online booking for barbershops",
+      pt: "Agenda online da barbearia, com acesso por papel",
+      es: "Agenda en línea de la barbería, con acceso por rol",
+      en: "Online booking for barbershops, with role-based access",
     },
     header: "#111111",
     steps: [
@@ -158,6 +158,16 @@ const PRODUCTS: Product[] = [
         rows: [],
         bubble: "Horário confirmado: corte + barba, amanhã às 10:30. Te lembramos antes!",
         done: "Agendamento confirmado",
+      },
+      {
+        caption: "Cada um entra só no que é seu",
+        title: "Acesso por papel",
+        rows: [
+          { label: "Dono", value: "Administrador" },
+          { label: "Barbeiro", value: "Só a própria agenda" },
+          { label: "Cliente", value: "Área por link privado" },
+        ],
+        done: "Acesso separado por papel",
       },
     ],
   },

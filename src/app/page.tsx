@@ -1,14 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { motion, useScroll, useTransform } from "motion/react"
 import { ArrowRight, ArrowDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-// Bola 3D: assinatura da marca, agora detalhe atrás do painel do produto.
-const Hero3D = dynamic(() => import("@/components/home/Hero3D"), { ssr: false })
 const ProductsSection = dynamic(() => import("@/components/home/ProductsSection"))
 const ServicesSection = dynamic(() => import("@/components/home/ServicesSection"))
 const ProcessSection = dynamic(() => import("@/components/home/ProcessSection"))
@@ -23,15 +20,9 @@ const hoje = [
 ]
 
 export default function Home() {
-  const [showHero3D, setShowHero3D] = useState(false)
   const { scrollYProgress } = useScroll()
   const yPanel = useTransform(scrollYProgress, [0, 0.15], [0, -24])
   const yTitle = useTransform(scrollYProgress, [0, 0.15], [0, 24])
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowHero3D(true), 1500)
-    return () => window.clearTimeout(timer)
-  }, [])
 
   return (
     <>
@@ -79,15 +70,8 @@ export default function Home() {
             </dl>
           </motion.div>
 
-          {/* Produto como herói, bola como detalhe */}
+          {/* Produto como herói */}
           <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative mt-16 w-full max-w-3xl text-left">
-            <div aria-hidden="true" className="absolute -right-8 top-8 z-0 h-44 w-44 overflow-hidden rounded-full opacity-90 sm:-right-14 sm:h-52 sm:w-52">
-              {showHero3D ? (
-                <Hero3D />
-              ) : (
-                <div className="h-full w-full rounded-full" style={{ background: "radial-gradient(circle at 35% 35%, #69F0AE 0%, #00C853 45%, #0A0A0A 78%)" }} />
-              )}
-            </div>
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}

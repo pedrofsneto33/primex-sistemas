@@ -80,9 +80,9 @@ export default function ProductsSection() {
           {showAll ? "Mostrar menos" : `Ver todos os ${products.length} produtos`}
         </button>
         <p className="mt-10 max-w-2xl text-primex-gray-700">
-          Não achou o seu caso? A gente também faz sistema sob medida para
-          gestão, atendimento e agenda — conversa primeiro, preço fechado
-          antes de começar.
+          Não achou o seu caso? Além dos produtos prontos, a gente cria sob
+          medida o que a sua empresa pedir — sistema, site, automação ou
+          integração. Conversa primeiro, preço fechado antes de começar.
         </p>
       </div>
     </section>

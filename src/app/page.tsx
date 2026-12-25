@@ -39,7 +39,7 @@ export default function Home() {
               <span className="text-primex-green">crescer.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
-              Sistemas prontos e sob medida para o dia a dia da sua empresa.
+              Sistemas prontos para o dia a dia da sua empresa — e, além deles, criamos sob medida o que a sua empresa pedir.
               Preço publicado, teste antes de pagar onde está escrito e
               suporte seg–sex à tarde com gente de verdade.
             </p>

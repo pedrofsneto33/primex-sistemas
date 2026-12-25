@@ -18,7 +18,7 @@ export default function SolutionsPage() {
           Produtos <span className="text-primex-green">Primex</span>
         </h1>
         <p className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto">
-          Sistemas prontos para cobrança, gestão funerária, presença local e prospecção — e tecnologia sob medida quando o seu negócio pede.
+          Sistemas prontos para cobrança, gestão funerária, presença local e prospecção. Além deles, criamos sob medida o que a sua empresa pedir.
         </p>
       </div>
     </section>
@@ -26,7 +26,7 @@ export default function SolutionsPage() {
     <section className="py-20 bg-primex-dark text-center border-t border-primex-gray-800">
       <div className="container mx-auto px-6 max-w-3xl">
         <h2 className="font-display text-3xl md:text-4xl font-bold text-primex-white mb-4">Não sabe qual encaixa no seu negócio?</h2>
-        <p className="text-primex-gray-300 mb-8 text-lg">Conte o seu setor e o problema. A gente indica o produto certo, sem ofertar o errado.</p>
+        <p className="text-primex-gray-300 mb-8 text-lg">Conte o seu setor e o problema. Se um produto pronto resolver, a gente indica. Se não resolver, criamos sob medida o que a sua empresa pedir.</p>
         <Button asChild size="lg" className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold">
           <Link href="/contato">Fale Conosco<ArrowRight className="ml-2 w-4 h-4" /></Link>
         </Button>

@@ -129,7 +129,7 @@ export default function Home() {
             <br />
             <span className="text-primex-green">Preço na página.</span>
             <br />
-            Sem promessa milagrosa.
+            Feito para negócio de verdade.
           </motion.h2>
           <div className="mt-16 grid gap-5 md:grid-cols-3">
             {[

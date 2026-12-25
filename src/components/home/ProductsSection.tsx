@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useState } from "react"
 import { motion } from "motion/react"
 import { ArrowUpRight, Download } from "lucide-react"
 import { products } from "@/data/products"
@@ -13,7 +14,13 @@ const themes = [
   { card: "bg-primex-green text-primex-black", sub: "text-primex-black/80", feat: "text-primex-black/70", btn: "bg-primex-black text-primex-white hover:bg-primex-gray-900", num: "text-primex-black" },
 ]
 
+const featuredIds = ["primex-credores", "cadeira-cheia", "presenca-local"]
+const featured = featuredIds.flatMap((id) => products.filter((p) => p.id === id))
+const others = products.filter((p) => !featuredIds.includes(p.id))
+
 export default function ProductsSection() {
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? [...featured, ...others] : featured
   return (
     <section id="produtos" className="scroll-mt-16 bg-primex-offwhite px-6 py-24 text-primex-ink md:py-32">
       <div className="mx-auto max-w-7xl">
@@ -28,10 +35,10 @@ export default function ProductsSection() {
         </motion.h2>
         <p className="mt-6 max-w-2xl text-lg text-primex-gray-700">
           Nove sistemas no ar, criados e mantidos pela PrimeX em Teresina.
-          Preço publicado, sem promessa milagrosa.
+          Veja os três principais ou abra a lista completa.
         </p>
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
-          {products.map((product, index) => {
+          {visible.map((product, index) => {
             const t = themes[index % 3]
             return (
               <motion.article
@@ -69,6 +76,9 @@ export default function ProductsSection() {
             )
           })}
         </div>
+        <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className="mt-10 inline-flex min-h-12 items-center rounded-full border border-primex-black/30 px-6 py-3 font-semibold hover:bg-primex-black/5">
+          {showAll ? "Mostrar menos" : `Ver todos os ${products.length} produtos`}
+        </button>
         <p className="mt-10 max-w-2xl text-primex-gray-700">
           Não achou o seu caso? A gente também faz sistema sob medida para
           gestão, atendimento e agenda — conversa primeiro, preço fechado

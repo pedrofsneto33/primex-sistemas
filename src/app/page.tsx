@@ -44,11 +44,11 @@ export default function Home() {
               Teresina · 10 anos de tecnologia
             </p>
             <h1 className="font-display text-[13.5vw] font-bold leading-[0.98] tracking-tight sm:text-7xl lg:text-[6rem]">
-              Tecnologia para empresas que querem{" "}
-              <span className="text-primex-green">crescer.</span>
+              Cobre, agende e venda sem{" "}
+              <span className="text-primex-green">caderno.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
-              Cobrar, agendar, vender e atender sem caderno e sem planilha.
+              Sistemas prontos e sob medida para o dia a dia da sua empresa.
               Preço publicado, teste antes de pagar onde está escrito e
               suporte seg–sex à tarde com gente de verdade.
             </p>

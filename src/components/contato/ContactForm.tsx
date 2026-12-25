@@ -22,9 +22,9 @@ import { whatsappLink } from "@/data/site"
 
 const contactSchema = z.object({
   name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
-  email: z.string().email("E-mail inválido"),
+  email: z.union([z.literal(""), z.string().email("E-mail inválido")]),
   company: z.string().optional(),
-  phone: z.string().optional(),
+  phone: z.string().refine((v) => v.replace(/\D/g, "").length >= 10, "Informe o WhatsApp com DDD"),
   service: z.string().min(1, "Selecione um serviço"),
   message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres"),
   consent: z.boolean().refine((v) => v === true, {
@@ -65,8 +65,8 @@ export function ContactForm() {
     const text = [
       "Olá! Vim pelo formulário do site da Primex Sistemas.",
       `Nome: ${data.name}`,
-      `E-mail: ${data.email}`,
-      data.phone ? `Telefone: ${data.phone}` : null,
+      data.email ? `E-mail: ${data.email}` : null,
+      `WhatsApp: ${data.phone}`,
       data.company ? `Empresa: ${data.company}` : null,
       `Serviço: ${serviceLabels[data.service] ?? data.service}`,
       "",
@@ -120,7 +120,7 @@ export function ContactForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="email" className="text-primex-gray-300 mb-2 block">
-                  E-mail corporativo *
+                  E-mail (opcional)
                 </Label>
                 <Input
                   id="email"
@@ -136,14 +136,18 @@ export function ContactForm() {
 
               <div>
                 <Label htmlFor="phone" className="text-primex-gray-300 mb-2 block">
-                  Telefone / WhatsApp
+                  WhatsApp *
                 </Label>
                 <Input
                   id="phone"
                   placeholder="(86) 99999-9999"
+                  type="tel"
                   {...register("phone")}
                   className="bg-primex-gray-900 border-primex-gray-700 text-primex-white placeholder:text-primex-gray-500 focus-visible:ring-primex-green"
                 />
+                {errors.phone && (
+                  <p className="text-red-400 text-xs mt-1.5">{errors.phone.message}</p>
+                )}
               </div>
             </div>
 

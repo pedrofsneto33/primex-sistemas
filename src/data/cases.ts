@@ -43,26 +43,6 @@ export const cases: Case[] = [
     category: "produtos",
     slug: "crm-prospeccao",
   },
-  {
-    id: "agente-sniper",
-    title: "Agente Sniper",
-    tag: "Projeto próprio",
-    description:
-      "Sistema de inteligência competitiva multi-nicho que coleta dados de mercado e gera relatórios automatizados.",
-    category: "ia",
-    technologies: ["Python"],
-    slug: "agente-sniper",
-  },
-  {
-    id: "recuperajogo",
-    title: "RecuperaJogo",
-    tag: "Projeto próprio",
-    description:
-      "Plataforma que automatiza a geração de documentos jurídicos para consumidores prejudicados por plataformas de apostas.",
-    category: "web",
-    url: "https://recuperajogo.vercel.app",
-    slug: "recuperajogo",
-  },
 ]
 
 export function getCaseBySlug(slug: string): Case | undefined {

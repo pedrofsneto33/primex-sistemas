@@ -20,13 +20,13 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ fontSize: 28, color: "#00C853", letterSpacing: 4, marginBottom: 24 }}>
-          SOLUÇÕES INTELIGENTES
+          TERESINA · PI
         </div>
         <div style={{ fontSize: 120, fontWeight: 700, display: "flex" }}>
           PRIMEX&nbsp;<span style={{ color: "#00C853" }}>SISTEMAS</span>
         </div>
         <div style={{ fontSize: 34, color: "#9CA3AF", marginTop: 28 }}>
-          Software sob medida, automação e IA para o seu negócio.
+          Cobre, agende e venda sem caderno.
         </div>
       </div>
     ),

@@ -66,7 +66,7 @@ export const products: Product[] = [
       "Página profissional com botão direto para o WhatsApp",
       "Serviços, horários e fotos organizados",
       "Mostramos de graça como vocês aparecem na internet hoje",
-      "Comparação honesta: no mercado local, só o perfil no Google costuma custar R$ 297–450, uma landing page R$ 900–2.500 e a gestão R$ 250–500/mês. Aqui vem tudo junto, sem promessa de resultado, ranking ou vendas",
+      "No mercado local, só o perfil no Google costuma custar R$ 297–450, uma landing page R$ 900–2.500 e a gestão R$ 250–500/mês. Aqui vem tudo junto, sem promessa de resultado, ranking ou vendas",
     ],
     price: "Para os 10 primeiros negócios: R$ 497 de implantação + R$ 97/mês · Depois: R$ 797 + R$ 147/mês",
     ctaLabel: "Pedir avaliação gratuita",
@@ -86,7 +86,7 @@ export const products: Product[] = [
       "Mensagem por nicho pronta para o WhatsApp, envio no seu controle",
       "Teto e intervalo anti-spam, com uma tentativa só para quem não respondeu",
       "Contato do dono só com fonte pública verificada, nunca inventado",
-      "Entrada acompanhada: a versão para várias empresas está em preparação, com isolamento e cobrança antes do primeiro cliente",
+      "Teste acompanhado: a gente configura junto com você",
     ],
     price: "Teste grátis por 7 dias, sem cartão · Para os 10 primeiros: R$ 49/mês para até 3 usuários · Depois: R$ 69/mês · Usuário adicional: R$ 19/mês · Sem taxa de implantação",
     ctaLabel: "Pedir teste acompanhado do CRM",
@@ -104,7 +104,7 @@ export const products: Product[] = [
       "Funil: novo contato, orçamento, fechado e retorno",
       "Respostas prontas e histórico de cada conversa",
       "Quem envia e decide é a sua equipe; nada de envio automático escondido",
-      "Comparação honesta: montar atendimento com IA no mercado custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado",
+      "No mercado, montar atendimento com IA no mercado custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado",
     ],
     price: "Para os 10 primeiros: R$ 997 de implantação + R$ 197/mês · Depois: R$ 1.497 + R$ 297/mês · Custos de conversa/template da Meta são do cliente, cobrados pela Meta à parte",
     ctaLabel: "Conversar sobre o atendimento",
@@ -114,7 +114,7 @@ export const products: Product[] = [
   {
     id: "agenda-online",
     title: "Agenda Online com Lembrete",
-    audience: "Para salão, barbearia, clínica e quem vive de horário marcado",
+    audience: "Para salão, clínica e quem vive de horário marcado",
     description:
       "O cliente marca sozinho pelo celular, escolhe serviço e horário livre, e recebe lembrete para faltar menos. Você para de responder mensagem o dia todo só para agendar.",
     features: [

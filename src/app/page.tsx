@@ -37,22 +37,22 @@ export default function Home() {
     <>
       {/* HERO — base clara (Nubank), tipografia gigante (MRM) */}
       <section className="relative overflow-hidden bg-primex-offwhite text-primex-ink">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-16 md:pt-24 lg:grid-cols-12 lg:pb-32">
-          <motion.div style={{ y: yTitle }} className="lg:col-span-7">
-            <p className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-primex-green sm:text-xs">
+        <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-16 text-center md:pt-24 lg:pb-28">
+          <motion.div style={{ y: yTitle }} className="flex w-full flex-col items-center">
+            <p className="mb-8 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-primex-green sm:text-xs">
               <span className="inline-block h-px w-10 bg-primex-green" />
               Teresina · 10 anos de experiência
             </p>
-            <h1 className="font-display text-[13.5vw] font-bold leading-[0.98] tracking-tight sm:text-7xl lg:text-[6rem]">
+            <h1 className="max-w-5xl font-display text-[13.5vw] font-bold leading-[0.98] tracking-tight sm:text-7xl lg:text-[6.5rem]">
               Tecnologia para empresas que querem{" "}
               <span className="text-primex-green">crescer.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
               Sistemas prontos e sob medida para o dia a dia da sua empresa.
               Preço publicado, teste antes de pagar onde está escrito e
               suporte seg–sex à tarde com gente de verdade.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="min-h-14 rounded-full bg-primex-black px-8 text-base font-bold text-primex-white hover:bg-primex-gray-900">
                 <Link href="/#produtos">
                   Ver produtos e preços
@@ -63,7 +63,7 @@ export default function Home() {
                 <Link href="/#servicos">O que fazemos</Link>
               </Button>
             </div>
-            <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-primex-black/15 pt-6">
+            <dl className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t text-center border-primex-black/15 pt-6">
               <div>
                 <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
                 <dd className="mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums">9</dd>
@@ -80,8 +80,8 @@ export default function Home() {
           </motion.div>
 
           {/* Produto como herói, bola como detalhe */}
-          <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative lg:col-span-5">
-            <div aria-hidden="true" className="absolute -right-28 -top-10 h-52 w-52 overflow-hidden rounded-full opacity-90">
+          <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative mt-16 w-full max-w-3xl text-left">
+            <div aria-hidden="true" className="absolute -right-10 -top-16 h-52 w-52 sm:-right-16 overflow-hidden rounded-full opacity-90">
               {showHero3D ? (
                 <Hero3D />
               ) : (

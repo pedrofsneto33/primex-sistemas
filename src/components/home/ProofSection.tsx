@@ -70,6 +70,54 @@ const PRODUCTS: Product[] = [
     ],
   },
   {
+    id: "eternityos",
+    name: "EternityOS",
+    audience: {
+      pt: "Para funerárias e planos assistenciais",
+      es: "Para funerarias y planes asistenciales",
+      en: "For funeral homes and assistance plans",
+    },
+    header: "#070b14",
+    steps: [
+      {
+        caption: "Associados, contratos e dependentes num sistema só",
+        title: "Painel da funerária",
+        rows: [
+          { label: "Associados ativos", value: "1.240", tag: "exemplo", tone: "green" },
+          { label: "Contratos vencendo", value: "18", tag: "este mês", tone: "amber" },
+          { label: "Inadimplência", value: "R$ 3.180,00", tag: "fila pronta", tone: "red" },
+        ],
+        cta: "Abrir operação do dia",
+      },
+      {
+        caption: "Ordem de serviço, capela e estoque na mesma tela",
+        title: "Ordem de serviço",
+        rows: [
+          { label: "Capela 1", tag: "em uso", tone: "amber" },
+          { label: "Equipe de plantão", tag: "confirmada", tone: "green" },
+          { label: "Estoque de urnas", value: "12 un." },
+        ],
+        cta: "Nova ordem de serviço",
+      },
+      {
+        caption: "Cobrança Pix, boleto e carnê na conta da funerária",
+        title: "Cobrança do plano",
+        rows: [
+          { label: "Mensalidade do plano", value: "R$ 89,90", tag: "Pix", tone: "green" },
+          { label: "Cai na conta da empresa", tag: "sem intermediário", tone: "dark" },
+        ],
+        cta: "Gerar cobrança",
+      },
+      {
+        caption: "Inadimplente entra na fila com mensagem pronta",
+        title: "WhatsApp",
+        rows: [],
+        bubble: "Olá! Identificamos a mensalidade do seu plano em aberto. Quer que eu envie o Pix para regularizar?",
+        done: "Carteirinha com QR Code do associado",
+      },
+    ],
+  },
+  {
     id: "cadeira",
     name: "Cadeira Cheia",
     audience: {
@@ -226,6 +274,10 @@ const CAPTIONS: Record<string, [string, string]> = {
   "A fila do dia traz só quem vale abordar": ["La fila del día trae solo a quien vale abordar", "The daily queue brings only worthwhile leads"],
   "Cada nicho tem seu vídeo: dor e solução": ["Cada nicho tiene su video: dolor y solución", "Each niche has its own video: pain and solution"],
   "Resposta pronta de amostra, sem venda forçada": ["Respuesta lista de muestra, sin venta forzada", "Ready sample reply, no forced selling"],
+  "Associados, contratos e dependentes num sistema só": ["Asociados, contratos y dependientes en un solo sistema", "Members, contracts and dependents in one system"],
+  "Ordem de serviço, capela e estoque na mesma tela": ["Orden de servicio, capilla y stock en la misma pantalla", "Service order, chapel and stock on the same screen"],
+  "Cobrança Pix, boleto e carnê na conta da funerária": ["Cobro Pix, boleto y carnê en la cuenta de la funeraria", "Pix, boleto and carnê billing into the funeral home's account"],
+  "Inadimplente entra na fila com mensagem pronta": ["El moroso entra en la fila con mensaje listo", "Overdue members enter the queue with a ready message"],
 }
 
 const STEP_MS = 3000

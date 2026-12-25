@@ -345,17 +345,17 @@ export const dictionary: Record<string, [string, string]> = {
     "Para barberías que viven de horarios agendados y clientes que faltan",
     "For barbershops that live by appointments and client no-shows",
   ],
-  "Agenda online da barbearia com acesso por papel: o dono tem o acesso de administrador, cada barbeiro entra só na própria agenda e o cliente marca pelo link, sem baixar aplicativo, com área própria por link privado. Escolhe barbeiro e serviço e pode deixar sinal via Pix para faltar menos. Caixa, comissão e clube de assinatura no mesmo sistema. Dono e barbeiro recuperam a senha por link de e-mail, e o dono pode desativar ou reativar barbeiro.": [
-    "Agenda en línea de la barbería con acceso por rol: el dueño tiene el acceso de administrador, cada barbero entra solo a su propia agenda y el cliente agenda por el enlace, sin descargar aplicación, con área propia por enlace privado. Elige barbero y servicio y puede dejar una seña vía Pix para faltar menos. Caja, comisiones y club de suscripción en el mismo sistema. El dueño y el barbero recuperan la contraseña por enlace de correo electrónico, y el dueño puede desactivar o reactivar a un barbero.",
-    "Online barbershop scheduling with role-based access: the owner has administrator access, each barber only sees their own schedule, and clients book through the link, without downloading an app, with their own area via a private link. They choose barber and service and can leave a Pix deposit to miss less. Cash register, commissions and subscription club in the same system. Owner and barber recover their password via an email link, and the owner can deactivate or reactivate a barber.",
+  "Agenda online da barbearia com acesso por papel: o dono tem o acesso de administrador, cada barbeiro entra só na própria agenda e o cliente marca pelo link, sem baixar aplicativo, com área própria por link privado. Escolhe barbeiro e serviço e pode deixar sinal via Pix para faltar menos. Caixa, comissão e clube de assinatura no mesmo sistema. Dono e barbeiro recuperam a senha por link de e-mail, e o dono pode desativar ou reativar barbeiro. No clube de assinatura, o corte fica reservado ao agendar e só é debitado quando o atendimento é concluído; se cancelar, a reserva volta.": [
+    "Agenda en línea de la barbería con acceso por rol: el dueño tiene el acceso de administrador, cada barbero entra solo a su propia agenda y el cliente agenda por el enlace, sin descargar aplicación, con área propia por enlace privado. Elige barbero y servicio y puede dejar una seña vía Pix para faltar menos. Caja, comisiones y club de suscripción en el mismo sistema. El dueño y el barbero recuperan la contraseña por enlace de correo electrónico, y el dueño puede desactivar o reactivar a un barbero. En el club de suscripción, el corte queda reservado al agendar y solo se debita cuando el servicio se concluye; si se cancela, la reserva vuelve.",
+    "Online barbershop scheduling with role-based access: the owner has administrator access, each barber only sees their own schedule, and clients book through the link, without downloading an app, with their own area via a private link. They choose barber and service and can leave a Pix deposit to miss less. Cash register, commissions and subscription club in the same system. Owner and barber recover their password via an email link, and the owner can deactivate or reactivate a barber. In the subscription club, the haircut is reserved when booking and only debited when the appointment is completed; if cancelled, the reservation is returned.",
   ],
   "Dono administrador, barbeiro só na própria agenda e cliente com link privado": [
     "Dueño administrador, barbero solo en su propia agenda y cliente con enlace privado",
     "Owner as administrator, barber only on their own schedule and client with a private link",
   ],
-  "Senha recuperável por link de e-mail para dono e barbeiro (dono também por códigos); trocar a senha encerra as sessões antigas": [
-    "Contraseña recuperable por enlace de correo electrónico para el dueño y el barbero (el dueño también por códigos); cambiar la contraseña cierra las sesiones anteriores",
-    "Password recovery via email link for owner and barber (owner also via codes); changing the password ends previous sessions",
+  "Senha recuperável por link de e-mail para dono e barbeiro (dono também por códigos); trocar a senha encerra as sessões antigas e há botão para encerrar todas as sessões": [
+    "Contraseña recuperable por enlace de correo electrónico para el dueño y el barbero (el dueño también por códigos); cambiar la contraseña cierra las sesiones anteriores y hay un botón para cerrar todas las sesiones",
+    "Password recovery via email link for owner and barber (owner also via codes); changing the password ends previous sessions and there is a button to sign out all sessions",
   ],
   "Dono pode desativar e reativar o acesso de cada barbeiro": [
     "El dueño puede desactivar y reactivar el acceso de cada barbero",
@@ -377,9 +377,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Caja, comisión de los barberos, productos e informes",
     "Cash register, barber commissions, products and reports",
   ],
-  "Clube de assinatura, avaliações e histórico do cliente": [
-    "Club de suscripción, evaluaciones e historial del cliente",
-    "Subscription club, reviews and client history",
+  "Clube de assinatura com corte reservado no agendamento e debitado só na conclusão, avaliações e histórico do cliente": [
+    "Club de suscripción con corte reservado al agendar y debitado solo al concluir, evaluaciones e historial del cliente",
+    "Subscription club with the haircut reserved at booking and debited only on completion, reviews and client history",
   ],
   "Instalável no celular, no Android e no iPhone": [
     "Instalable en el celular, en Android y en iPhone",

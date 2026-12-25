@@ -8,7 +8,7 @@ export const site = {
   legalName: "Primex Sistemas LTDA",
   cnpj: "55.536.885/0001-30",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.primexsistemas.com",
-  email: "pedrofsneto33@gmail.com",
+  email: "contato@primexsistemas.com",
   phoneDisplay: "(86) 98811-7925",
   phoneTel: "+5586988117925",
   whatsappNumber: "5586988117925",

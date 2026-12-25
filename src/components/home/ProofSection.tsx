@@ -1,9 +1,9 @@
 "use client"
 
 /**
- * Provas reais (25/12/2026): substitui a seção genérica "Hoje na sua empresa".
- * Mini-vídeos interativos dos produtos reais da PrimeX — telas fiéis aos
- * aplicativos, com dados de exemplo rotulados. Sem vídeo pesado: animação
+ * Demonstração ilustrativa (25/12/2026): substitui a seção genérica "Hoje na sua empresa".
+ * Mini-vídeos interativos ilustrativos — NÃO são as telas reais dos
+ * aplicativos; dados de exemplo rotulados e links para ver cada produto. Sem vídeo pesado: animação
  * leve em CSS/JS, play/pause, toque para avançar e respeito a
  * prefers-reduced-motion. Nenhum dado real de cliente é exibido.
  */
@@ -18,12 +18,14 @@ type Product = {
   name: string
   audience: Record<Lang, string>
   header: string
+  href: string
   steps: Step[]
 }
 
 const PRODUCTS: Product[] = [
   {
     id: "credores",
+    href: "https://credores.primexsistemas.com",
     name: "PrimeX Credores",
     audience: {
       pt: "Para quem empresta dinheiro e cobra",
@@ -71,6 +73,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "eternityos",
+    href: "https://eternityos.primexsistemas.com/landing",
     name: "EternityOS",
     audience: {
       pt: "Para funerárias e planos assistenciais",
@@ -119,6 +122,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "cadeira",
+    href: "https://barbearia.primexsistemas.com",
     name: "Cadeira Cheia",
     audience: {
       pt: "Agenda online da barbearia",
@@ -159,6 +163,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "agenda",
+    href: "https://agenda.primexsistemas.com",
     name: "Agenda Online",
     audience: {
       pt: "Salão, clínica e horário marcado",
@@ -198,6 +203,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crm",
+    href: "https://crm.primexsistemas.com",
     name: "CRM PrimeX",
     audience: {
       pt: "Prospecção local sem spam",
@@ -236,27 +242,30 @@ const PRODUCTS: Product[] = [
   },
 ]
 
-const UI: Record<Lang, { eyebrow: string; title: string; sub: string; note: string; tap: string }> = {
+const UI: Record<Lang, { eyebrow: string; title: string; sub: string; note: string; tap: string; links: string }> = {
   pt: {
-    eyebrow: "Provas reais",
-    title: "Veja os produtos funcionando.",
-    sub: "Nada de tela genérica: são as telas dos aplicativos da PrimeX, em mini-vídeos que você controla. Toque para avançar, pause quando quiser.",
-    note: "Demonstração interativa com dados de exemplo. Telas fiéis aos produtos reais.",
+    eyebrow: "Pequena demonstração",
+    title: "Uma pequena demonstração.",
+    sub: "Isto é só uma demonstração ilustrativa, com dados de exemplo — não são as telas reais dos aplicativos. Para olhar cada produto mais a fundo, use os links abaixo.",
+    note: "Demonstração ilustrativa: telas simplificadas e dados fictícios, só para dar a ideia do fluxo.",
     tap: "Toque na tela para avançar",
+    links: "Ver mais a fundo:",
   },
   es: {
-    eyebrow: "Pruebas reales",
-    title: "Mira los productos funcionando.",
-    sub: "Nada de pantalla genérica: son las pantallas de las aplicaciones de PrimeX, en minivideos que tú controlas. Toca para avanzar, pausa cuando quieras.",
-    note: "Demostración interactiva con datos de ejemplo. Pantallas fieles a los productos reales.",
+    eyebrow: "Pequeña demostración",
+    title: "Una pequeña demostración.",
+    sub: "Esto es solo una demostración ilustrativa, con datos de ejemplo — no son las pantallas reales de las aplicaciones. Para ver cada producto en detalle, usa los enlaces de abajo.",
+    note: "Demostración ilustrativa: pantallas simplificadas y datos ficticios, solo para mostrar la idea del flujo.",
     tap: "Toca la pantalla para avanzar",
+    links: "Ver en detalle:",
   },
   en: {
-    eyebrow: "Real proof",
-    title: "See the products working.",
-    sub: "No generic screens: these are the actual PrimeX app screens, in mini-videos you control. Tap to advance, pause anytime.",
-    note: "Interactive demo with sample data. Screens faithful to the real products.",
+    eyebrow: "Small demo",
+    title: "A small demonstration.",
+    sub: "This is only an illustrative demo with sample data — these are not the actual app screens. To look at each product in depth, use the links below.",
+    note: "Illustrative demo: simplified screens and fictional data, just to show the idea of the flow.",
     tap: "Tap the screen to advance",
+    links: "See in depth:",
   },
 }
 
@@ -366,6 +375,16 @@ export default function ProofSection() {
                 {lang === "pt" ? step.caption : CAPTIONS[step.caption]?.[lang === "es" ? 0 : 1] ?? step.caption}
               </p>
               <p className="mt-4 text-sm text-primex-gray-400">{ui.note}</p>
+              <p className="mt-6 text-sm font-bold text-primex-white">{ui.links}</p>
+              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                {PRODUCTS.map((p) => (
+                  <li key={p.id}>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-[15px] font-bold text-primex-green underline underline-offset-4">
+                      {p.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="mx-auto w-full max-w-[360px]">
@@ -402,7 +421,7 @@ export default function ProofSection() {
                 </button>
               </div>
 
-              {/* Celular com a tela real do produto */}
+              {/* Celular com tela ilustrativa da demonstração */}
               <button
                 onClick={advance}
                 aria-label={ui.tap}

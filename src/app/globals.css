@@ -169,7 +169,7 @@
   }
 
   body {
-    @apply bg-primex-black text-primex-white antialiased;
+    @apply bg-primex-white text-primex-ink antialiased;
     overflow-x: clip;
     overscroll-behavior-x: none;
   }
@@ -179,7 +179,7 @@
    SELECÃO DE TEXTO
    ======================================== */
 ::selection {
-  @apply bg-primex-green/30 text-primex-white;
+  @apply bg-primex-green/30 text-primex-ink;
 }
 
 /* ========================================
@@ -191,11 +191,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-primex-black;
+  @apply bg-primex-surface;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-primex-gray-700 rounded-full;
+  @apply bg-primex-gray-300 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {

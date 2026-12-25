@@ -1,53 +1,40 @@
-"use client"
-
-import { motion } from "motion/react"
 import { Mail } from "lucide-react"
 import { site } from "@/data/site"
 import { founderPhoto } from "@/data/founder-photo"
 
 export function FounderSection() {
   return (
-    <section className="py-20 px-6 bg-primex-black border-t border-primex-gray-800">
-      <div className="container mx-auto max-w-3xl">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-primex-white mb-4">
-            QUEM ESTÁ POR TRÁS
-          </h2>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col sm:flex-row items-center sm:items-start gap-6 rounded-2xl border border-primex-gray-800 bg-primex-dark p-8"
-        >
+    <section className="bg-primex-white">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-28">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Quem está por trás</p>
+        <h2 className="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+          Cada projeto passa <span className="text-primex-green-text">pelas mãos dele.</span>
+        </h2>
+        <div className="mt-12 flex max-w-3xl flex-col gap-8 rounded-[28px] border border-primex-line bg-primex-surface p-8 sm:flex-row sm:items-start md:p-10">
           <img
             src={founderPhoto}
             alt="Pedro, fundador da Primex Sistemas"
             width={800}
             height={1000}
             loading="lazy"
-            className="w-44 h-56 sm:w-48 sm:h-60 shrink-0 rounded-2xl object-cover object-top border border-primex-green/25 shadow-lg shadow-black/40"
+            className="h-56 w-44 shrink-0 rounded-[24px] border border-primex-line object-cover object-top sm:h-60 sm:w-48"
           />
-          <div className="text-center sm:text-left">
-            <h3 className="font-display text-xl text-primex-white font-semibold">Pedro</h3>
-            <p className="text-primex-green text-sm font-medium mb-3">
-              Fundador · Engenharia de Software e IA
-            </p>
-            <p className="text-primex-gray-300 text-sm leading-relaxed mb-4">
+          <div>
+            <h3 className="font-display text-3xl font-extrabold tracking-tight">Pedro</h3>
+            <p className="mt-2 text-sm font-bold text-primex-green-text">Fundador · Engenharia de Software e IA</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-primex-gray-700">
               Desenvolve sistemas sob medida e soluções com inteligência artificial, da ideia ao deploy.
               Cada projeto da Primex passa pelas mãos dele.
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 text-sm text-primex-gray-300 hover:text-primex-green transition-colors"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primex-ink underline decoration-primex-green decoration-2 underline-offset-4 transition-colors hover:text-primex-green-text"
             >
-              <Mail className="w-4 h-4" />
+              <Mail size={18} aria-hidden="true" />
               {site.email}
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -1,43 +1,43 @@
-"use client"
-import { Globe, Smartphone, Settings, Brain, Package, ExternalLink, type LucideIcon } from "lucide-react"
-import { motion } from "motion/react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Globe, Smartphone, Settings, Brain, Package, ArrowUpRight, type LucideIcon } from "lucide-react"
 import type { Case } from "@/types"
+
 const categoryIconMap: Record<string, LucideIcon> = { produtos: Package, web: Globe, mobile: Smartphone, sistemas: Settings, ia: Brain }
 const categoryLabelMap: Record<string, string> = { produtos: "Produto Primex", web: "Web", mobile: "Mobile", sistemas: "Sistemas", ia: "IA & Automação" }
-export function CaseCard({ caseItem, index }: { caseItem: Case; index: number }) {
+
+export function CaseCard({ caseItem }: { caseItem: Case }) {
   const IconComponent = categoryIconMap[caseItem.category] || Globe
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }} className="h-full">
-      <Card className="h-full bg-primex-dark border-primex-gray-800 hover:border-primex-green transition-all duration-300 flex flex-col overflow-hidden group">
-        <div className="h-40 bg-gradient-to-br from-primex-green/20 via-primex-dark to-primex-black flex items-center justify-center relative border-b border-primex-gray-800">
-          <div className="w-16 h-16 rounded-2xl bg-primex-green/10 flex items-center justify-center text-primex-green group-hover:scale-110 transition-transform">
-            <IconComponent className="w-8 h-8" />
-          </div>
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-primex-green/10 text-primex-green border border-primex-green/20">{categoryLabelMap[caseItem.category] || caseItem.category}</span>
-          </div>
+    <article className="flex flex-col rounded-[28px] border border-primex-line bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] transition-colors hover:border-primex-green">
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
+          <IconComponent size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
+        </span>
+        <span className="rounded-full bg-primex-green-soft px-3 py-1.5 text-xs font-bold text-primex-green-text">
+          {categoryLabelMap[caseItem.category] || caseItem.category}
+        </span>
+      </div>
+      <p className="mt-6 text-sm font-semibold text-primex-green-text">{caseItem.tag}</p>
+      <h3 className="mt-2 font-display text-[28px] font-extrabold leading-tight tracking-tight">{caseItem.title}</h3>
+      <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{caseItem.description}</p>
+      {caseItem.technologies && caseItem.technologies.length > 0 && (
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {caseItem.technologies.map((tech) => (
+            <li key={tech} className="rounded-full bg-primex-surface px-3 py-1.5 text-xs font-semibold text-primex-gray-700">{tech}</li>
+          ))}
+        </ul>
+      )}
+      {caseItem.url && (
+        <div className="mt-auto pt-8">
+          <a
+            href={caseItem.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-6 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+          >
+            Ver produto <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
-        <CardContent className="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <span className="text-primex-green text-xs font-semibold tracking-wide uppercase">{caseItem.tag}</span>
-            <h3 className="font-display text-xl text-primex-white group-hover:text-primex-green transition-colors mt-2 mb-3">{caseItem.title}</h3>
-            <p className="text-primex-gray-300 text-sm leading-relaxed mb-6">{caseItem.description}</p>
-          </div>
-          <div>
-            {caseItem.technologies && caseItem.technologies.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {caseItem.technologies.map((tech) => (<span key={tech} className="rounded bg-primex-gray-900 text-primex-gray-300 text-xs px-2 py-1 border border-primex-gray-800">{tech}</span>))}
-              </div>
-            )}
-            {caseItem.url && (
-              <a href={caseItem.url} target="_blank" rel="noopener noreferrer" className="pt-4 border-t border-primex-gray-800 flex items-center gap-2 text-primex-green text-sm font-medium hover:underline">
-                <ExternalLink className="w-4 h-4 shrink-0" />Ver produto
-              </a>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+      )}
+    </article>
   )
 }

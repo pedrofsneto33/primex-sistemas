@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Sparkles } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { ArrowRight } from "lucide-react"
 import { posts, formatPostDate } from "@/data/posts"
+import { PageHero } from "@/components/shared/PageHero"
 
 export const metadata: Metadata = {
   title: "Blog — Primex Sistemas",
@@ -12,44 +12,36 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <>
-      <section className="relative py-32 bg-primex-black text-center overflow-hidden border-b border-primex-gray-800">
-        <div className="container mx-auto px-6 relative z-10 max-w-4xl">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium">
-            <Sparkles className="w-4 h-4" />
-            BLOG
-          </span>
-          <h1 className="font-display text-5xl md:text-6xl font-bold text-primex-white mb-6 tracking-tight">
-            Tecnologia em <span className="text-primex-green">português claro</span>
-          </h1>
-          <p className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto leading-relaxed">
-            IA, software e o que isso muda nos negócios, sem jargão.
-          </p>
+    <div className="bg-primex-white text-primex-ink">
+      <PageHero
+        eyebrow="Blog"
+        title={<>Tecnologia em <span className="text-primex-green-text">português claro</span></>}
+        description="IA, software e o que isso muda nos negócios, sem jargão."
+      />
+      <section className="bg-primex-white">
+        <div className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-28">
+          <div className="grid max-w-3xl gap-6">
+            {posts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group block rounded-[28px] border border-primex-line bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] transition-colors hover:border-primex-green"
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-primex-green-text">
+                  {formatPostDate(post.date)} · {post.readingTime}
+                </p>
+                <h2 className="mt-4 font-display text-[28px] font-extrabold leading-tight tracking-tight">
+                  {post.title}
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{post.description}</p>
+                <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primex-green-text">
+                  Ler artigo <ArrowRight size={18} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-
-      <section className="py-20 bg-primex-black">
-        <div className="container mx-auto px-6 max-w-3xl space-y-6">
-          {posts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="block group">
-              <Card className="bg-primex-dark border-primex-gray-800 group-hover:border-primex-green transition-colors">
-                <CardContent className="p-8">
-                  <p className="text-primex-green text-xs font-semibold tracking-wide uppercase mb-3">
-                    {formatPostDate(post.date)} · {post.readingTime}
-                  </p>
-                  <h2 className="font-display text-2xl text-primex-white font-semibold mb-3 group-hover:text-primex-green transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="text-primex-gray-300 leading-relaxed mb-4">{post.description}</p>
-                  <span className="inline-flex items-center gap-2 text-primex-green text-sm font-medium">
-                    Ler artigo <ArrowRight className="w-4 h-4" />
-                  </span>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
+    </div>
   )
 }

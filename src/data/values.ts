@@ -5,7 +5,7 @@ export const values: Value[] = [
     id: "innovacao",
     title: "Inovação",
     description:
-      "Estamos sempre na vanguarda da tecnologia, buscando soluções inovadoras para os desafios dos nossos clientes.",
+      "Produto pronto quando resolve. Sob medida quando o pronto não cabe na rotina.",
     icon: "Lightbulb",
   },
   {
@@ -19,15 +19,15 @@ export const values: Value[] = [
     id: "qualidade",
     title: "Qualidade",
     description:
-      "Entregamos produtos e serviços de alta qualidade, com padrões rigorosamente testados e validados.",
+      "Testar antes de entregar, conferir no celular e no computador, e corrigir o que quebrar.",
     icon: "Award",
   },
   {
     id: "parceria",
     title: "Parceria",
     description:
-      "Consideramos nossos clientes como parceiros. Juntos, construímos soluções que geram valor real para os negócios.",
-    icon: "Users",
+      "Entender o processo do cliente antes de desenhar o sistema, e seguir dando suporte depois.",
+    icon: "Handshake",
   },
 ]
 

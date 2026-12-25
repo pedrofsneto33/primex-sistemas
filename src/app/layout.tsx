@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#FFFFFF" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-primex-black font-sans text-primex-white antialiased">
+      <body className="flex min-h-screen flex-col bg-primex-white font-sans text-primex-ink antialiased">
         <TooltipProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

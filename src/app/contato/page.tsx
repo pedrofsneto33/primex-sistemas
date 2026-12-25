@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Mail, Phone, MapPin, Building2 } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
 import { ContactForm } from "@/components/contato/ContactForm"
+import { PageHero } from "@/components/shared/PageHero"
 import { site } from "@/data/site"
 
 export const metadata: Metadata = {
@@ -10,69 +10,64 @@ export const metadata: Metadata = {
 }
 
 const contactInfo = [
-  { icon: Mail, label: "E-mail", value: site.email },
-  { icon: Phone, label: "Telefone / WhatsApp", value: site.phoneDisplay },
+  { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
+  { icon: Phone, label: "Telefone / WhatsApp", value: site.phoneDisplay, href: `tel:${site.phoneTel}` },
   { icon: MapPin, label: "Atendimento", value: "Remoto, para todo o Brasil" },
   { icon: Building2, label: "Empresa", value: `${site.legalName} · CNPJ ${site.cnpj}` },
 ]
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="relative py-32 bg-primex-black text-center overflow-hidden border-b border-primex-gray-800">
-        <div className="container mx-auto px-6 relative z-10 max-w-4xl">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium">
-            FALE CONOSCO
-          </span>
-          <h1 className="font-display text-5xl md:text-6xl font-bold text-primex-white mb-6 tracking-tight">
-            Vamos <span className="text-primex-green">Conversar</span>
-          </h1>
-          <p className="text-lg md:text-xl text-primex-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Quer conhecer um produto Primex ou tem um projeto em mente? Conte o que você precisa e eu respondo pessoalmente.
-          </p>
-        </div>
-      </section>
-      <section className="py-20 bg-primex-black">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="bg-primex-white text-primex-ink">
+      <PageHero
+        eyebrow="Fale conosco"
+        title={<>Vamos <span className="text-primex-green-text">conversar</span></>}
+        description="Quer conhecer um produto Primex ou tem um projeto em mente? Conte o que você precisa e eu respondo pessoalmente."
+      />
+      <section className="bg-primex-white">
+        <div className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-28">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
             <div className="lg:col-span-2"><ContactForm /></div>
             <div className="space-y-6">
-              <Card className="bg-primex-dark border-primex-gray-800">
-                <CardContent className="p-6 space-y-6">
-                  <h3 className="font-display text-xl text-primex-white font-semibold">Informações de Contato</h3>
-                  <div className="space-y-4">
-                    {contactInfo.map((item, index) => {
-                      const Icon = item.icon
-                      return (
-                        <div key={index} className="flex items-start gap-4">
-                          <div className="w-10 h-10 rounded-xl bg-primex-green/10 flex items-center justify-center text-primex-green shrink-0">
-                            <Icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-primex-gray-300 font-medium">{item.label}</p>
-                            <p className="text-sm text-primex-white font-semibold mt-0.5">{item.value}</p>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-primex-dark border-primex-gray-800 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="h-64 bg-gradient-to-br from-primex-green/10 via-primex-dark to-primex-black flex flex-col items-center justify-center text-center p-6 border border-primex-gray-800">
-                    <div className="w-14 h-14 rounded-2xl bg-primex-green/10 flex items-center justify-center text-primex-green mb-3">
-                      <MapPin className="w-7 h-7" />
-                    </div>
-                    <h4 className="font-display text-primex-white font-semibold text-lg">Todo o Brasil</h4>
-                    <p className="text-primex-gray-300 text-xs mt-1">Atendimento remoto, onde o seu negócio estiver.</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="rounded-[28px] border border-primex-line bg-primex-surface p-8">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight">Informações de contato</h2>
+                <ul className="mt-6 space-y-5">
+                  {contactInfo.map((item) => {
+                    const Icon = item.icon
+                    const content = (
+                      <>
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primex-green-soft">
+                          <Icon size={22} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-xs font-bold uppercase tracking-wider text-primex-gray-700">{item.label}</span>
+                          <span className="mt-1 block break-words text-[15px] font-semibold">{item.value}</span>
+                        </span>
+                      </>
+                    )
+                    return (
+                      <li key={item.label}>
+                        {item.href ? (
+                          <a href={item.href} className="flex min-h-12 items-center gap-4 transition-colors hover:text-primex-green-text">{content}</a>
+                        ) : (
+                          <div className="flex min-h-12 items-center gap-4">{content}</div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+              <div className="rounded-[28px] bg-primex-black p-8 text-primex-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-gray-900">
+                  <MapPin size={24} strokeWidth={2} className="text-primex-green" aria-hidden="true" />
+                </span>
+                <h2 className="mt-6 font-display text-2xl font-extrabold tracking-tight">Todo o Brasil</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-primex-gray-300">Atendimento remoto, onde o seu negócio estiver.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

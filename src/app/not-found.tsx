@@ -1,73 +1,47 @@
 import Link from "next/link"
-import { Home, ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
+
+const links = [
+  { href: "/solucoes", label: "Soluções" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/cases", label: "Projetos" },
+  { href: "/contato", label: "Contato" },
+]
 
 export default function NotFound() {
   return (
-    <section className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-6 bg-primex-black relative overflow-hidden">
-      {/* Glow verde difuso no fundo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primex-green/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-xl mx-auto text-center relative z-10 py-20">
-        <span className="inline-block px-4 py-1.5 mb-6 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green text-sm font-medium">
-          Erro 404
-        </span>
-
-        <h1 className="font-display text-[120px] md:text-[180px] font-bold leading-none tracking-tighter mb-4 select-none">
-          <span className="text-primex-green">4</span>
-          <span className="text-primex-white">0</span>
-          <span className="text-primex-green">4</span>
+    <section className="bg-primex-white text-primex-ink">
+      <div className="mx-auto max-w-[1200px] px-6 pb-16 pt-32 md:pb-28 md:pt-40">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Erro 404</p>
+        <h1 className="mt-6 font-display text-[96px] font-extrabold leading-none tracking-tight md:text-[160px]">
+          40<span className="text-primex-green-text">4</span>
         </h1>
-
-        <h2 className="font-display text-2xl md:text-3xl text-primex-white mb-4 font-semibold">
-          Ops! A página que você procura não existe.
+        <h2 className="mt-8 max-w-2xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight md:text-5xl">
+          Essa página não existe.
         </h2>
-
-        <p className="text-primex-gray-300 max-w-md mx-auto mb-8 text-base">
-          Ela pode ter sido movida, removida ou você digitou o endereço errado. Vamos te ajudar a voltar para o caminho certo.
+        <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-primex-gray-700">
+          Ela pode ter sido movida, removida ou você digitou o endereço errado.
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          <Button
-            asChild
-            size="lg"
-            className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold h-12 px-6"
-          >
-            <Link href="/">
-              <Home className="mr-2 w-4 h-4" />
-              Voltar para Home
-            </Link>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="border-primex-gray-700 text-primex-white hover:bg-primex-gray-900 h-12 px-6"
-          >
-            <Link href="/contato">
-              <ArrowLeft className="mr-2 w-4 h-4" />
-              Fale Conosco
-            </Link>
-          </Button>
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <Link href="/" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-green-hover">
+            Voltar para a home <ArrowRight size={20} aria-hidden="true" />
+          </Link>
+          <Link href="/contato" className="inline-flex min-h-[52px] items-center justify-center rounded-full border-2 border-primex-black bg-primex-white px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-surface">
+            Fale Conosco
+          </Link>
         </div>
-
-        <div className="pt-8 border-t border-primex-gray-800">
-          <p className="text-primex-gray-400 text-sm mb-4">Ou explore nossas páginas principais:</p>
-          <div className="flex flex-wrap gap-6 justify-center">
-            <Link href="/solucoes" className="text-primex-green hover:underline text-sm font-medium">
-              Soluções
-            </Link>
-            <Link href="/sobre" className="text-primex-green hover:underline text-sm font-medium">
-              Sobre
-            </Link>
-            <Link href="/cases" className="text-primex-green hover:underline text-sm font-medium">
-              Cases
-            </Link>
-            <Link href="/contato" className="text-primex-green hover:underline text-sm font-medium">
-              Contato
-            </Link>
-          </div>
-        </div>
+        <nav aria-label="Páginas principais" className="mt-14 border-t border-primex-line pt-8">
+          <p className="text-sm font-semibold text-primex-gray-700">Ou explore:</p>
+          <ul className="mt-3 flex flex-wrap gap-x-8">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold text-primex-green-text underline decoration-primex-green decoration-2 underline-offset-4">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

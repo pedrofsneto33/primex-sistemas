@@ -71,7 +71,7 @@ export function Logo({ className, size = 32, dark = false }: LogoProps): JSX.Ele
         <span style={{ fontFamily: "var(--font-display)", fontWeight: 700 }} className={`${dark ? "text-primex-ink" : "text-[color:var(--primex-white)]"} tracking-tight`}>
           PRIMEX
         </span>
-        <span className="text-[color:var(--primex-green)] font-medium tracking-[0.15em] uppercase text-xs">
+        <span className="text-primex-green-text font-medium tracking-[0.15em] uppercase text-xs">
           Sistemas
         </span>
       </span>

@@ -158,9 +158,11 @@ export const products: Product[] = [
     title: "Cadeira Cheia",
     audience: "Para barbearia que vive de horário marcado e furo de cliente",
     description:
-      "Agenda online da barbearia com acesso por papel: o dono tem o acesso de administrador, cada barbeiro entra só na própria agenda e o cliente marca pelo link, sem baixar aplicativo, com área própria por link privado. Escolhe barbeiro e serviço e pode deixar sinal via Pix para faltar menos. Caixa, comissão e clube de assinatura no mesmo sistema.",
+      "Agenda online da barbearia com acesso por papel: o dono tem o acesso de administrador, cada barbeiro entra só na própria agenda e o cliente marca pelo link, sem baixar aplicativo, com área própria por link privado. Escolhe barbeiro e serviço e pode deixar sinal via Pix para faltar menos. Caixa, comissão e clube de assinatura no mesmo sistema. Dono e barbeiro recuperam a senha por link de e-mail, e o dono pode desativar ou reativar barbeiro.",
     features: [
       "Dono administrador, barbeiro só na própria agenda e cliente com link privado",
+      "Senha recuperável por link de e-mail para dono e barbeiro (dono também por códigos); trocar a senha encerra as sessões antigas",
+      "Dono pode desativar e reativar o acesso de cada barbeiro",
       "Agendamento pelo link, com duração real de cada serviço",
       "Sinal via Pix copia-e-cola, confirmado pela barbearia",
       "Fila de espera, lembrete e chamada pelo WhatsApp",

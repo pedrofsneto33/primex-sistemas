@@ -80,7 +80,7 @@ export default function Home() {
           </motion.div>
 
           {/* Produto como herói, bola como detalhe */}
-          <motion.div style={{ y: yPanel }} className="relative lg:col-span-5">
+          <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative lg:col-span-5">
             <div aria-hidden="true" className="absolute -right-10 -top-16 h-64 w-64 opacity-90">
               {showHero3D ? (
                 <Hero3D />
@@ -139,7 +139,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8 }}
-            className="font-display text-[11vw] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.5rem]"
+            data-scrub-title className="font-display text-[11vw] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5.5rem]"
           >
             Nove produtos no ar.
             <br />

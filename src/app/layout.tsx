@@ -5,6 +5,7 @@ import { Navbar } from "@/components/shared/Navbar"
 import { Footer } from "@/components/shared/Footer"
 import { ScrollProgress } from "@/components/shared/ScrollProgress"
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton"
+import { SmoothScroll } from "@/components/shared/SmoothScroll"
 import { site } from "@/data/site"
 import "./globals.css"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </head>
       <body className="min-h-screen flex flex-col bg-primex-black text-primex-white antialiased">
-        <TooltipProvider><ScrollProgress /><Navbar /><main className="flex-1 pt-16">{children}</main><Footer /><WhatsAppButton /></TooltipProvider>
+        <TooltipProvider><SmoothScroll /><ScrollProgress /><Navbar /><main className="flex-1 pt-16">{children}</main><Footer /><WhatsAppButton /></TooltipProvider>
       </body>
     </html>
   )

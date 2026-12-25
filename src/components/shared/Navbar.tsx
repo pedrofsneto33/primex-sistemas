@@ -32,9 +32,9 @@ export function Navbar() {
   }, [isOpen])
 
   return (
-    <header className={["fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      isScrolled ? "bg-primex-black/90 lg:backdrop-blur-xl lg:bg-primex-black/60 border-b border-primex-white/10 shadow-lg shadow-primex-green/5"
-        : "bg-primex-black/70 lg:backdrop-blur-md lg:bg-primex-black/30 border-b border-transparent"].join(" ")}>
+    <header className={["fixed top-3 left-3 right-3 z-50 rounded-full transition-all duration-500",
+      isScrolled ? "bg-primex-black/95 shadow-2xl shadow-primex-black/30"
+        : "bg-primex-black/90 shadow-xl shadow-primex-black/20"].join(" ")}>
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primex-green/40 to-transparent" />
       <nav className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         <Logo size={32} />
@@ -49,7 +49,7 @@ export function Navbar() {
           ))}
         </ul>
         <div className="hidden lg:block">
-          <Button asChild className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold backdrop-blur-sm">
+          <Button asChild className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold rounded-full">
             <Link href="/contato">Fale Conosco</Link>
           </Button>
         </div>
@@ -58,7 +58,7 @@ export function Navbar() {
         </button>
       </nav>
       {isOpen && (
-        <div className="lg:hidden fixed inset-0 top-16 bg-primex-black/95 border-t border-primex-white/10">
+        <div className="lg:hidden fixed inset-0 top-20 rounded-[2rem] bg-primex-black/95 border border-primex-white/10">
           <ul className="flex flex-col items-center justify-center h-full gap-8 px-6">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -68,7 +68,7 @@ export function Navbar() {
               </li>
             ))}
             <li className="mt-4">
-              <Button asChild size="lg" className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold">
+              <Button asChild size="lg" className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold rounded-full">
                 <Link href="/contato" onClick={() => setIsOpen(false)}>Fale Conosco</Link>
               </Button>
             </li>

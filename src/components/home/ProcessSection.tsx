@@ -33,7 +33,7 @@ const steps: { number: string; title: string; description: string; icon: LucideI
 
 export default function ProcessSection() {
   return (
-    <section className="py-24 px-6 bg-primex-dark relative overflow-hidden">
+    <section className="py-28 md:py-36 px-6 bg-primex-black relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,200,83,0.08),transparent_50%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -51,9 +51,9 @@ export default function ProcessSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold text-primex-white mb-4"
+            className="font-display text-[11vw] sm:text-6xl lg:text-[5rem] font-bold leading-[1.02] tracking-tight text-primex-white mb-4"
           >
-            COMO <span className="text-primex-green">TRABALHAMOS</span>
+            Como <span className="text-primex-green">trabalhamos.</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

@@ -7,38 +7,38 @@ export interface FaqItem {
 export const faqItems: FaqItem[] = [
   {
     id: "1",
-    question: "Quanto custa desenvolver um projeto?",
+    question: "Quanto custa?",
     answer:
-      "O investimento varia conforme a complexidade, prazo e escopo do projeto. Fazemos um diagnóstico gratuito e apresentamos uma proposta personalizada com valores transparentes. Entre em contato para conversarmos sobre sua necessidade.",
+      "Os produtos prontos têm preço publicado nesta página, a partir de R$ 49/mês. Para sistema sob medida, fazemos um diagnóstico gratuito e apresentamos escopo, prazo e preço fechado por escrito antes de começar.",
   },
   {
     id: "2",
-    question: "Qual é o prazo médio de entrega?",
+    question: "Qual é o prazo de entrega?",
     answer:
-      "Projetos menores (sites institucionais, landing pages) ficam prontos entre 2 e 4 semanas. Sistemas mais complexos (ERPs, apps mobile, IA) podem levar de 2 a 6 meses. Definimos o cronograma junto com você na fase de descoberta.",
+      "Produto pronto você começa a usar no cadastro, com teste de 7 dias nos planos que oferecem teste. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.",
   },
   {
     id: "3",
     question: "Vocês oferecem suporte após a entrega?",
     answer:
-      "Sim! Todos os nossos projetos incluem período de garantia e suporte. Também oferecemos planos de manutenção contínua com monitoramento, atualizações e melhorias evolutivas.",
+      "Sim. O suporte é pelo WhatsApp, de segunda a sexta à tarde, com a mesma equipe que fez o sistema. Nos produtos prontos, suporte e atualizações estão incluídos no plano.",
   },
   {
     id: "4",
     question: "Como funciona o processo de trabalho?",
     answer:
-      "Trabalhamos em 4 etapas: Descoberta (entendemos seu negócio), Design (prototipamos a solução), Desenvolvimento (codificamos com qualidade) e Entrega & Suporte (publicamos e evoluímos continuamente). Você acompanha tudo em tempo real.",
+      "Em três passos: conversa para entender a sua rotina, proposta com preço fechado e entrega com treinamento de uso. Você aprova cada etapa antes da seguinte começar.",
   },
   {
     id: "5",
-    question: "Vocês trabalham com quais tecnologias?",
+    question: "Preciso instalar alguma coisa?",
     answer:
-      "Usamos o que há de mais moderno: React, Next.js, Node.js, TypeScript, React Native, Python, PostgreSQL, AWS, além de soluções de IA como OpenAI e LangChain. Escolhemos a stack ideal para cada projeto.",
+      "Não. Os sistemas abrem no navegador do celular e do computador e podem ser instalados na tela inicial como aplicativo, no Android e no iPhone, sem loja de aplicativo.",
   },
   {
     id: "6",
     question: "Vocês atendem empresas de todo o Brasil?",
     answer:
-      "Sim! Atendemos clientes em todo o território nacional de forma 100% remota, com reuniões online e comunicação transparente por canais como WhatsApp, e-mail e videoconferência.",
+      "Sim. Somos de Teresina e atendemos todo o Brasil de forma remota, com conversa e suporte pelo WhatsApp e e-mail.",
   },
 ]

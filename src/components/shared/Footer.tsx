@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Mail, Phone, MapPin } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { Logo } from "@/components/shared/Logo"
 import { site } from "@/data/site"
 
@@ -25,67 +25,74 @@ const produtos = [
   { href: "https://fiscal.primexsistemas.com", label: "PrimeX Fiscal", external: true },
 ]
 
-const contactInfo = [
-  { icon: Mail, label: site.email, href: `mailto:${site.email}` },
-  { icon: Phone, label: site.phoneDisplay, href: `tel:${site.phoneTel}` },
-  { icon: MapPin, label: "Atendimento em todo o Brasil" },
-]
-
 export function Footer() {
   return (
-    <footer className="bg-primex-dark border-t border-primex-gray-800">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-          <div className="space-y-4">
-            <Logo size={40} />
-            <p className="text-primex-gray-300 text-sm leading-relaxed mt-2">
-              <span className="text-primex-green font-semibold">Empresa de Teresina</span>, com CNPJ e 10 anos de experiência em tecnologia.
+    <footer className="border-t border-primex-line bg-primex-white text-primex-ink">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+          <div>
+            <Logo size={40} dark />
+            <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-primex-gray-700">
+              Empresa de Teresina, com CNPJ e 10 anos de experiência. Sistemas prontos e sob medida para a rotina da sua empresa.
             </p>
           </div>
-          <div className="space-y-3">
-            <h3 className="font-display text-sm font-semibold text-primex-white uppercase tracking-wider mb-4">Navegação</h3>
-            <ul className="space-y-2">
+          <nav aria-label="Rodapé">
+            <h3 className="text-sm font-bold uppercase tracking-wider">Navegação</h3>
+            <ul className="mt-4">
               {navegacao.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-primex-gray-300 hover:text-primex-green transition-colors text-sm">{item.label}</Link>
+                  <Link href={item.href} className="inline-flex min-h-11 items-center text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="space-y-3">
-            <h3 className="font-display text-sm font-semibold text-primex-white uppercase tracking-wider mb-4">Produtos</h3>
-            <ul className="space-y-2">
+          </nav>
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider">Produtos</h3>
+            <ul className="mt-4">
               {produtos.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-primex-gray-300 hover:text-primex-green transition-colors text-sm">{item.label}</Link>
+                  <Link
+                    href={item.href}
+                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-flex min-h-11 items-center text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text"
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="space-y-4">
-            <h3 className="font-display text-sm font-semibold text-primex-white uppercase tracking-wider mb-4">Contato</h3>
-            <ul className="space-y-3">
-              {contactInfo.map((item) => (
-                <li key={item.label} className="flex items-start gap-3 text-sm">
-                  <item.icon className="text-primex-green shrink-0 mt-0.5" size={16} />
-                  {"href" in item && item.href ? (
-                    <a href={item.href} className="text-primex-gray-300 hover:text-primex-green transition-colors">{item.label}</a>
-                  ) : (
-                    <span className="text-primex-gray-300">{item.label}</span>
-                  )}
-                </li>
-              ))}
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider">Contato</h3>
+            <ul className="mt-4 space-y-1">
+              <li>
+                <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-3 text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text">
+                  <Mail size={18} className="shrink-0 text-primex-green-text" aria-hidden="true" />
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${site.phoneTel}`} className="inline-flex min-h-11 items-center gap-3 text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text">
+                  <Phone size={18} className="shrink-0 text-primex-green-text" aria-hidden="true" />
+                  {site.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex min-h-11 items-center gap-3 text-[15px] text-primex-gray-700">
+                <MapPin size={18} className="shrink-0 text-primex-green-text" aria-hidden="true" />
+                Teresina · atendimento em todo o Brasil
+              </li>
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-6 border-t border-primex-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-primex-gray-300 text-xs">
-            © {new Date().getFullYear()} {site.legalName} — CNPJ {site.cnpj}. Todos os direitos reservados.
+        <div className="mt-14 flex flex-col gap-3 border-t border-primex-line pt-8 text-sm text-primex-gray-700 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {site.legalName} — CNPJ {site.cnpj}
           </p>
-          <p className="text-primex-gray-300 text-xs">
-            <Link href="/privacidade" className="hover:text-primex-green hover:underline">Política de Privacidade</Link>
-          </p>
+          <Link href="/privacidade" className="inline-flex min-h-11 items-center transition-colors hover:text-primex-green-text">
+            Política de Privacidade
+          </Link>
         </div>
       </div>
     </footer>

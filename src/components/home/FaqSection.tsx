@@ -1,116 +1,34 @@
-"use client"
-
-import { useState } from "react"
-import { motion, AnimatePresence } from "motion/react"
 import { Plus } from "lucide-react"
 import { faqItems } from "@/data/faq"
 
 export default function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(null)
-
-  const toggle = (id: string) => {
-    setOpenId((current) => (current === id ? null : id))
-  }
-
   return (
-    <section className="py-20 md:py-28 px-6 bg-primex-offwhite text-primex-ink relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(0,200,83,0.06),transparent_60%)] pointer-events-none" />
+    <section className="bg-primex-surface text-primex-ink">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-28">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Perguntas frequentes</p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+              Antes de contratar<span className="text-primex-green-text">.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-primex-gray-700">
+              Preço, prazo e suporte — direto, sem letra miúda.
+            </p>
+          </div>
 
-      <div className="max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 mb-4 rounded-full border border-primex-green/30 bg-primex-green/5 text-primex-green-text text-sm font-medium"
-          >
-            Dúvidas frequentes
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold leading-[1.02] tracking-tight mb-4"
-          >
-            Antes de contratar<span className="text-primex-green">.</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-primex-gray-700 text-lg max-w-2xl mx-auto"
-          >
-            Preço, prazo e suporte — direto, sem letra miúda
-          </motion.p>
-        </div>
-
-        <div className="space-y-3">
-          {faqItems.map((item, index) => {
-            const isOpen = openId === item.id
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05, duration: 0.4 }}
-                className={[
-                  "rounded-3xl border transition-all duration-300 overflow-hidden backdrop-blur-sm",
-                  isOpen
-                    ? "bg-primex-white border-primex-green/50 shadow-lg"
-                    : "bg-primex-white border-primex-black/10 hover:border-primex-black/25",
-                ].join(" ")}
-              >
-                <button
-                  onClick={() => toggle(item.id)}
-                  className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left"
-                  aria-expanded={isOpen}
-                >
-                  <span
-                    className={[
-                      "font-display font-semibold text-base md:text-lg transition-colors pr-4",
-                      isOpen ? "text-primex-green-text" : "text-primex-ink",
-                    ].join(" ")}
-                  >
-                    {item.question}
+          <div className="divide-y divide-primex-line rounded-[28px] border border-primex-line bg-primex-white px-6 md:px-8">
+            {faqItems.map((item) => (
+              <details key={item.id} className="px-faq group">
+                <summary className="flex min-h-[64px] items-center justify-between gap-4 py-4 text-left font-display text-[17px] font-bold tracking-tight md:text-lg">
+                  {item.question}
+                  <span className="px-faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primex-green-soft text-primex-green-text">
+                    <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
                   </span>
-                  <span
-                    className={[
-                      "shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300",
-                      isOpen
-                        ? "bg-primex-green text-primex-black rotate-45"
-                        : "bg-primex-black/5 text-primex-gray-700",
-                    ].join(" ")}
-                  >
-                    <Plus size={16} />
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 md:px-6 pb-5 md:pb-6 pt-0">
-                        <div className="border-t border-primex-black/10 pt-4">
-                          <p className="text-primex-gray-700 text-sm md:text-base leading-relaxed">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            )
-          })}
+                </summary>
+                <p className="max-w-2xl pb-6 text-[16px] leading-relaxed text-primex-gray-700">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

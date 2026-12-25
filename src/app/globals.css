@@ -24,6 +24,10 @@
   --color-primex-gray-100: #E5E7EB;
   --color-primex-gray-300: #9CA3AF;
   --color-primex-gray-500: #6B7280;
+  /* Superfícies e bordas derivadas da paleta oficial (25/12/2026) */
+  --color-primex-surface: #F5F5F0;
+  --color-primex-green-soft: #E7F6EE;
+  --color-primex-line: #E2E6E0;
 
   /* ========================================
      FONTES — Variáveis do next/font/google
@@ -204,7 +208,44 @@
 :focus-visible {
   @apply outline-none ring-2 ring-primex-green ring-offset-2 ring-offset-primex-offwhite;
 }
-/* Redesign 25/12/2026: marquee MRM + revelação suave */
-@keyframes primex-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.primex-marquee { animation: primex-marquee 28s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .primex-marquee { animation: none; } }
+
+/* ========================================
+   DESIGN TOKENS — home 25/12/2026
+   Cores exatas da marca; verde é o único destaque.
+   ======================================== */
+:root {
+  --px-green: #00c853;
+  --px-green-text: #007a33;
+  --px-green-soft: #e7f6ee;
+  --px-ink: #111111;
+  --px-black: #0a0a0a;
+  --px-surface: #f5f5f0;
+  --px-line: #e2e6e0;
+  --px-text-2: #3d3d3d;
+  --px-radius-card: 28px;
+  --px-radius-pill: 999px;
+  --px-shadow-card: 0 1px 2px rgb(10 10 10 / 0.04);
+  --px-section-y: clamp(64px, 10vw, 112px);
+}
+
+/* Entrada sutil, só CSS. Sem giro, sem pulo, sem parallax. */
+@keyframes px-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.px-rise { animation: px-rise 0.6s ease-out both; }
+.px-rise-1 { animation-delay: 0.08s; }
+.px-rise-2 { animation-delay: 0.16s; }
+.px-rise-3 { animation-delay: 0.24s; }
+@media (prefers-reduced-motion: reduce) {
+  .px-rise { animation: none; }
+}
+
+/* FAQ com <details>: acessível sem JavaScript */
+details.px-faq > summary { list-style: none; cursor: pointer; }
+details.px-faq > summary::-webkit-details-marker { display: none; }
+details.px-faq .px-faq-icon { transition: transform 0.2s ease; }
+details.px-faq[open] .px-faq-icon { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  details.px-faq .px-faq-icon { transition: none; }
+}

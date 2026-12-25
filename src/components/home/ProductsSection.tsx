@@ -1,89 +1,103 @@
-"use client"
-
 import Link from "next/link"
-import { useState } from "react"
-import { motion } from "motion/react"
-import { ArrowUpRight, Download } from "lucide-react"
+import {
+  ArrowUpRight,
+  CalendarCheck,
+  Check,
+  HeartHandshake,
+  MapPin,
+  MessageCircle,
+  Mic,
+  ReceiptText,
+  Scissors,
+  TrendingUp,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react"
 import { products } from "@/data/products"
 
-// Cards grandes alternando preto/branco/verde (Nubank), dor + preço
-// em destaque, detalhe completo preservado dentro do card.
-const themes = [
-  { card: "bg-primex-black text-primex-white", sub: "text-primex-gray-300", feat: "text-primex-gray-300", btn: "bg-primex-green text-primex-black hover:bg-primex-green-hover", num: "text-primex-green" },
-  { card: "bg-primex-white text-primex-ink border border-primex-black/10", sub: "text-primex-gray-700", feat: "text-primex-gray-700", btn: "bg-primex-black text-primex-white hover:bg-primex-gray-900", num: "text-primex-green" },
-  { card: "bg-primex-green text-primex-black", sub: "text-primex-black/80", feat: "text-primex-black/80", btn: "bg-primex-black text-primex-white hover:bg-primex-gray-900", num: "text-primex-black" },
-]
-
-const featuredIds = ["primex-credores", "cadeira-cheia", "presenca-local"]
-const featured = featuredIds.flatMap((id) => products.filter((p) => p.id === id))
-const others = products.filter((p) => !featuredIds.includes(p.id))
+const iconMap: Record<string, LucideIcon> = {
+  Wallet,
+  HeartHandshake,
+  MapPin,
+  TrendingUp,
+  MessageCircle,
+  CalendarCheck,
+  Mic,
+  Scissors,
+  ReceiptText,
+}
 
 export default function ProductsSection() {
-  const [showAll, setShowAll] = useState(false)
-  const visible = showAll ? [...featured, ...others] : featured
   return (
-    <section id="produtos" className="scroll-mt-16 bg-primex-offwhite px-6 py-20 text-primex-ink md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-          className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
-        >
-          Prontos para usar<span className="text-primex-green">.</span>
-        </motion.h2>
-        <p className="mt-6 max-w-2xl text-lg text-primex-gray-700">
-          Nove sistemas no ar, criados e mantidos pela PrimeX em Teresina.
-          Veja os três principais ou abra a lista completa.
+    <section id="produtos" className="scroll-mt-20 bg-primex-white text-primex-ink">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-28">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Produtos prontos</p>
+        <h2 className="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+          Nove sistemas no ar. <span className="text-primex-green-text">Preço na página.</span>
+        </h2>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-primex-gray-700">
+          Cada um resolve uma dor concreta da rotina. Escolha pelo seu problema, não pelo nome do sistema.
         </p>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {visible.map((product, index) => {
-            const t = themes[index % 3]
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => {
+            const Icon = iconMap[product.icon] ?? Wallet
             return (
-              <motion.article
+              <article
                 key={product.id}
                 id={product.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6 }}
-                className={`scroll-mt-24 flex flex-col rounded-3xl p-8 md:p-10 ${t.card} ${index === 0 ? "lg:col-span-2" : ""}`}
+                className="flex scroll-mt-24 flex-col rounded-[28px] border border-primex-line bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] transition-colors hover:border-primex-green"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className={`font-display text-sm font-bold tabular-nums ${t.num}`}>{String(index + 1).padStart(2, "0")}</span>
-                  <span className={`text-right text-sm font-medium ${t.sub}`}>{product.audience}</span>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
+                  <Icon size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
                 </div>
-                <h3 className="mt-6 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">{product.title}</h3>
-                <p className={`mt-4 max-w-2xl leading-relaxed ${t.sub}`}>{product.description}</p>
-                <p className={`mt-4 text-sm leading-relaxed ${t.feat}`}>{product.features.join(" · ")}</p>
+                <p className="mt-6 text-sm font-semibold text-primex-green-text">{product.audience}</p>
+                <h3 className="mt-2 font-display text-[28px] font-extrabold leading-tight tracking-tight">{product.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{product.description}</p>
+                <ul className="mt-5 space-y-2">
+                  {product.features.slice(0, 3).map((feature) => (
+                    <li key={feature} className="flex gap-2 text-sm leading-relaxed text-primex-gray-700">
+                      <Check size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-primex-green-text" aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-auto pt-8">
-                  <p className="font-display text-xl font-bold leading-snug tabular-nums md:text-2xl">{product.price ?? "Preço sob conversa"}</p>
-                  <div className="mt-5 flex flex-wrap items-center gap-4">
-                    <Link href={product.ctaHref} {...(product.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors ${t.btn}`}>
-                      {product.ctaLabel}
-                      <ArrowUpRight size={18} />
-                    </Link>
-                    {product.secondaryCtaHref && product.secondaryCtaLabel && (
-                      <a href={product.secondaryCtaHref} className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 opacity-80 hover:opacity-100">
-                        <Download size={16} />
-                        {product.secondaryCtaLabel}
-                      </a>
-                    )}
-                  </div>
+                  {product.price ? (
+                    <>
+                      <p className="font-display text-xl font-extrabold leading-snug tabular-nums">
+                        {product.price.split("·")[0].trim()}
+                      </p>
+                      {product.price.includes("·") && (
+                        <p className="mt-1 text-sm leading-relaxed text-primex-gray-700">
+                          {product.price.split("·").slice(1).join("·").trim()}
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <p className="font-display text-xl font-extrabold leading-snug">Preço sob conversa</p>
+                  )}
+                  <Link
+                    href={product.ctaHref}
+                    {...(product.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-4 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+                  >
+                    {product.ctaLabel}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                  {product.secondaryCtaHref && product.secondaryCtaLabel && (
+                    <a
+                      href={product.secondaryCtaHref}
+                      className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-semibold text-primex-ink underline underline-offset-4 transition-colors hover:text-primex-green-text"
+                    >
+                      {product.secondaryCtaLabel}
+                    </a>
+                  )}
                 </div>
-              </motion.article>
+              </article>
             )
           })}
         </div>
-        <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className="mt-10 inline-flex min-h-12 items-center rounded-full border border-primex-black/30 px-6 py-3 font-semibold hover:bg-primex-black/5">
-          {showAll ? "Mostrar menos" : `Ver todos os ${products.length} produtos`}
-        </button>
-        <p className="mt-10 max-w-2xl text-primex-gray-700">
-          Não achou o seu caso? Além dos produtos prontos, a gente cria sob
-          medida o que a sua empresa pedir — sistema, site, automação ou
-          integração. Conversa primeiro, preço fechado antes de começar.
-        </p>
       </div>
     </section>
   )

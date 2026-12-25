@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { Logo } from "@/components/shared/Logo"
-import { Button } from "@/components/ui/button"
 
 const navLinks = [
   { href: "/#produtos", label: "Produtos" },
@@ -17,60 +16,70 @@ const navLinks = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20)
-    handleScroll()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : ""
-    return () => { document.body.style.overflow = "" }
+    return () => {
+      document.body.style.overflow = ""
+    }
   }, [isOpen])
 
   return (
-    <header className={["fixed top-3 left-3 right-3 z-50 rounded-full transition-all duration-500",
-      isScrolled ? "bg-primex-white/95 shadow-lg shadow-primex-black/10 ring-1 ring-primex-black/10"
-        : "bg-primex-white/90 shadow-md shadow-primex-black/5 ring-1 ring-primex-black/10"].join(" ")}>
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primex-green/40 to-transparent" />
-      <nav className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white/95 backdrop-blur">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
         <Logo size={32} dark />
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="text-sm font-medium text-primex-ink hover:text-primex-green-text transition-colors relative group">
+              <Link
+                href={link.href}
+                className="inline-flex min-h-12 items-center text-[15px] font-medium text-primex-ink transition-colors hover:text-primex-green-text"
+              >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 right-0 h-px bg-primex-green scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
             </li>
           ))}
         </ul>
         <div className="hidden lg:block">
-          <Button asChild className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold rounded-full">
-            <Link href="/contato">Fale Conosco</Link>
-          </Button>
+          <Link
+            href="/contato"
+            className="inline-flex min-h-12 items-center rounded-full bg-primex-green px-6 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+          >
+            Fale Conosco
+          </Link>
         </div>
-        <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-primex-ink p-2 rounded-lg hover:bg-primex-white/5 transition-colors" aria-label={isOpen ? "Fechar menu" : "Abrir menu"}>
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="-mr-3 inline-flex min-h-12 min-w-12 items-center justify-center rounded-full text-primex-ink lg:hidden"
+          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isOpen}
+        >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
       {isOpen && (
-        <div className="lg:hidden fixed inset-0 top-20 rounded-[2rem] bg-primex-black/95 border border-primex-white/10">
-          <ul className="flex flex-col items-center justify-center h-full gap-8 px-6">
+        <div className="fixed inset-0 top-16 overflow-y-auto bg-primex-white lg:hidden">
+          <ul className="mx-auto flex max-w-[1200px] flex-col px-6 py-6">
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} onClick={() => setIsOpen(false)} className="text-2xl font-display text-primex-white hover:text-primex-green transition-colors">
+              <li key={link.href} className="border-b border-primex-line">
+                <Link
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className="flex min-h-14 items-center font-display text-2xl font-bold tracking-tight text-primex-ink"
+                >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li className="mt-4">
-              <Button asChild size="lg" className="bg-primex-green hover:bg-primex-green-hover text-primex-black font-semibold rounded-full">
-                <Link href="/contato" onClick={() => setIsOpen(false)}>Fale Conosco</Link>
-              </Button>
+            <li className="pt-8">
+              <Link
+                href="/contato"
+                onClick={() => setIsOpen(false)}
+                className="flex min-h-[52px] items-center justify-center rounded-full bg-primex-green px-8 text-base font-bold text-primex-black"
+              >
+                Fale Conosco
+              </Link>
             </li>
           </ul>
         </div>

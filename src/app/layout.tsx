@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "PrimeX Sistemas — sua empresa sem caderno, sem planilha e sem retrabalho",
+  title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
   description:
     "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida. Empresa de Teresina, com CNPJ e 10 anos de experiência.",
   keywords: ["PrimeX Credores", "EternityOS", "presença local", "CRM", "prospecção", "sistema sob medida", "automação"],
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: site.url,
     siteName: "Primex Sistemas",
-    title: "PrimeX Sistemas — sua empresa sem caderno, sem planilha e sem retrabalho",
+    title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
     description:
       "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PrimeX Sistemas — sua empresa sem caderno, sem planilha e sem retrabalho",
+    title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
     description:
       "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
   },

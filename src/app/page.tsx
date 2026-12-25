@@ -7,6 +7,13 @@ import FaqSection from "@/components/home/FaqSection"
 import CtaSection from "@/components/home/CtaSection"
 import { whatsappLink } from "@/data/site"
 
+const fazemos = [
+  { label: "Produtos prontos para usar", tag: "9 no ar", icon: Wallet },
+  { label: "Sistema sob medida", tag: "Do seu jeito", icon: CalendarCheck },
+  { label: "Sites e presença digital", tag: "Google", icon: MessageCircle },
+  { label: "Automação e integrações", tag: "Rotina", icon: Wallet },
+]
+
 const hoje = [
   { label: "Cliente vence hoje", tag: "Cobrar", icon: Wallet },
   { label: "Agenda de amanhã", tag: "12 horários", icon: CalendarCheck },
@@ -14,12 +21,12 @@ const hoje = [
   { label: "Pix recebido", tag: "R$ 497", icon: Wallet },
 ]
 
-const prova = ["9 produtos no ar", "A partir de R$ 49/mês", "Suporte seg a sex"]
+const prova = ["9 produtos no ar", "Sistema sob medida", "Suporte seg a sex"]
 
 export default function Home() {
   return (
     <div className="bg-primex-white text-primex-ink">
-      {/* HERO — uma ideia: sair do caderno. Texto à esquerda, produto à direita. */}
+      {/* HERO — posicionamento: tecnologia + sob medida. Texto à esquerda, oferta à direita. */}
       <section className="overflow-hidden">
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pb-16 pt-32 md:pb-24 md:pt-40 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
@@ -27,27 +34,27 @@ export default function Home() {
               Teresina · 10 anos de experiência
             </p>
             <h1 className="px-rise-1 mt-6 font-display text-[36px] font-extrabold leading-[1.05] tracking-tight md:text-[56px] lg:text-[60px]">
-              Sua empresa sem caderno, sem planilha e sem <span className="text-primex-green-text">retrabalho.</span>
+              Tecnologia para empresas que querem <span className="text-primex-green-text">crescer.</span>
             </h1>
             <p className="px-rise-2 mt-6 max-w-xl text-[17px] leading-relaxed text-primex-gray-700 md:text-lg">
-              Sistemas prontos a partir de R$ 49/mês pra cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida.
+              Produtos prontos para a rotina da sua empresa — e, além deles, criamos sob medida o que você pedir: sistema, site, automação ou integração.
             </p>
             <div className="px-rise-3 mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/#produtos"
                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
               >
-                Ver os produtos
+                Ver produtos e preços
                 <ArrowRight size={20} aria-hidden="true" />
               </Link>
               <a
-                href={whatsappLink("Olá! Vim pelo site da PrimeX Sistemas.")}
+                href={whatsappLink("Olá! Quero um sistema sob medida da PrimeX.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-primex-black bg-primex-white px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-surface"
               >
                 <MessageCircle size={20} aria-hidden="true" />
-                Falar no WhatsApp
+                Pedir sistema sob medida
               </a>
             </div>
             <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-primex-line pt-6 text-[15px] font-semibold">
@@ -71,9 +78,9 @@ export default function Home() {
                   </span>
                   <span className="h-1.5 w-10 rounded-full bg-primex-line" />
                 </div>
-                <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">Hoje na sua empresa</p>
+                <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">O que a PrimeX faz</p>
                 <ul className="space-y-2.5 px-4 py-4">
-                  {hoje.map((item) => (
+                  {fazemos.map((item) => (
                     <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-primex-surface px-4 py-3">
                       <item.icon size={20} strokeWidth={2} className="shrink-0 text-primex-green-text" />
                       <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{item.label}</span>
@@ -84,13 +91,9 @@ export default function Home() {
                   ))}
                 </ul>
                 <p className="px-5 pb-5 text-xs leading-relaxed text-primex-gray-700">
-                  Tela de exemplo. Uma tela só, sem caderno.
+                  Produto pronto ou sob medida: a PrimeX monta do jeito da sua empresa.
                 </p>
               </div>
-            </div>
-            <div className="absolute bottom-0 right-0 rounded-3xl border border-primex-line bg-primex-white px-5 py-4 shadow-[0_16px_32px_rgb(10_10_10/0.12)] sm:right-2">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primex-green-text">Pix recebido</p>
-              <p className="mt-1 font-display text-2xl font-extrabold tabular-nums">R$ 497</p>
             </div>
           </div>
         </div>
@@ -107,7 +110,7 @@ export default function Home() {
                   Você abre o celular e já sabe o que fazer.
                 </h2>
                 <p className="mt-5 max-w-md text-[17px] leading-relaxed text-primex-gray-300">
-                  Quem vence hoje, quem marcou amanhã, quem pediu orçamento. Sem procurar no caderno, sem caçar na conversa.
+                  Quem vence hoje, quem marcou amanhã, quem pediu orçamento. Tudo numa tela só.
                 </p>
               </div>
               <ul className="space-y-3">

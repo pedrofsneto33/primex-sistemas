@@ -41,11 +41,11 @@ export default function Home() {
           <motion.div style={{ y: yTitle }} className="lg:col-span-7">
             <p className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.25em] text-primex-green sm:text-xs">
               <span className="inline-block h-px w-10 bg-primex-green" />
-              Teresina · 10 anos de tecnologia
+              Teresina · 10 anos de experiência
             </p>
             <h1 className="font-display text-[13.5vw] font-bold leading-[0.98] tracking-tight sm:text-7xl lg:text-[6rem]">
-              Cobre, agende e venda sem{" "}
-              <span className="text-primex-green">caderno.</span>
+              Tecnologia para empresas que querem{" "}
+              <span className="text-primex-green">crescer.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-primex-gray-700 md:text-xl">
               Sistemas prontos e sob medida para o dia a dia da sua empresa.

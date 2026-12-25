@@ -104,7 +104,7 @@ export const products: Product[] = [
       "Funil: novo contato, orçamento, fechado e retorno",
       "Respostas prontas e histórico de cada conversa",
       "Quem envia e decide é a sua equipe; nada de envio automático escondido",
-      "No mercado, montar atendimento com IA no mercado custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado",
+      "No mercado, montar atendimento com IA custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado",
     ],
     price: "Para os 10 primeiros: R$ 997 de implantação + R$ 197/mês · Depois: R$ 1.497 + R$ 297/mês · Custos de conversa/template da Meta são do cliente, cobrados pela Meta à parte",
     ctaLabel: "Conversar sobre o atendimento",

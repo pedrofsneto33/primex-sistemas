@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "PrimeX Sistemas — Teresina, CNPJ e 10 anos de tecnologia"
+export const alt = "PrimeX Sistemas — Teresina, CNPJ e 10 anos de experiência"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           PRIMEX&nbsp;<span style={{ color: "#00C853" }}>SISTEMAS</span>
         </div>
         <div style={{ fontSize: 34, color: "#9CA3AF", marginTop: 28 }}>
-          Cobre, agende e venda sem caderno.
+          Tecnologia para empresas que querem crescer.
         </div>
       </div>
     ),

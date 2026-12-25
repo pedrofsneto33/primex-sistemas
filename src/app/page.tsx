@@ -5,14 +5,8 @@ import ServicesSection from "@/components/home/ServicesSection"
 import ProcessSection from "@/components/home/ProcessSection"
 import FaqSection from "@/components/home/FaqSection"
 import CtaSection from "@/components/home/CtaSection"
+import Hero3D from "@/components/home/Hero3D"
 import { whatsappLink } from "@/data/site"
-
-const fazemos = [
-  { label: "Produtos prontos para usar", tag: "9 no ar", icon: Wallet },
-  { label: "Sistema sob medida", tag: "Do seu jeito", icon: CalendarCheck },
-  { label: "Sites e presença digital", tag: "Google", icon: MessageCircle },
-  { label: "Automação e integrações", tag: "Rotina", icon: Wallet },
-]
 
 const hoje = [
   { label: "Cliente vence hoje", tag: "Cobrar", icon: Wallet },
@@ -67,35 +61,7 @@ export default function Home() {
             </ul>
           </div>
 
-          {/* Visual: celular com a rotina sobre fundo verde clarinho. Tela de exemplo, sem foto genérica. */}
-          <div className="relative mx-auto w-full max-w-[460px] pb-8" aria-hidden="true">
-            <div className="absolute inset-y-10 right-0 w-[82%] rounded-[32px] bg-primex-green-soft" />
-            <div className="relative w-[340px] max-w-full rounded-[40px] bg-primex-black p-2.5 shadow-[0_24px_48px_rgb(10_10_10/0.18)]">
-              <div className="overflow-hidden rounded-[32px] bg-primex-white">
-                <div className="flex items-center justify-between px-5 pb-2 pt-4">
-                  <span className="font-display text-sm font-extrabold tracking-tight">
-                    PRIMEX<span className="text-primex-green-text"> Sistemas</span>
-                  </span>
-                  <span className="h-1.5 w-10 rounded-full bg-primex-line" />
-                </div>
-                <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">O que a PrimeX faz</p>
-                <ul className="space-y-2.5 px-4 py-4">
-                  {fazemos.map((item) => (
-                    <li key={item.label} className="flex items-center gap-3 rounded-2xl bg-primex-surface px-4 py-3">
-                      <item.icon size={20} strokeWidth={2} className="shrink-0 text-primex-green-text" />
-                      <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{item.label}</span>
-                      <span className="shrink-0 rounded-full bg-primex-green px-2.5 py-1 text-[11px] font-bold text-primex-black">
-                        {item.tag}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="px-5 pb-5 text-xs leading-relaxed text-primex-gray-700">
-                  Produto pronto ou sob medida: a PrimeX monta do jeito da sua empresa.
-                </p>
-              </div>
-            </div>
-          </div>
+          <Hero3D />
         </div>
       </section>
 

@@ -1,243 +1,114 @@
 "use client"
 
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react"
-import { Canvas, useFrame } from "@react-three/fiber"
-import * as THREE from "three"
+import { useEffect, useRef } from "react"
+import { CalendarCheck, MessageCircle, Wallet } from "lucide-react"
 
-// Bloom (post-processing) só no desktop: no celular é o maior custo de GPU.
-// Carregado sob demanda para nem baixar esse código no mobile.
-const HeroEffects = lazy(() => import("./HeroEffects"))
+const fazemos = [
+  { label: "Produtos prontos para usar", tag: "9 no ar", icon: Wallet },
+  { label: "Sistema sob medida", tag: "Do seu jeito", icon: CalendarCheck },
+  { label: "Sites e presença digital", tag: "Google", icon: MessageCircle },
+  { label: "Automação e integrações", tag: "Rotina", icon: Wallet },
+]
 
-function useIsMobile() {
-  const [isMobile] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 768px), (pointer: coarse)").matches
-  )
-  return isMobile
-}
-
-function CoreShape({ isMobile }: { isMobile: boolean }) {
-  const meshRef = useRef<THREE.Mesh>(null)
-
-  const geometry = useMemo(() => new THREE.IcosahedronGeometry(1.4, 1), [])
-
-  const material = useMemo(
-    () =>
-      isMobile
-        ? // Material padrão no celular: o físico com clearcoat pesa no fragment shader
-          new THREE.MeshStandardMaterial({
-            color: "#00C853",
-            emissive: "#00C853",
-            emissiveIntensity: 0.35,
-            metalness: 0.85,
-            flatShading: true,
-            roughness: 0.2,
-          })
-        : new THREE.MeshPhysicalMaterial({
-            color: "#00C853",
-            emissive: "#00C853",
-            emissiveIntensity: 0.4,
-            metalness: 0.9,
-            flatShading: true,
-            roughness: 0.15,
-            clearcoat: 1,
-            clearcoatRoughness: 0.1,
-          }),
-    [isMobile]
-  )
-
-  useFrame((state, delta) => {
-    if (!meshRef.current) return
-    const d = Math.min(delta, 0.05)
-    meshRef.current.rotation.x += d * 0.15
-    meshRef.current.rotation.y += d * 0.2
-
-    const targetX = state.pointer.y * 0.15
-    const targetY = state.pointer.x * 0.15
-    meshRef.current.rotation.x += (targetX - meshRef.current.rotation.x) * 0.02
-    meshRef.current.rotation.y += (targetY - meshRef.current.rotation.y) * 0.02
-
-    // Flutuação (antes vinha do drei/Float; inline evita baixar a lib inteira)
-    meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.2) * 0.1
-  })
-
-  return <mesh ref={meshRef} geometry={geometry} material={material} />
-}
-
-function OrbitRings({ isMobile }: { isMobile: boolean }) {
-  const ring1Ref = useRef<THREE.Mesh>(null)
-  const ring2Ref = useRef<THREE.Mesh>(null)
-
-  const geometry = useMemo(
-    () =>
-      isMobile
-        ? new THREE.TorusGeometry(2.2, 0.03, 8, 64)
-        : new THREE.TorusGeometry(2.2, 0.03, 16, 100),
-    [isMobile]
-  )
-
-  const material = useMemo(
-    () =>
-      new THREE.MeshBasicMaterial({
-        color: "#00E676",
-        transparent: true,
-        opacity: 0.3,
-      }),
-    []
-  )
-
-  useFrame((_, delta) => {
-    const d = Math.min(delta, 0.05)
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.x += d * 0.3
-      ring1Ref.current.rotation.y += d * 0.2
-    }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.x -= d * 0.2
-      ring2Ref.current.rotation.y += d * 0.4
-    }
-  })
-
-  return (
-    <>
-      <mesh
-        ref={ring1Ref}
-        geometry={geometry}
-        material={material}
-        rotation={[Math.PI / 3, 0, 0]}
-      />
-      <mesh
-        ref={ring2Ref}
-        geometry={geometry}
-        material={material}
-        rotation={[0, Math.PI / 4, 0]}
-      />
-    </>
-  )
-}
-
-function Particles({ count }: { count: number }) {
-  const meshRef = useRef<THREE.InstancedMesh>(null)
-  const dummy = useMemo(() => new THREE.Object3D(), [])
-
-  const positions = useMemo(() => {
-    const pos: THREE.Vector3[] = []
-    // Gerador pseudoaleatório determinístico (mulberry32): mesma nuvem em toda renderização
-    let seed = 1234567
-    const rand = () => {
-      seed = (seed + 0x6d2b79f5) | 0
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-    }
-    for (let i = 0; i < count; i++) {
-      const theta = rand() * Math.PI * 2
-      const phi = Math.acos(2 * rand() - 1)
-      const radius = 5 + rand() * 2
-      pos.push(
-        new THREE.Vector3(
-          radius * Math.sin(phi) * Math.cos(theta),
-          radius * Math.sin(phi) * Math.sin(theta),
-          radius * Math.cos(phi)
-        )
-      )
-    }
-    return pos
-  }, [count])
-
-  const particleGeometry = useMemo(
-    () => new THREE.SphereGeometry(0.02, 6, 6),
-    []
-  )
-
-  const particleMaterial = useMemo(
-    () =>
-      new THREE.MeshBasicMaterial({
-        color: "#69F0AE",
-        transparent: true,
-        opacity: 0.7,
-      }),
-    []
-  )
-
-  const instancedMesh = useMemo(() => {
-    const m = new THREE.InstancedMesh(
-      particleGeometry,
-      particleMaterial,
-      count
-    )
-    for (let i = 0; i < count; i++) {
-      dummy.position.copy(positions[i])
-      dummy.scale.setScalar(1)
-      dummy.updateMatrix()
-      m.setMatrixAt(i, dummy.matrix)
-    }
-    m.instanceMatrix.needsUpdate = true
-    return m
-  }, [particleGeometry, particleMaterial, positions, dummy, count])
-
-  useFrame((_, delta) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y += Math.min(delta, 0.05) * 0.02
-    }
-  })
-
-  return <primitive ref={meshRef} object={instancedMesh} />
-}
-
+/**
+ * Hero 3D leve — custo zero, sem biblioteca.
+ * Profundidade real com CSS 3D: painel atrás (translateZ negativo),
+ * celular no meio inclinando com o ponteiro, chips flutuando na frente
+ * (translateZ positivo). Só `transform` (GPU), sem layout/repaint.
+ * Celular: sem ponteiro, só flutuação suave. Reduced-motion: parado.
+ */
 export default function Hero3D() {
-  const isMobile = useIsMobile()
   const wrapRef = useRef<HTMLDivElement>(null)
-  // Pausa a renderização quando o hero sai da tela ou a aba fica oculta:
-  // rolando o resto da página, a GPU do celular fica livre.
-  const [active, setActive] = useState(true)
+  const stageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
-    let visible = true
-    const update = () => setActive(visible && !document.hidden)
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        update()
-      },
-      { threshold: 0.02 }
-    )
-    observer.observe(el)
-    document.addEventListener("visibilitychange", update)
+    const wrap = wrapRef.current
+    const stage = stageRef.current
+    if (!wrap || !stage) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!window.matchMedia("(pointer: fine)").matches) return
+
+    let raf = 0
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const r = wrap.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width - 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5
+        stage.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`
+      })
+    }
+    const onLeave = () => {
+      cancelAnimationFrame(raf)
+      stage.style.transform = "rotateY(-6deg) rotateX(2deg)"
+    }
+    wrap.addEventListener("pointermove", onMove)
+    wrap.addEventListener("pointerleave", onLeave)
     return () => {
-      observer.disconnect()
-      document.removeEventListener("visibilitychange", update)
+      cancelAnimationFrame(raf)
+      wrap.removeEventListener("pointermove", onMove)
+      wrap.removeEventListener("pointerleave", onLeave)
     }
   }, [])
 
   return (
-    <div ref={wrapRef} className="absolute inset-0" aria-hidden="true">
-      <Canvas
-        camera={{ position: [0, 0, isMobile ? 8.5 : 7.5], fov: 45 }}
-        // Celular renderiza em 1x (antes até 2x = 4x os pixels); desktop até 1.75x
-        dpr={isMobile ? 1 : [1, 1.75]}
-        frameloop={active ? "always" : "never"}
-        gl={{ antialias: !isMobile, alpha: false, powerPreference: "high-performance" }}
-        style={{ width: "100%", height: "100%", background: "#0A0A0A" }}
-      >
-        <Suspense fallback={null}>
-          <color attach="background" args={["#0A0A0A"]} />
-          <ambientLight intensity={0.4} />
-          <pointLight position={[5, 5, 5]} intensity={2} color="#00C853" />
-          <pointLight position={[-5, -5, -5]} intensity={1} color="#00E676" />
-          <CoreShape isMobile={isMobile} />
-          <OrbitRings isMobile={isMobile} />
-          <Particles count={isMobile ? 90 : 250} />
-          {!isMobile && (
-            <Suspense fallback={null}>
-              <HeroEffects />
-            </Suspense>
-          )}
-        </Suspense>
-      </Canvas>
+    <div
+      ref={wrapRef}
+      className="px-hero3d relative mx-auto w-full max-w-[480px] pb-10 pt-4"
+      aria-hidden="true"
+    >
+      <div className="px-hero3d-stage" ref={stageRef}>
+        {/* Camada de fundo: painel verde clarinho atrás do celular */}
+        <div className="px-hero3d-back absolute inset-y-6 right-0 w-[84%] rounded-[32px] bg-primex-green-soft" />
+        {/* Anel decorativo em profundidade intermediária */}
+        <div className="px-hero3d-ring" />
+
+        {/* Celular */}
+        <div className="px-hero3d-phone relative w-[340px] max-w-full rounded-[40px] bg-primex-black p-2.5 shadow-[0_32px_64px_rgb(10_10_10/0.22)]">
+          <div className="overflow-hidden rounded-[32px] bg-primex-white">
+            <div className="flex items-center justify-between px-5 pb-2 pt-4">
+              <span className="font-display text-sm font-extrabold tracking-tight">
+                PRIMEX<span className="text-primex-green-text"> Sistemas</span>
+              </span>
+              <span className="h-1.5 w-10 rounded-full bg-primex-line" />
+            </div>
+            <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">
+              O que a PrimeX faz
+            </p>
+            <ul className="space-y-2.5 px-4 py-4">
+              {fazemos.map((item) => (
+                <li
+                  key={item.label}
+                  className="flex items-center gap-3 rounded-2xl bg-primex-surface px-4 py-3"
+                >
+                  <item.icon size={20} strokeWidth={2} className="shrink-0 text-primex-green-text" />
+                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{item.label}</span>
+                  <span className="shrink-0 rounded-full bg-primex-green px-2.5 py-1 text-[11px] font-bold text-primex-black">
+                    {item.tag}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="px-5 pb-5 text-xs leading-relaxed text-primex-gray-700">
+              Produto pronto ou sob medida: a PrimeX monta do jeito da sua empresa.
+            </p>
+          </div>
+        </div>
+
+        {/* Chips flutuando na frente, fora do texto do celular */}
+        <div className="px-hero3d-chip px-hero3d-chip-a">
+          <span className="block text-[11px] font-bold uppercase tracking-wide text-primex-green-text">
+            Produtos no ar
+          </span>
+          <span className="font-display text-xl font-extrabold leading-none">9</span>
+        </div>
+        <div className="px-hero3d-chip px-hero3d-chip-b">
+          <span className="block text-[11px] font-bold uppercase tracking-wide text-primex-green-text">
+            Sob medida
+          </span>
+          <span className="font-display text-base font-extrabold leading-none">Do seu jeito</span>
+        </div>
+      </div>
     </div>
   )
 }

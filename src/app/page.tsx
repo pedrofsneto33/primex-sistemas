@@ -81,7 +81,7 @@ export default function Home() {
 
           {/* Produto como herói, bola como detalhe */}
           <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative lg:col-span-5">
-            <div aria-hidden="true" className="absolute -right-6 -top-14 h-52 w-52 overflow-hidden rounded-full opacity-90">
+            <div aria-hidden="true" className="absolute -right-28 -top-10 h-52 w-52 overflow-hidden rounded-full opacity-90">
               {showHero3D ? (
                 <Hero3D />
               ) : (

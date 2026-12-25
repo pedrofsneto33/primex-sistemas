@@ -25,8 +25,8 @@ const hoje = [
 export default function Home() {
   const [showHero3D, setShowHero3D] = useState(false)
   const { scrollYProgress } = useScroll()
-  const yPanel = useTransform(scrollYProgress, [0, 0.15], [0, -60])
-  const yTitle = useTransform(scrollYProgress, [0, 0.15], [0, 40])
+  const yPanel = useTransform(scrollYProgress, [0, 0.15], [0, -24])
+  const yTitle = useTransform(scrollYProgress, [0, 0.15], [0, 24])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowHero3D(true), 1500)
@@ -63,7 +63,7 @@ export default function Home() {
                 <Link href="/#servicos">O que fazemos</Link>
               </Button>
             </div>
-            <dl className="mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t text-center border-primex-black/15 pt-6">
+            <dl className="relative z-10 mt-14 grid w-full max-w-2xl grid-cols-3 gap-6 border-t text-center border-primex-black/15 pt-6">
               <div>
                 <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
                 <dd className="mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums">9</dd>
@@ -81,7 +81,7 @@ export default function Home() {
 
           {/* Produto como herói, bola como detalhe */}
           <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative mt-16 w-full max-w-3xl text-left">
-            <div aria-hidden="true" className="absolute -right-10 -top-16 h-52 w-52 sm:-right-16 overflow-hidden rounded-full opacity-90">
+            <div aria-hidden="true" className="absolute -right-8 top-8 z-0 h-44 w-44 overflow-hidden rounded-full opacity-90 sm:-right-14 sm:h-52 sm:w-52">
               {showHero3D ? (
                 <Hero3D />
               ) : (
@@ -92,7 +92,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="relative rounded-[2rem] bg-primex-black p-7 text-primex-white shadow-2xl shadow-primex-black/30 md:p-9"
+              className="relative z-10 rounded-[2rem] bg-primex-black p-7 text-primex-white shadow-2xl shadow-primex-black/30 md:p-9"
             >
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-primex-green">Hoje na sua empresa</p>
               <ul className="mt-6 space-y-3">

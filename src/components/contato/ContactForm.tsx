@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select"
 import Link from "next/link"
 import { whatsappLink } from "@/data/site"
+import { detectLang, translateText } from "@/lib/i18n"
 
 const contactSchema = z.object({
   name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
@@ -45,6 +46,7 @@ export function ContactForm() {
     watch,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", company: "", phone: "", service: "", message: "", consent: false },
   })
 
   const serviceValue = watch("service")
@@ -60,13 +62,22 @@ export function ContactForm() {
   // Sem backend de e-mail: a mensagem é montada e aberta no WhatsApp da Primex.
   const onSubmit = (data: ContactFormData) => {
     setIsSubmitting(true)
+    const lang = detectLang()
+    const label = (pt: string) => translateText(pt, lang) ?? pt
+    const greeting =
+      lang === "es"
+        ? "¡Hola! Vine por el formulario del sitio de Primex Sistemas."
+        : lang === "en"
+          ? "Hello! I came from the Primex Sistemas website form."
+          : "Olá! Vim pelo formulário do site da Primex Sistemas."
+    const service = serviceLabels[data.service] ?? data.service
     const text = [
-      "Olá! Vim pelo formulário do site da Primex Sistemas.",
-      `Nome: ${data.name}`,
-      data.email ? `E-mail: ${data.email}` : null,
+      greeting,
+      `${label("Nome")}: ${data.name}`,
+      data.email ? `${label("E-mail")}: ${data.email}` : null,
       `WhatsApp: ${data.phone}`,
-      data.company ? `Empresa: ${data.company}` : null,
-      `Serviço: ${serviceLabels[data.service] ?? data.service}`,
+      data.company ? `${label("Empresa")}: ${data.company}` : null,
+      `${label("Serviço")}: ${label(service)}`,
       "",
       data.message,
     ]

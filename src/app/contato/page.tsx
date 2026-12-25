@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const contactInfo = [
   { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
   { icon: Phone, label: "Telefone / WhatsApp", value: site.phoneDisplay, href: `tel:${site.phoneTel}` },
-  { icon: MapPin, label: "Atendimento", value: "Remoto, para todo o Brasil" },
+  { icon: MapPin, label: "Atendimento", value: "Remoto, para toda a América do Sul" },
   { icon: Building2, label: "Empresa", value: `${site.legalName} · CNPJ ${site.cnpj}` },
 ]
 
@@ -61,8 +61,8 @@ export default function ContactPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-gray-900">
                   <MapPin size={24} strokeWidth={2} className="text-primex-green" aria-hidden="true" />
                 </span>
-                <h2 className="mt-6 font-display text-2xl font-extrabold tracking-tight">Todo o Brasil</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-primex-gray-300">Atendimento remoto, onde o seu negócio estiver.</p>
+                <h2 className="mt-6 font-display text-2xl font-extrabold tracking-tight">Toda a América do Sul</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-primex-gray-300">Atendimento remoto em português, espanhol e inglês, onde o seu negócio estiver.</p>
               </div>
             </div>
           </div>

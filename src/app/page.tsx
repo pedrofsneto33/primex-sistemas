@@ -15,7 +15,7 @@ const hoje = [
   { label: "Pix recebido", tag: "R$ 497", icon: Wallet },
 ]
 
-const prova = ["9 produtos no ar", "Sistema sob medida", "Suporte seg a sex"]
+const prova = ["9 produtos no ar", "Sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
 
 export default function Home() {
   return (
@@ -25,13 +25,13 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 pb-16 pt-32 md:pb-24 md:pt-40 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">
-              Teresina · 10 anos de experiência
+              Atendimento em toda a América do Sul · 10 anos de experiência
             </p>
             <h1 className="px-rise-1 mt-6 font-display text-[36px] font-extrabold leading-[1.05] tracking-tight md:text-[56px] lg:text-[60px]">
               Tecnologia para empresas que querem <span className="text-primex-green-text">crescer.</span>
             </h1>
             <p className="px-rise-2 mt-6 max-w-xl text-[17px] leading-relaxed text-primex-gray-700 md:text-lg">
-              Produtos prontos para a rotina da sua empresa — e, além deles, criamos sob medida o que você pedir: sistema, site, automação ou integração.
+              Produtos prontos para a rotina da sua empresa — e, além deles, criamos sob medida o que você pedir: sistema, site, automação ou integração. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.
             </p>
             <div className="px-rise-3 mt-10 flex flex-col gap-4 sm:flex-row">
               <Link

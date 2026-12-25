@@ -33,7 +33,7 @@ export function Footer() {
           <div>
             <Logo size={40} dark />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-primex-gray-700">
-              Empresa de Teresina, com CNPJ e 10 anos de experiência. Sistemas prontos e sob medida para a rotina da sua empresa.
+              Atendimento remoto em toda a América do Sul, em português, espanhol e inglês. Empresa com CNPJ e 10 anos de experiência.
             </p>
           </div>
           <nav aria-label="Rodapé">
@@ -81,7 +81,7 @@ export function Footer() {
               </li>
               <li className="flex min-h-11 items-center gap-3 text-[15px] text-primex-gray-700">
                 <MapPin size={18} className="shrink-0 text-primex-green-text" aria-hidden="true" />
-                Teresina · atendimento em todo o Brasil
+                América do Sul · atendimento remoto em português, espanhol e inglês
               </li>
             </ul>
           </div>

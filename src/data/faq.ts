@@ -37,8 +37,8 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "6",
-    question: "Vocês atendem empresas de todo o Brasil?",
+    question: "Vocês atendem empresas de toda a América do Sul?",
     answer:
-      "Sim. Somos de Teresina e atendemos todo o Brasil de forma remota, com conversa e suporte pelo WhatsApp e e-mail.",
+      "Sim. Atendemos empresas em toda a América do Sul de forma remota, em português, espanhol e inglês, com conversa e suporte pelo WhatsApp e e-mail.",
   },
 ]

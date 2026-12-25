@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { Navbar } from "@/components/shared/Navbar"
 import { Footer } from "@/components/shared/Footer"
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton"
+import { I18n } from "@/components/shared/I18n"
 import { site } from "@/data/site"
 import "./globals.css"
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
   description:
-    "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida. Empresa de Teresina, com CNPJ e 10 anos de experiência.",
+    "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida. Atendimento remoto em toda a América do Sul, em português, espanhol e inglês, com CNPJ e 10 anos de experiência.",
   keywords: ["PrimeX Credores", "EternityOS", "presença local", "CRM", "prospecção", "sistema sob medida", "automação"],
   authors: [{ name: "Primex Sistemas" }],
   creator: "Primex Sistemas",
@@ -50,6 +51,14 @@ const organizationJsonLd = {
   email: site.email,
   telephone: site.phoneTel,
   address: { "@type": "PostalAddress", addressCountry: "BR" },
+  areaServed: { "@type": "Place", name: "América do Sul" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: site.email,
+    telephone: site.phoneTel,
+    availableLanguage: ["Portuguese", "Spanish", "English"],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -62,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-screen flex-col bg-primex-white font-sans text-primex-ink antialiased">
         <TooltipProvider>
+          <I18n />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

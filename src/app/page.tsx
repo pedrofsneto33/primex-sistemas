@@ -66,22 +66,22 @@ export default function Home() {
             <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-primex-black/15 pt-6">
               <div>
                 <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Produtos no ar</dt>
-                <dd className="mt-1 font-display text-3xl font-bold tabular-nums">9</dd>
+                <dd className="mt-1 font-display text-2xl sm:text-3xl font-bold tabular-nums">9</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-widest text-primex-gray-500">A partir de</dt>
-                <dd className="mt-1 font-display text-3xl font-bold tabular-nums">R$ 49<span className="text-base text-primex-gray-500">/mês</span></dd>
+                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold tabular-nums">R$ 49<span className="text-base text-primex-gray-500">/mês</span></dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-widest text-primex-gray-500">Suporte</dt>
-                <dd className="mt-1 font-display text-3xl font-bold">Seg–sex</dd>
+                <dd className="mt-1 whitespace-nowrap font-display text-2xl sm:text-3xl font-bold">Seg–sex</dd>
               </div>
             </dl>
           </motion.div>
 
           {/* Produto como herói, bola como detalhe */}
           <motion.div style={{ y: yPanel }} data-parallax="0.06" className="relative lg:col-span-5">
-            <div aria-hidden="true" className="absolute -right-10 -top-16 h-64 w-64 opacity-90">
+            <div aria-hidden="true" className="absolute -right-6 -top-14 h-52 w-52 overflow-hidden rounded-full opacity-90">
               {showHero3D ? (
                 <Hero3D />
               ) : (

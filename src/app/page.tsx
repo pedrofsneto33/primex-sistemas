@@ -78,7 +78,7 @@ export default function Home() {
             <span className="inline-block h-px w-10 bg-primex-green" />
             Teresina · 10 anos de tecnologia
           </p>
-          <h1 className="max-w-3xl font-display text-[12vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-8xl">
+          <h1 className="max-w-3xl font-display text-[12vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-[5.25rem] xl:text-8xl">
             Tecnologia para
             <br />
             empresas que

@@ -291,3 +291,29 @@ details.px-faq[open] .px-faq-icon { transform: rotate(45deg); }
   .px-hero3d-stage { transform: none; transition: none; }
   .px-hero3d-chip { animation: none; }
 }
+
+/* Provas reais (25/12/2026): mini-vídeos interativos dos produtos.
+   Só transform/opacity — leve no celular, sem vídeo pesado. */
+@keyframes px-proof-progress { from { width: 0%; } to { width: 100%; } }
+@keyframes px-proof-row-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes px-proof-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes px-proof-tap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.97); }
+}
+.px-proof-row { animation: px-proof-row-in 0.45s ease-out both; }
+.px-proof-caption { animation: px-proof-caption-in 0.4s ease-out both; }
+.px-proof-cta { animation: px-proof-tap 1.6s ease-in-out infinite; }
+.px-proof-phone { transition: transform 0.25s ease-out; }
+.px-proof-phone:hover { transform: translateY(-4px) rotate(-0.5deg); }
+@media (prefers-reduced-motion: reduce) {
+  .px-proof-row, .px-proof-caption, .px-proof-cta { animation: none; }
+  .px-proof-phone { transition: none; }
+  .px-proof-phone:hover { transform: none; }
+}

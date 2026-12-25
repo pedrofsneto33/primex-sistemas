@@ -1,0 +1,421 @@
+"use client"
+
+/**
+ * Provas reais (25/12/2026): substitui a seção genérica "Hoje na sua empresa".
+ * Mini-vídeos interativos dos produtos reais da PrimeX — telas fiéis aos
+ * aplicativos, com dados de exemplo rotulados. Sem vídeo pesado: animação
+ * leve em CSS/JS, play/pause, toque para avançar e respeito a
+ * prefers-reduced-motion. Nenhum dado real de cliente é exibido.
+ */
+import { useEffect, useRef, useState } from "react"
+import { Pause, Play, Check, ChevronRight } from "lucide-react"
+import { detectLang, LANG_EVENT, type Lang } from "@/lib/i18n"
+
+type Row = { label: string; value?: string; tag?: string; tone?: "green" | "amber" | "red" | "dark" }
+type Step = { caption: string; title: string; rows: Row[]; cta?: string; bubble?: string; done?: string }
+type Product = {
+  id: string
+  name: string
+  audience: Record<Lang, string>
+  header: string
+  steps: Step[]
+}
+
+const PRODUCTS: Product[] = [
+  {
+    id: "credores",
+    name: "PrimeX Credores",
+    audience: {
+      pt: "Para quem empresta dinheiro e cobra",
+      es: "Para quien presta dinero y cobra",
+      en: "For people who lend money and collect",
+    },
+    header: "#06382a",
+    steps: [
+      {
+        caption: "O painel mostra quem vence hoje e quem atrasou",
+        title: "Carteira · Painel",
+        rows: [
+          { label: "A receber", value: "R$ 8.420,00", tag: "13 parcelas" },
+          { label: "Vence hoje", value: "R$ 300,00", tag: "hoje", tone: "amber" },
+          { label: "Atrasado", value: "R$ 450,00", tag: "12d atrasado", tone: "red" },
+        ],
+        cta: "Cobrar agora",
+      },
+      {
+        caption: "Um toque abre a cobrança pronta no WhatsApp",
+        title: "Cobrança",
+        rows: [
+          { label: "Cliente de exemplo", value: "R$ 300,00", tag: "Parcela 1 · hoje", tone: "amber" },
+          { label: "Saldo + multa/mora calculados", value: "R$ 12,00" },
+        ],
+        cta: "Cobrar no WhatsApp",
+      },
+      {
+        caption: "A mensagem já vai escrita — quem envia é você",
+        title: "WhatsApp",
+        rows: [],
+        bubble: "Olá! Sua parcela de R$ 300,00 vence hoje. Pode pagar por Pix? Obrigado!",
+        cta: "Enviar",
+      },
+      {
+        caption: "Recebeu, marca no app e a carteira atualiza",
+        title: "Pagamento registrado",
+        rows: [
+          { label: "Recebido no mês", value: "R$ 500,00", tag: "+ R$ 300,00", tone: "green" },
+          { label: "Próximo vencimento", value: "em 7 dias" },
+        ],
+        done: "Parcela baixada",
+      },
+    ],
+  },
+  {
+    id: "cadeira",
+    name: "Cadeira Cheia",
+    audience: {
+      pt: "Agenda online da barbearia",
+      es: "Agenda en línea de la barbería",
+      en: "Online booking for barbershops",
+    },
+    header: "#111111",
+    steps: [
+      {
+        caption: "O cliente abre o link da barbearia no celular",
+        title: "Barbearia Exemplo",
+        rows: [
+          { label: "Corte", value: "R$ 40" },
+          { label: "Corte + barba", value: "R$ 65" },
+          { label: "Barba", value: "R$ 35" },
+        ],
+        cta: "Agendar horário",
+      },
+      {
+        caption: "Escolhe barbeiro e horário livre, sem ligar",
+        title: "Escolha o horário",
+        rows: [
+          { label: "09:00", tag: "ocupado", tone: "red" },
+          { label: "10:30", tag: "livre", tone: "green" },
+          { label: "11:15", tag: "livre", tone: "green" },
+          { label: "14:00", tag: "livre", tone: "green" },
+        ],
+        cta: "Confirmar 10:30",
+      },
+      {
+        caption: "Confirmação e lembrete chegam no WhatsApp",
+        title: "WhatsApp",
+        rows: [],
+        bubble: "Horário confirmado: corte + barba, amanhã às 10:30. Te lembramos antes!",
+        done: "Agendamento confirmado",
+      },
+    ],
+  },
+  {
+    id: "agenda",
+    name: "Agenda Online",
+    audience: {
+      pt: "Salão, clínica e horário marcado",
+      es: "Salón, clínica y turnos",
+      en: "Salons, clinics and appointments",
+    },
+    header: "#17394e",
+    steps: [
+      {
+        caption: "A linha do dia mostra todos os horários",
+        title: "Linha do Dia",
+        rows: [
+          { label: "08:00 · Cliente de exemplo", tag: "confirmado", tone: "green" },
+          { label: "09:30 · Cliente de exemplo", tag: "confirmado", tone: "green" },
+          { label: "11:00", tag: "livre", tone: "amber" },
+        ],
+        cta: "Novo agendamento",
+      },
+      {
+        caption: "O cliente marca sozinho pelo link",
+        title: "Marcar horário",
+        rows: [
+          { label: "Serviço", value: "Consulta" },
+          { label: "Profissional", value: "Equipe" },
+          { label: "Horário", value: "11:00", tag: "livre", tone: "green" },
+        ],
+        cta: "Confirmar",
+      },
+      {
+        caption: "Lembrete automático reduz falta",
+        title: "WhatsApp",
+        rows: [],
+        bubble: "Lembrete: seu horário é amanhã às 11:00. Responda CONFIRMO para manter.",
+        done: "Cliente confirmou",
+      },
+    ],
+  },
+  {
+    id: "crm",
+    name: "CRM PrimeX",
+    audience: {
+      pt: "Prospecção local sem spam",
+      es: "Prospección local sin spam",
+      en: "Local prospecting without spam",
+    },
+    header: "#0a2e1f",
+    steps: [
+      {
+        caption: "A fila do dia traz só quem vale abordar",
+        title: "Fila do dia",
+        rows: [
+          { label: "Oficina de exemplo", tag: "WhatsApp", tone: "green" },
+          { label: "Pet shop de exemplo", tag: "WhatsApp", tone: "green" },
+          { label: "Clínica de exemplo", tag: "standby", tone: "amber" },
+        ],
+        cta: "Abrir abordagem",
+      },
+      {
+        caption: "Cada nicho tem seu vídeo: dor e solução",
+        title: "Vídeo do nicho",
+        rows: [
+          { label: "Oficina / auto center", tag: "vídeo próprio", tone: "green" },
+          { label: "Sem vídeo genérico", tag: "regra", tone: "dark" },
+        ],
+        cta: "Baixar vídeo",
+      },
+      {
+        caption: "Resposta pronta de amostra, sem venda forçada",
+        title: "Resposta pronta",
+        rows: [],
+        bubble: "Posso te mandar uma amostra grátis de como ficaria? Se não fizer sentido, sem problema.",
+        done: "Envio manual, uma tentativa",
+      },
+    ],
+  },
+]
+
+const UI: Record<Lang, { eyebrow: string; title: string; sub: string; note: string; tap: string }> = {
+  pt: {
+    eyebrow: "Provas reais",
+    title: "Veja os produtos funcionando.",
+    sub: "Nada de tela genérica: são as telas dos aplicativos da PrimeX, em mini-vídeos que você controla. Toque para avançar, pause quando quiser.",
+    note: "Demonstração interativa com dados de exemplo. Telas fiéis aos produtos reais.",
+    tap: "Toque na tela para avançar",
+  },
+  es: {
+    eyebrow: "Pruebas reales",
+    title: "Mira los productos funcionando.",
+    sub: "Nada de pantalla genérica: son las pantallas de las aplicaciones de PrimeX, en minivideos que tú controlas. Toca para avanzar, pausa cuando quieras.",
+    note: "Demostración interactiva con datos de ejemplo. Pantallas fieles a los productos reales.",
+    tap: "Toca la pantalla para avanzar",
+  },
+  en: {
+    eyebrow: "Real proof",
+    title: "See the products working.",
+    sub: "No generic screens: these are the actual PrimeX app screens, in mini-videos you control. Tap to advance, pause anytime.",
+    note: "Interactive demo with sample data. Screens faithful to the real products.",
+    tap: "Tap the screen to advance",
+  },
+}
+
+const CAPTIONS: Record<string, [string, string]> = {
+  "O painel mostra quem vence hoje e quem atrasou": ["El panel muestra quién vence hoy y quién se atrasó", "The dashboard shows who is due today and who is late"],
+  "Um toque abre a cobrança pronta no WhatsApp": ["Un toque abre el cobro listo en WhatsApp", "One tap opens the ready-to-send WhatsApp collection"],
+  "A mensagem já vai escrita — quem envia é você": ["El mensaje ya va escrito — quien envía eres tú", "The message is pre-written — you press send"],
+  "Recebeu, marca no app e a carteira atualiza": ["Cobraste, lo marcas en la app y la cartera se actualiza", "Got paid, mark it in the app and the wallet updates"],
+  "O cliente abre o link da barbearia no celular": ["El cliente abre el enlace de la barbería en el celular", "The client opens the barbershop link on their phone"],
+  "Escolhe barbeiro e horário livre, sem ligar": ["Elige barbero y horario libre, sin llamar", "Picks barber and free slot, no phone call"],
+  "Confirmação e lembrete chegam no WhatsApp": ["Confirmación y recordatorio llegan por WhatsApp", "Confirmation and reminder arrive on WhatsApp"],
+  "A linha do dia mostra todos os horários": ["La línea del día muestra todos los horarios", "The day timeline shows every appointment"],
+  "O cliente marca sozinho pelo link": ["El cliente reserva solo desde el enlace", "The client books alone through the link"],
+  "Lembrete automático reduz falta": ["El recordatorio automático reduce ausencias", "Automatic reminders reduce no-shows"],
+  "A fila do dia traz só quem vale abordar": ["La fila del día trae solo a quien vale abordar", "The daily queue brings only worthwhile leads"],
+  "Cada nicho tem seu vídeo: dor e solução": ["Cada nicho tiene su video: dolor y solución", "Each niche has its own video: pain and solution"],
+  "Resposta pronta de amostra, sem venda forçada": ["Respuesta lista de muestra, sin venta forzada", "Ready sample reply, no forced selling"],
+}
+
+const STEP_MS = 3000
+
+export default function ProofSection() {
+  const [lang, setLangState] = useState<Lang>("pt")
+  const [productIdx, setProductIdx] = useState(0)
+  const [stepIdx, setStepIdx] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [inView, setInView] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const product = PRODUCTS[productIdx]
+  const step = product.steps[stepIdx]
+  const ui = UI[lang]
+
+  useEffect(() => {
+    setLangState(detectLang())
+    const onLang = (e: Event) => setLangState((e as CustomEvent<Lang>).detail)
+    window.addEventListener(LANG_EVENT, onLang)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false)
+    return () => window.removeEventListener(LANG_EVENT, onLang)
+  }, [])
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!playing || !inView) return
+    const id = window.setTimeout(() => {
+      if (stepIdx + 1 < product.steps.length) setStepIdx(stepIdx + 1)
+      else {
+        setProductIdx((productIdx + 1) % PRODUCTS.length)
+        setStepIdx(0)
+      }
+    }, STEP_MS)
+    return () => window.clearTimeout(id)
+  }, [playing, inView, stepIdx, productIdx, product.steps.length])
+
+  const pickProduct = (i: number) => {
+    setProductIdx(i)
+    setStepIdx(0)
+  }
+  const advance = () => {
+    if (stepIdx + 1 < product.steps.length) setStepIdx(stepIdx + 1)
+    else pickProduct((productIdx + 1) % PRODUCTS.length)
+  }
+
+  return (
+    <section ref={sectionRef} className="bg-primex-white" aria-label={ui.eyebrow}>
+      <div className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-28">
+        <div className="rounded-[32px] bg-primex-black px-6 py-12 text-primex-white md:px-14 md:py-16">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green">{ui.eyebrow}</p>
+              <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+                {ui.title}
+              </h2>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-primex-gray-300">{ui.sub}</p>
+
+              <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label={ui.eyebrow}>
+                {PRODUCTS.map((p, i) => (
+                  <button
+                    key={p.id}
+                    role="tab"
+                    aria-selected={i === productIdx}
+                    onClick={() => pickProduct(i)}
+                    className={`min-h-[48px] rounded-full px-5 text-[15px] font-bold transition-colors ${
+                      i === productIdx
+                        ? "bg-primex-green text-primex-black"
+                        : "bg-primex-gray-900 text-primex-white hover:bg-primex-gray-800"
+                    }`}
+                  >
+                    {p.name}
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-6 text-[15px] font-semibold text-primex-green">{product.audience[lang]}</p>
+              <p key={`${product.id}-${stepIdx}`} className="px-proof-caption mt-2 min-h-[56px] max-w-md text-xl font-bold leading-snug">
+                {lang === "pt" ? step.caption : CAPTIONS[step.caption]?.[lang === "es" ? 0 : 1] ?? step.caption}
+              </p>
+              <p className="mt-4 text-sm text-primex-gray-400">{ui.note}</p>
+            </div>
+
+            <div className="mx-auto w-full max-w-[360px]">
+              {/* Barra de progresso estilo stories */}
+              <div className="mb-3 flex items-center gap-2">
+                {product.steps.map((s, i) => (
+                  <button
+                    key={s.caption}
+                    aria-label={`${product.name} ${i + 1}`}
+                    onClick={() => setStepIdx(i)}
+                    className="h-6 flex-1"
+                  >
+                    <span className="block h-1.5 overflow-hidden rounded-full bg-primex-gray-800">
+                      <span
+                        key={i === stepIdx && playing && inView ? `run-${productIdx}-${stepIdx}` : `idle-${i}`}
+                        className="block h-full rounded-full bg-primex-green"
+                        style={{
+                          width: i < stepIdx ? "100%" : i === stepIdx ? undefined : "0%",
+                          animation:
+                            i === stepIdx && playing && inView
+                              ? `px-proof-progress ${STEP_MS}ms linear forwards`
+                              : undefined,
+                        }}
+                      />
+                    </span>
+                  </button>
+                ))}
+                <button
+                  onClick={() => setPlaying(!playing)}
+                  aria-label={playing ? "Pause" : "Play"}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primex-gray-900 text-primex-white"
+                >
+                  {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+                </button>
+              </div>
+
+              {/* Celular com a tela real do produto */}
+              <button
+                onClick={advance}
+                aria-label={ui.tap}
+                className="px-proof-phone block w-full cursor-pointer overflow-hidden rounded-[36px] border-[6px] border-primex-gray-900 bg-[#f4f6f4] text-left shadow-2xl"
+              >
+                <span className="block px-5 pb-4 pt-5 text-white" style={{ background: product.header }}>
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-primex-green">
+                    {product.name}
+                  </span>
+                  <span className="mt-1 block font-display text-xl font-extrabold">{step.title}</span>
+                </span>
+                <span key={`${product.id}-${stepIdx}`} className="px-proof-screen block min-h-[300px] px-4 py-4">
+                  {step.bubble ? (
+                    <span className="px-proof-row block max-w-[88%] rounded-2xl rounded-tl-md bg-[#dcf8c6] px-4 py-3 text-[15px] leading-relaxed text-primex-black shadow-sm">
+                      {step.bubble}
+                    </span>
+                  ) : null}
+                  <span className="block space-y-2.5">
+                    {step.rows.map((row, i) => (
+                      <span
+                        key={row.label}
+                        className="px-proof-row flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm"
+                        style={{ animationDelay: `${i * 0.14}s` }}
+                      >
+                        <span className="flex-1">
+                          <span className="block text-[15px] font-bold text-primex-black">{row.label}</span>
+                          {row.tag ? (
+                            <span
+                              className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                                row.tone === "red"
+                                  ? "bg-red-100 text-red-700"
+                                  : row.tone === "amber"
+                                    ? "bg-amber-100 text-amber-800"
+                                    : row.tone === "dark"
+                                      ? "bg-primex-black text-primex-white"
+                                      : "bg-[#e7f6ee] text-primex-green-text"
+                              }`}
+                            >
+                              {row.tag}
+                            </span>
+                          ) : null}
+                        </span>
+                        {row.value ? (
+                          <span className="shrink-0 text-[15px] font-extrabold text-primex-black">{row.value}</span>
+                        ) : null}
+                      </span>
+                    ))}
+                  </span>
+                  {step.done ? (
+                    <span className="px-proof-row mt-4 flex items-center gap-2 rounded-2xl bg-[#e7f6ee] px-4 py-3 text-[15px] font-bold text-primex-green-text">
+                      <Check size={18} aria-hidden="true" /> {step.done}
+                    </span>
+                  ) : null}
+                  {step.cta ? (
+                    <span className="px-proof-cta mt-4 flex min-h-[52px] items-center justify-center gap-1 rounded-2xl bg-[#0a7a4b] px-4 text-[16px] font-bold text-white">
+                      {step.cta} <ChevronRight size={18} aria-hidden="true" />
+                    </span>
+                  ) : null}
+                </span>
+              </button>
+              <p className="mt-3 text-center text-sm text-primex-gray-400">{ui.tap}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

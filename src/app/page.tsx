@@ -1,19 +1,13 @@
 import Link from "next/link"
-import { ArrowRight, CalendarCheck, MessageCircle, Wallet } from "lucide-react"
+import { ArrowRight, MessageCircle } from "lucide-react"
 import ProductsSection from "@/components/home/ProductsSection"
 import ServicesSection from "@/components/home/ServicesSection"
 import ProcessSection from "@/components/home/ProcessSection"
 import FaqSection from "@/components/home/FaqSection"
 import CtaSection from "@/components/home/CtaSection"
 import Hero3D from "@/components/home/Hero3D"
+import ProofSection from "@/components/home/ProofSection"
 import { whatsappLink } from "@/data/site"
-
-const hoje = [
-  { label: "Cliente vence hoje", tag: "Cobrar", icon: Wallet },
-  { label: "Agenda de amanhã", tag: "12 horários", icon: CalendarCheck },
-  { label: "Orçamento novo no WhatsApp", tag: "Responder", icon: MessageCircle },
-  { label: "Pix recebido", tag: "R$ 497", icon: Wallet },
-]
 
 const prova = ["9 produtos no ar", "Sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
 
@@ -65,38 +59,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ROTINA — a rotina resolvida, não a tecnologia */}
-      <section className="bg-primex-white">
-        <div className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-28">
-          <div className="rounded-[32px] bg-primex-black px-8 py-12 text-primex-white md:px-14 md:py-16">
-            <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green">Hoje na sua empresa</p>
-                <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-                  Você abre o celular e já sabe o que fazer.
-                </h2>
-                <p className="mt-5 max-w-md text-[17px] leading-relaxed text-primex-gray-300">
-                  Quem vence hoje, quem marcou amanhã, quem pediu orçamento. Tudo numa tela só.
-                </p>
-              </div>
-              <ul className="space-y-3">
-                {hoje.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex min-h-[64px] items-center gap-4 rounded-3xl bg-primex-gray-900 px-6 py-4"
-                  >
-                    <item.icon size={24} strokeWidth={2} className="shrink-0 text-primex-green" aria-hidden="true" />
-                    <span className="flex-1 text-[16px] font-semibold">{item.label}</span>
-                    <span className="shrink-0 rounded-full bg-primex-green px-3 py-1.5 text-xs font-bold text-primex-black">
-                      {item.tag}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* PROVAS REAIS — mini-vídeos interativos dos produtos, nada genérico */}
+      <ProofSection />
 
       <ProductsSection />
       <ServicesSection />

@@ -78,28 +78,28 @@ export default function Home() {
             <span className="inline-block h-px w-10 bg-primex-green" />
             Teresina · 10 anos de tecnologia
           </p>
-          <h1 className="max-w-3xl font-display text-[13vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-8xl">
-            Cobrar, agendar
+          <h1 className="max-w-3xl font-display text-[12vw] font-bold uppercase leading-[0.95] tracking-tight text-primex-white sm:text-7xl lg:text-8xl">
+            Tecnologia para
             <br />
-            e vender<span className="text-primex-green">.</span>
+            empresas que
             <br />
-            <span className="text-primex-gray-500">Sem caderno.</span>
+            querem <span className="text-primex-green">crescer.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-primex-gray-100 md:text-xl">
-            Nove sistemas prontos para quem empresta, funerária, barbearia,
-            loja e negócio local. Preço publicado na página, teste antes de
-            pagar onde está escrito, e suporte seg–sex à tarde com gente de
-            verdade.
+            Produtos próprios e sistemas sob medida para cobrar, agendar,
+            vender, atender e organizar a operação. Preço publicado, teste
+            antes de pagar onde está escrito e suporte seg–sex à tarde com
+            gente de verdade.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="min-h-14 rounded-none bg-primex-green px-8 text-base font-bold text-primex-black hover:bg-primex-green-hover">
-              <Link href="/#produtos">
-                Ver os 9 produtos e preços
+              <Link href="/#servicos">
+                Conhecer o que fazemos
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="min-h-14 rounded-none border-primex-gray-700 px-8 text-base font-semibold text-primex-white hover:bg-primex-gray-900">
-              <Link href="/contato">Falar com a PrimeX</Link>
+              <Link href="/#produtos">Ver produtos e preços</Link>
             </Button>
           </div>
           <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-primex-gray-800 pt-6">
@@ -129,8 +129,8 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductsSection />
       <ServicesSection />
+      <ProductsSection />
       <ProcessSection />
       <FaqSection />
       <CtaSection />

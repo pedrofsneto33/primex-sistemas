@@ -11,16 +11,16 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400","500","600","700"], variable: "--font-display", display: "swap" })
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "PrimeX Sistemas — sistemas para cobrar, vender e atender",
-  description: "Empresa de Teresina, com CNPJ e 10 anos no mercado de tecnologia. PrimeX Credores, EternityOS, Presença Local e CRM de prospecção, com preço publicado.",
+  title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
+  description: "Empresa de tecnologia de Teresina, com CNPJ e 10 anos de experiência. Produtos próprios, sites, sistemas sob medida e automação para empresas, com preço publicado.",
   keywords: ["PrimeX Credores","EternityOS","presença local","CRM","prospecção","desenvolvimento de software","sistemas sob medida","automação"],
   authors: [{ name: "Primex Sistemas" }],
   creator: "Primex Sistemas",
   openGraph: { type: "website", locale: "pt_BR", url: site.url, siteName: "Primex Sistemas",
-    title: "PrimeX Sistemas — sistemas para cobrar, vender e atender",
-    description: "Produtos próprios e sistemas sob medida para cobrar melhor, gerir com controle e vender todos os dias." },
-  twitter: { card: "summary_large_image", title: "PrimeX Sistemas — sistemas para cobrar, vender e atender",
-    description: "Produtos próprios e sistemas sob medida para cobrar melhor, gerir com controle e vender todos os dias." },
+    title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
+    description: "Produtos próprios, sites, sistemas sob medida e automação para cobrar, agendar, vender, atender e organizar a operação." },
+  twitter: { card: "summary_large_image", title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
+    description: "Produtos próprios, sites, sistemas sob medida e automação para cobrar, agendar, vender, atender e organizar a operação." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
 }
 const organizationJsonLd = {

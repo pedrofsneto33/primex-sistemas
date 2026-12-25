@@ -23,7 +23,7 @@ const bentoLayout = [
 
 export default function ServicesSection() {
   return (
-    <section className="py-24 px-6 bg-primex-black relative overflow-hidden">
+    <section id="servicos" className="scroll-mt-16 py-24 px-6 bg-primex-black relative overflow-hidden">
       {/* Glow verde de fundo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primex-green/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -44,7 +44,7 @@ export default function ServicesSection() {
             transition={{ delay: 0.1 }}
             className="font-display text-4xl sm:text-5xl font-bold text-primex-white mb-4"
           >
-            NOSSOS <span className="text-primex-green">SERVIÇOS</span>
+            O QUE <span className="text-primex-green">FAZEMOS</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export default function ServicesSection() {
             transition={{ delay: 0.2 }}
             className="text-primex-gray-300 text-lg max-w-2xl mx-auto"
           >
-            Além dos produtos prontos, fazemos sob medida quando o problema não cabe num sistema de prateleira
+            Do produto pronto ao sistema sob medida: tecnologia desenhada para a rotina real da sua empresa, com preço e escopo claros antes de começar.
           </motion.p>
         </div>
 

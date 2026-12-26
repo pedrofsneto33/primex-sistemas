@@ -1,75 +1,274 @@
-import Link from "next/link"
-import { ArrowRight, Globe, Smartphone } from "lucide-react"
-import { whatsappLink } from "@/data/site"
+"use client"
 
-const cards = [
+/**
+ * Sob medida premium (25/12/2026) — consenso de 3 frentes (posicionamento,
+ * técnica e direção de arte): os produtos prontos provam capacidade; esta
+ * seção mostra que a PrimeX desenha e constrói aplicativo instalável,
+ * sistema interno e automação para o processo da empresa. Montador
+ * interativo ilustrativo (não é tela real nem proposta fechada): o visitante
+ * escolhe operação + gargalo e vê os módulos que entrariam na solução.
+ * Honesto: aplicativo instalável sem loja (PWA), não app nativo de loja;
+ * escopo, prazo e preço fechados antes de começar.
+ */
+import { useEffect, useState } from "react"
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  ClipboardList,
+  CreditCard,
+  LayoutDashboard,
+  MessageCircle,
+  Plug,
+  Smartphone,
+} from "lucide-react"
+import { whatsappLink } from "@/data/site"
+import { detectLang, LANG_EVENT, type Lang } from "@/lib/i18n"
+
+type L = Record<Lang, string>
+
+const t = {
+  eyebrow: { pt: "Sob medida, sem molde", es: "A medida, sin molde", en: "Custom, no template" },
+  titleA: { pt: "Software feito para o seu processo.", es: "Software hecho para tu proceso.", en: "Software built for your process." },
+  titleB: { pt: "Não o contrário.", es: "No al revés.", en: "Not the other way around." },
+  sub: {
+    pt: "Os produtos prontos provam o que a gente sabe construir. Quando nenhum deles resolve, desenhamos e construímos a ferramenta da sua operação: aplicativo instalável no celular, sistema interno ou automação — do levantamento à publicação.",
+    es: "Los productos listos prueban lo que sabemos construir. Cuando ninguno resuelve, diseñamos y construimos la herramienta de tu operación: aplicación instalable en el celular, sistema interno o automatización — del relevamiento a la publicación.",
+    en: "Our ready-made products prove what we can build. When none of them fits, we design and build the tool your operation needs: an installable phone app, an internal system or automation — from discovery to launch.",
+  },
+  step1: { pt: "1 · Sua operação", es: "1 · Tu operación", en: "1 · Your operation" },
+  step2: { pt: "2 · Onde trava hoje", es: "2 · Dónde se traba hoy", en: "2 · Where it gets stuck today" },
+  panelTitle: { pt: "Sua solução montada", es: "Tu solución armada", en: "Your assembled solution" },
+  panelNote: {
+    pt: "Montagem ilustrativa, não é proposta fechada. Escopo, prazo e preço fechado por escrito antes de começar — e se não fizer sentido para a sua empresa, a gente diz antes.",
+    es: "Armado ilustrativo, no es una propuesta cerrada. Alcance, plazo y precio cerrado por escrito antes de empezar — y si no tiene sentido para tu empresa, te lo decimos antes.",
+    en: "Illustrative assembly, not a fixed proposal. Scope, deadline and fixed price in writing before starting — and if it doesn't make sense for your business, we say so upfront.",
+  },
+  cta: { pt: "Contar meu problema no WhatsApp", es: "Contar mi problema por WhatsApp", en: "Tell us your problem on WhatsApp" },
+  wa: {
+    pt: (op: string, dor: string) => `Olá! Quero conversar sobre um aplicativo ou sistema sob medida. Minha operação: ${op}. Onde trava hoje: ${dor}.`,
+    es: (op: string, dor: string) => `¡Hola! Quiero conversar sobre una aplicación o sistema a medida. Mi operación: ${op}. Dónde se traba hoy: ${dor}.`,
+    en: (op: string, dor: string) => `Hi! I'd like to talk about a custom app or system. My operation: ${op}. Where it gets stuck today: ${dor}.`,
+  },
+} satisfies Record<string, L | Record<Lang, (a: string, b: string) => string>>
+
+type Op = { id: string; label: L; modules: L[] }
+const OPS: Op[] = [
   {
-    icon: Globe,
-    title: "Sites e presença digital",
-    text: "O cliente procura no Google, entende o que você vende e chama no WhatsApp. Página profissional, informações conferidas e botão direto para a conversa.",
-    href: "/solucoes#desenvolvimento-web",
-    cta: "Ver como funciona",
+    id: "loja",
+    label: { pt: "Loja e vendas", es: "Tienda y ventas", en: "Store and sales" },
+    modules: [
+      { pt: "Catálogo com pedido pelo celular", es: "Catálogo con pedido desde el celular", en: "Catalog with ordering from the phone" },
+      { pt: "Orçamento organizado, sem perder conversa", es: "Presupuesto organizado, sin perder conversaciones", en: "Organized quotes, no lost conversations" },
+      { pt: "Pagamento e confirmação no mesmo fluxo", es: "Pago y confirmación en el mismo flujo", en: "Payment and confirmation in one flow" },
+    ],
   },
   {
+    id: "agenda",
+    label: { pt: "Clínica, salão e agenda", es: "Clínica, salón y agenda", en: "Clinic, salon and scheduling" },
+    modules: [
+      { pt: "Agendamento online com lembrete", es: "Reserva en línea con recordatorio", en: "Online booking with reminders" },
+      { pt: "Sinal ou mensalidade sem cobrança manual", es: "Seña o mensualidad sin cobro manual", en: "Deposit or monthly fee without manual billing" },
+      { pt: "Agenda da equipe com papéis separados", es: "Agenda del equipo con roles separados", en: "Team schedule with separate roles" },
+    ],
+  },
+  {
+    id: "campo",
+    label: { pt: "Oficina e serviço em campo", es: "Taller y servicio en campo", en: "Workshop and field service" },
+    modules: [
+      { pt: "Ordem de serviço do início à entrega", es: "Orden de trabajo del inicio a la entrega", en: "Work order from start to delivery" },
+      { pt: "Visita registrada com foto e assinatura", es: "Visita registrada con foto y firma", en: "Visit recorded with photo and signature" },
+      { pt: "Peças, comissão e prazo sob controle", es: "Piezas, comisión y plazo bajo control", en: "Parts, commission and deadlines under control" },
+    ],
+  },
+  {
+    id: "pedidos",
+    label: { pt: "Distribuidora e pedidos", es: "Distribuidora y pedidos", en: "Distribution and orders" },
+    modules: [
+      { pt: "Pedido do representante sem ligação", es: "Pedido del representante sin llamadas", en: "Rep orders without phone calls" },
+      { pt: "Estoque e rota acompanhados no painel", es: "Stock y ruta seguidos en el panel", en: "Stock and routes tracked on the dashboard" },
+      { pt: "Cobrança e vencimento no mesmo sistema", es: "Cobro y vencimiento en el mismo sistema", en: "Billing and due dates in the same system" },
+    ],
+  },
+  {
+    id: "interno",
+    label: { pt: "Equipe e operação interna", es: "Equipo y operación interna", en: "Team and internal operations" },
+    modules: [
+      { pt: "Tarefas, aprovações e responsáveis claros", es: "Tareas, aprobaciones y responsables claros", en: "Tasks, approvals and clear owners" },
+      { pt: "Dono, equipe e cliente cada um no seu acesso", es: "Dueño, equipo y cliente, cada uno en su acceso", en: "Owner, team and client each with their own access" },
+      { pt: "Relatório pronto, sem esperar o fim do mês", es: "Informe listo, sin esperar fin de mes", en: "Reports ready, no waiting for month-end" },
+    ],
+  },
+]
+
+const DORES: { id: string; label: L; module: L }[] = [
+  {
+    id: "whatsapp",
+    label: { pt: "WhatsApp bagunçado", es: "WhatsApp desordenado", en: "Messy WhatsApp" },
+    module: { pt: "Fila organizada com mensagem pronta — quem envia é a sua equipe", es: "Cola organizada con mensaje listo — quien envía es tu equipo", en: "Organized queue with ready messages — your team sends them" },
+  },
+  {
+    id: "planilha",
+    label: { pt: "Planilha e caderno", es: "Planilla y cuaderno", en: "Spreadsheet and notebook" },
+    module: { pt: "Tudo num sistema só, com histórico e busca", es: "Todo en un solo sistema, con historial y búsqueda", en: "Everything in one system, with history and search" },
+  },
+  {
+    id: "cobranca",
+    label: { pt: "Cobrança manual", es: "Cobro manual", en: "Manual billing" },
+    module: { pt: "Vencimento, aviso e baixa sem retrabalho", es: "Vencimiento, aviso y registro sin retrabajo", en: "Due dates, notices and posting without rework" },
+  },
+  {
+    id: "controle",
+    label: { pt: "Dono sem controle", es: "Dueño sin control", en: "Owner without control" },
+    module: { pt: "Painel do dono: vendas, atrasos e pendências", es: "Panel del dueño: ventas, atrasos y pendientes", en: "Owner dashboard: sales, delays and pending items" },
+  },
+]
+
+const CAPS: { icon: typeof Smartphone; title: L; text: L }[] = [
+  {
     icon: Smartphone,
-    title: "Sistemas no celular",
-    text: "Sistema que abre no navegador e instala como aplicativo, no Android e no iPhone. Sem loja de aplicativo, sem esperar aprovação para atualizar.",
-    href: "/solucoes#apps-mobile",
-    cta: "Ver como funciona",
+    title: { pt: "Aplicativo no celular", es: "Aplicación en el celular", en: "App on the phone" },
+    text: {
+      pt: "Instalável no Android e no iPhone, sem loja de aplicativo e sem esperar aprovação para atualizar.",
+      es: "Instalable en Android y iPhone, sin tienda de aplicaciones y sin esperar aprobación para actualizar.",
+      en: "Installable on Android and iPhone, no app store and no waiting for approval to update.",
+    },
+  },
+  {
+    icon: ClipboardList,
+    title: { pt: "Sistema da operação", es: "Sistema de la operación", en: "Operations system" },
+    text: {
+      pt: "Ordens, estoque, comissões, tarefas e aprovações do jeito que a sua equipe já trabalha.",
+      es: "Órdenes, stock, comisiones, tareas y aprobaciones como tu equipo ya trabaja.",
+      en: "Orders, stock, commissions, tasks and approvals the way your team already works.",
+    },
+  },
+  {
+    icon: MessageCircle,
+    title: { pt: "Atendimento organizado", es: "Atención organizada", en: "Organized support" },
+    text: {
+      pt: "Catálogo, orçamento e lembrete com conversa organizada — sem robô que coloca seu número em risco.",
+      es: "Catálogo, presupuesto y recordatorio con conversación organizada — sin robots que pongan tu número en riesgo.",
+      en: "Catalog, quotes and reminders with organized conversations — no bots putting your number at risk.",
+    },
+  },
+  {
+    icon: CalendarCheck,
+    title: { pt: "Agenda e cobrança juntas", es: "Agenda y cobro juntos", en: "Scheduling and billing together" },
+    text: {
+      pt: "Horário marcado, sinal, mensalidade e vencimento num fluxo só.",
+      es: "Horario reservado, seña, mensualidad y vencimiento en un solo flujo.",
+      en: "Booked time, deposit, monthly fee and due date in a single flow.",
+    },
+  },
+  {
+    icon: LayoutDashboard,
+    title: { pt: "Painel do dono", es: "Panel del dueño", en: "Owner dashboard" },
+    text: {
+      pt: "Vendas, atrasos e desempenho da equipe sem esperar relatório no fim do mês.",
+      es: "Ventas, atrasos y desempeño del equipo sin esperar el informe de fin de mes.",
+      en: "Sales, delays and team performance without waiting for the month-end report.",
+    },
+  },
+  {
+    icon: Plug,
+    title: { pt: "Integração com o que você já usa", es: "Integración con lo que ya usas", en: "Integration with what you already use" },
+    text: {
+      pt: "Site, pagamento e sistema atual conversando quando houver acesso ou API disponível.",
+      es: "Sitio, pago y sistema actual conectados cuando haya acceso o API disponible.",
+      en: "Website, payments and your current system connected when access or an API is available.",
+    },
   },
 ]
 
 export default function ServicesSection() {
+  const [lang, setLangState] = useState<Lang>("pt")
+  const [opId, setOpId] = useState(OPS[0].id)
+  const [dorId, setDorId] = useState(DORES[0].id)
+
+  useEffect(() => {
+    setLangState(detectLang())
+    const onLang = (e: Event) => setLangState((e as CustomEvent<Lang>).detail)
+    window.addEventListener(LANG_EVENT, onLang)
+    return () => window.removeEventListener(LANG_EVENT, onLang)
+  }, [])
+
+  const op = OPS.find((o) => o.id === opId) ?? OPS[0]
+  const dor = DORES.find((d) => d.id === dorId) ?? DORES[0]
+  const modules = [...op.modules, dor.module]
+
+  const chip = (active: boolean) =>
+    `min-h-[48px] rounded-full border-2 px-5 text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
+      active
+        ? "border-primex-black bg-primex-black text-primex-white"
+        : "border-primex-line bg-primex-white text-primex-ink hover:border-primex-black"
+    }`
+
   return (
     <section id="servicos" className="scroll-mt-20 bg-primex-surface text-primex-ink">
       <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-28">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Sob medida</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.eyebrow[lang]}</p>
         <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-          Do produto pronto ao sistema <span className="text-primex-green-text">sob medida.</span>
+          {t.titleA[lang]} <span className="text-primex-green-text">{t.titleB[lang]}</span>
         </h2>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-primex-gray-700">
-          Além dos produtos prontos, a gente cria o que a sua empresa pedir — sistema, site, automação ou integração, do jeito que a sua equipe já trabalha.
-        </p>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {cards.map((card) => (
-            <article
-              key={card.title}
-              className="flex flex-col rounded-[28px] border border-primex-line bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] md:p-10"
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+          <div className="rounded-[28px] border border-primex-line bg-primex-white p-6 md:p-10">
+            <p className="text-sm font-extrabold uppercase tracking-[0.14em]">{t.step1[lang]}</p>
+            <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t.step1[lang]}>
+              {OPS.map((o) => (
+                <button key={o.id} type="button" aria-pressed={o.id === opId} onClick={() => setOpId(o.id)} className={chip(o.id === opId)}>
+                  {o.label[lang]}
+                </button>
+              ))}
+            </div>
+            <p className="mt-10 text-sm font-extrabold uppercase tracking-[0.14em]">{t.step2[lang]}</p>
+            <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t.step2[lang]}>
+              {DORES.map((d) => (
+                <button key={d.id} type="button" aria-pressed={d.id === dorId} onClick={() => setDorId(d.id)} className={chip(d.id === dorId)}>
+                  {d.label[lang]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col rounded-[28px] bg-primex-black p-6 text-primex-white md:p-10" aria-live="polite">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-light">{t.panelTitle[lang]}</p>
+            <p className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+              {op.label[lang]} <span className="text-primex-green">+</span> {dor.label[lang]}
+            </p>
+            <ul className="mt-6 space-y-3">
+              {modules.map((m) => (
+                <li key={m.pt} className="flex items-start gap-3 rounded-2xl bg-primex-gray-900 px-4 py-3 text-[15px] font-semibold leading-snug">
+                  <Check size={18} className="mt-0.5 shrink-0 text-primex-green" aria-hidden="true" />
+                  {m[lang]}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm leading-relaxed text-primex-gray-300">{t.panelNote[lang]}</p>
+            <a
+              href={whatsappLink(t.wa[lang](op.label[lang], dor.label[lang]))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
-                <card.icon size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
-              </div>
-              <h3 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{card.title}</h3>
-              <p className="mt-3 text-[17px] leading-relaxed text-primex-gray-700">{card.text}</p>
-              <div className="mt-auto pt-8">
-                <Link
-                  href={card.href}
-                  className="inline-flex min-h-[52px] items-center gap-2 rounded-full border-2 border-primex-black bg-primex-white px-7 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-surface"
-                >
-                  {card.cta}
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          ))}
+              {t.cta[lang]}
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 rounded-[28px] bg-primex-black p-8 text-primex-white md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-2xl">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight md:text-3xl">Não achou o seu caso?</h3>
-            <p className="mt-2 text-[17px] leading-relaxed text-primex-gray-300">
-              Conta como você trabalha hoje. A gente diz o que resolve com produto pronto, o que precisa ser sob medida — e o preço fechado antes de começar.
-            </p>
-          </div>
-          <a
-            href={whatsappLink("Olá! Quero um sistema sob medida para a minha empresa.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full bg-primex-green px-8 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
-          >
-            Pedir sob medida
-          </a>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {CAPS.map((cap) => (
+            <article key={cap.title.pt} className="rounded-[28px] border border-primex-line bg-primex-white p-7">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
+                <cap.icon size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
+              </div>
+              <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight">{cap.title[lang]}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-primex-gray-700">{cap.text[lang]}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

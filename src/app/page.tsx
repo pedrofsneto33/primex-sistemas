@@ -9,7 +9,7 @@ import Hero3D from "@/components/home/Hero3D"
 import ProofSection from "@/components/home/ProofSection"
 import { whatsappLink } from "@/data/site"
 
-const prova = ["9 produtos no ar", "Sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
+const prova = ["9 produtos no ar", "App e sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
               Tecnologia para empresas que querem <span className="text-primex-green-text">crescer.</span>
             </h1>
             <p className="px-rise-2 mt-6 max-w-xl text-[17px] leading-relaxed text-primex-gray-700 md:text-lg">
-              Produtos prontos para a rotina da sua empresa — e, além deles, criamos sob medida o que você pedir: sistema, site, automação ou integração. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.
+              Produtos prontos para a rotina da sua empresa — e, quando nenhum pronto resolve, desenhamos e construímos sob medida: aplicativo instalável no celular, sistema interno ou automação para o seu processo. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.
             </p>
             <div className="px-rise-3 mt-10 flex flex-col gap-4 sm:flex-row">
               <Link

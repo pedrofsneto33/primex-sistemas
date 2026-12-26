@@ -59,10 +59,11 @@ export const dictionary: Record<string, [string, string]> = {
     "Technology for businesses that want to",
   ],
   "crescer.": ["crecer.", "grow."],
-  "Produtos prontos para a rotina da sua empresa — e, além deles, criamos sob medida o que você pedir: sistema, site, automação ou integração. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.": [
-    "Productos listos para la rutina de tu empresa — y, además, creamos a medida lo que pidas: sistema, sitio web, automatización o integración. Atendemos empresas en toda Sudamérica, de forma remota, en portugués, español e inglés.",
-    "Ready-made products for your business routine — and beyond them, we build whatever you ask for: a system, a website, automation or an integration. We serve businesses across all of South America, remotely, in Portuguese, Spanish and English.",
+  "Produtos prontos para a rotina da sua empresa — e, quando nenhum pronto resolve, desenhamos e construímos sob medida: aplicativo instalável no celular, sistema interno ou automação para o seu processo. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.": [
+    "Productos listos para la rutina de tu empresa — y, cuando ninguno resuelve, diseñamos y construimos a medida: aplicación instalable en el celular, sistema interno o automatización para tu proceso. Atendemos empresas en toda Sudamérica, de forma remota, en portugués, español e inglés.",
+    "Ready-made products for your business routine — and when none of them fits, we design and build custom: an installable phone app, an internal system or automation for your process. We serve businesses across all of South America, remotely, in Portuguese, Spanish and English.",
   ],
+  "App e sistema sob medida": ["App y sistema a medida", "Custom app and system"],
   "Ver produtos e preços": ["Ver productos y precios", "See products and prices"],
   "Pedir sistema sob medida": ["Pedir un sistema a medida", "Request a custom system"],
   "9 produtos no ar": ["9 productos en línea", "9 products live"],

@@ -142,7 +142,8 @@ export const products: Product[] = [
     description:
       "Você deixa o celular ou o computador gravando a reunião que já está acontecendo — presencial, no Meet, Zoom ou WhatsApp — e ele transcreve e monta a ata com resumo, decisões, responsáveis e prazos. Sem robô entrando na sala: o áudio nunca vai para servidor da PrimeX.",
     features: [
-      "Grava pelo microfone, pelo áudio da chamada ou de um áudio enviado, e transcreve em português no próprio aparelho",
+      "Grava pelo microfone, pelo áudio da chamada ou de um áudio enviado, com medidor de nível e alerta de silêncio, e transcreve em português no próprio aparelho",
+      "Prévia ao vivo só para acompanhar; ao parar, o áudio gravado é transcrito de novo e substitui a prévia. Gravação interrompida pode ser recuperada no aparelho",
       "Ata com resumo, decisões, responsáveis e prazos, para conferência humana antes de usar",
       "Peça o consentimento de quem participa antes de gravar",
       "Exporta em PDF, Word e mensagem pronta para o WhatsApp",

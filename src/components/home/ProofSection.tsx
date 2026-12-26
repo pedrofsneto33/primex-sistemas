@@ -45,7 +45,7 @@ const PRODUCTS: Product[] = [
         cta: "Cobrar agora",
       },
       {
-        caption: "Um toque abre a cobrança pronta no WhatsApp",
+        caption: "A cobrança abre pronta para você conferir e enviar no WhatsApp",
         title: "Cobrança",
         rows: [
           { label: "Cliente de exemplo", value: "R$ 300,00", tag: "Parcela 1 · hoje", tone: "amber" },
@@ -54,7 +54,7 @@ const PRODUCTS: Product[] = [
         cta: "Cobrar no WhatsApp",
       },
       {
-        caption: "A mensagem já vai escrita — quem envia é você",
+        caption: "A mensagem já vai escrita para você conferir e enviar",
         title: "WhatsApp",
         rows: [],
         bubble: "Olá! Sua parcela de R$ 300,00 vence hoje. Pode pagar por Pix? Obrigado!",
@@ -153,10 +153,10 @@ const PRODUCTS: Product[] = [
         cta: "Confirmar 10:30",
       },
       {
-        caption: "Confirmação e lembrete chegam no WhatsApp",
+        caption: "Confirmação e lembrete prontos para enviar pelo WhatsApp",
         title: "WhatsApp",
         rows: [],
-        bubble: "Horário confirmado: corte + barba, amanhã às 10:30. Te lembramos antes!",
+        bubble: "Horário confirmado: corte + barba, amanhã às 10:30. Qualquer mudança, chama aqui!",
         done: "Agendamento confirmado",
       },
       {
@@ -203,7 +203,7 @@ const PRODUCTS: Product[] = [
         cta: "Confirmar",
       },
       {
-        caption: "Lembrete pelo WhatsApp ajuda a faltar menos",
+        caption: "Lembrete pronto para enviar pelo WhatsApp ajuda a faltar menos",
         title: "WhatsApp",
         rows: [],
         bubble: "Lembrete: seu horário é amanhã às 11:00. Responda CONFIRMO para manter.",
@@ -246,7 +246,7 @@ const PRODUCTS: Product[] = [
         title: "Resposta pronta",
         rows: [],
         bubble: "Posso te mandar uma amostra grátis de como ficaria? Se não fizer sentido, sem problema.",
-        done: "Envio manual, uma tentativa",
+        done: "Você confere e envia, uma tentativa",
       },
     ],
   },
@@ -281,15 +281,15 @@ const UI: Record<Lang, { eyebrow: string; title: string; sub: string; note: stri
 
 const CAPTIONS: Record<string, [string, string]> = {
   "O painel mostra quem vence hoje e quem atrasou": ["El panel muestra quién vence hoy y quién se atrasó", "The dashboard shows who is due today and who is late"],
-  "Um toque abre a cobrança pronta no WhatsApp": ["Un toque abre el cobro listo en WhatsApp", "One tap opens the ready-to-send WhatsApp collection"],
-  "A mensagem já vai escrita — quem envia é você": ["El mensaje ya va escrito — quien envía eres tú", "The message is pre-written — you press send"],
+  "A cobrança abre pronta para você conferir e enviar no WhatsApp": ["El cobro se abre listo para que lo revises y lo envíes por WhatsApp", "The payment reminder opens ready for you to check and send on WhatsApp"],
+  "A mensagem já vai escrita para você conferir e enviar": ["El mensaje ya va escrito para que lo revises y lo envíes", "The message is pre-written for you to check and send"],
   "Recebeu, marca no app e a carteira atualiza": ["Cobraste, lo marcas en la app y la cartera se actualiza", "Got paid, mark it in the app and the wallet updates"],
   "O cliente abre o link da barbearia no celular": ["El cliente abre el enlace de la barbería en el celular", "The client opens the barbershop link on their phone"],
   "Escolhe barbeiro e horário livre, sem ligar": ["Elige barbero y horario libre, sin llamar", "Picks barber and free slot, no phone call"],
-  "Confirmação e lembrete chegam no WhatsApp": ["Confirmación y recordatorio llegan por WhatsApp", "Confirmation and reminder arrive on WhatsApp"],
+  "Confirmação e lembrete prontos para enviar pelo WhatsApp": ["Confirmación y recordatorio listos para enviar por WhatsApp", "Confirmation and reminder ready to send on WhatsApp"],
   "A linha do dia mostra todos os horários": ["La línea del día muestra todos los horarios", "The day timeline shows every appointment"],
   "O cliente marca sozinho pelo link": ["El cliente reserva solo desde el enlace", "The client books alone through the link"],
-  "Lembrete pelo WhatsApp ajuda a faltar menos": ["El recordatorio por WhatsApp ayuda a faltar menos", "WhatsApp reminders help reduce no-shows"],
+  "Lembrete pronto para enviar pelo WhatsApp ajuda a faltar menos": ["El recordatorio listo para enviar por WhatsApp ayuda a faltar menos", "A ready-to-send WhatsApp reminder helps reduce no-shows"],
   "A fila do dia traz só quem vale abordar": ["La fila del día trae solo a quien vale abordar", "The daily queue brings only worthwhile leads"],
   "Cada nicho tem seu vídeo: dor e solução": ["Cada nicho tiene su video: dolor y solución", "Each niche has its own video: pain and solution"],
   "Resposta pronta de amostra, sem venda forçada": ["Respuesta lista de muestra, sin venta forzada", "Ready sample reply, no forced selling"],

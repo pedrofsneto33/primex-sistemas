@@ -15,7 +15,7 @@ export const faqItems: FaqItem[] = [
     id: "2",
     question: "Qual é o prazo de entrega?",
     answer:
-      "Produto pronto você começa a usar no cadastro, com teste de 7 dias nos planos que oferecem teste. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.",
+      "Nos produtos prontos com teste, você começa a usar no cadastro e testa grátis por 7 dias, sem cartão. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.",
   },
   {
     id: "3",
@@ -46,6 +46,12 @@ export const faqItems: FaqItem[] = [
     question: "O CRM já está aberto para contratação?",
     answer:
       "Ainda não. Hoje o CRM roda internamente na PrimeX e a versão multi-empresa está em preparação. O preço previsto é R$ 49/mês para até 3 usuários, com usuário adicional de R$ 19/mês e sem taxa de implantação. Quem quiser ser avisado na abertura pode entrar na lista pelo contato.",
+  },
+  {
+    id: "9",
+    question: "O lembrete pelo WhatsApp é automático?",
+    answer:
+      "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial colocando seu número em risco.",
   },
   {
     id: "6",

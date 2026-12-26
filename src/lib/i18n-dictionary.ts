@@ -112,9 +112,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Para quien presta dinero y cobra en el cuaderno o en la planilla",
     "For people who lend money and track collections in a notebook or spreadsheet",
   ],
-  "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para o WhatsApp. Funciona no celular e no computador.": [
-    "Control de clientes, préstamos, intereses, cuotas y vencimientos, con fila de cobranza del día y mensaje listo para WhatsApp. Funciona en el celular y en la computadora.",
-    "Control of clients, loans, interest, installments and due dates, with a daily collection queue and ready-to-send WhatsApp messages. Works on phone and computer.",
+  "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador.": [
+    "Control de clientes, préstamos, intereses, cuotas y vencimientos, con fila de cobro del día y mensaje listo para que lo revises y lo envíes por tu WhatsApp. ¿Quieres envío automático? Lo implementamos por la API oficial de Meta, con implementación y costos de uso por separado. Funciona en el celular y en la computadora.",
+    "Control of clients, loans, interest, installments and due dates, with a daily collection queue and messages ready for you to check and send from your WhatsApp. Want automatic sending? We set it up through Meta official API, with setup and usage costs priced separately. Works on phone and computer.",
   ],
   "Quem vence hoje e quem está atrasado, numa tela só": [
     "Quién vence hoy y quién está atrasado, en una sola pantalla",
@@ -232,9 +232,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Respuestas listas e historial de cada conversación",
     "Ready replies and history of every conversation",
   ],
-  "Quem envia e decide é a sua equipe; nada de envio automático escondido": [
-    "Quien envía y decide es tu equipo; nada de envíos automáticos ocultos",
-    "Your team sends and decides; no hidden automatic sending",
+  "Sua equipe revisa, decide e envia; automação oficial configurada com você, nada escondido": [
+    "Tu equipo revisa, decide y envía; automatización oficial configurada contigo, nada oculto",
+    "Your team reviews, decides and sends; official automation set up with you, nothing hidden",
   ],
   "No mercado, montar atendimento com IA custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado": [
     "En el mercado, montar atención con IA cuesta R$ 1.500–3.500 y R$ 500–1.500/mes. Aquí la entrada es menor, sin promesa de resultados",
@@ -277,9 +277,9 @@ export const dictionary: Record<string, [string, string]> = {
     "R$ 297 de implementación + R$ 49/mes",
     "R$ 297 setup + R$ 49/month",
   ],
-  "Lembrete por WhatsApp oficial tem custo de conversa/template da Meta à parte, do cliente": [
-    "El recordatorio por WhatsApp oficial tiene costo de conversación/plantilla de Meta por separado, del cliente",
-    "Official WhatsApp reminders carry Meta conversation/template costs, charged separately to the client",
+  "Lembrete já vem escrito para você conferir e enviar pelo seu WhatsApp; envio automático pela API oficial da Meta é à parte, com custos de uso do cliente": [
+    "El recordatorio ya viene redactado para que lo revises y lo envíes por tu WhatsApp; el envío automático por la API oficial de Meta es por separado, con costos de uso del cliente",
+    "Reminders come pre-written for you to check and send from your WhatsApp; automatic sending through Meta official API is priced separately, with usage costs on the client",
   ],
   "Ver a Agenda PrimeX": ["Ver la Agenda PrimeX", "See PrimeX Agenda"],
   "Entrar / baixar o app": ["Entrar / descargar la app", "Sign in / download the app"],
@@ -353,9 +353,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Seña vía Pix copia y pega, confirmada por la barbería",
     "Deposit via Pix copy-and-paste, confirmed by the barbershop",
   ],
-  "Fila de espera, lembrete e chamada pelo WhatsApp": [
-    "Lista de espera, recordatorio y aviso por WhatsApp",
-    "Waitlist, reminder and WhatsApp call-up",
+  "Fila de espera, lembrete e chamada com mensagem pronta para conferir e enviar pelo seu WhatsApp; envio automático pela API oficial da Meta à parte": [
+    "Lista de espera, recordatorio y aviso con mensaje listo para revisar y enviar por tu WhatsApp; envío automático por la API oficial de Meta con costo adicional",
+    "Waitlist, reminders and call-ups with messages ready to check and send from your WhatsApp; automatic sending via Meta official API as a paid add-on",
   ],
   "Caixa, comissão dos barbeiros, produtos e relatórios": [
     "Caja, comisión de los barberos, productos e informes",
@@ -469,9 +469,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Ready-made products have prices published on this page, starting at R$ 49/month. For a custom system, we do a free assessment and present scope, deadline and fixed price in writing before starting.",
   ],
   "Qual é o prazo de entrega?": ["¿Cuál es el plazo de entrega?", "What is the delivery time?"],
-  "Produto pronto você começa a usar no cadastro, com teste de 7 dias nos planos que oferecem teste. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.": [
-    "El producto listo empiezas a usarlo al registrarte, con prueba de 7 días en los planes que la ofrecen. El sistema a medida tiene plazo definido en la propuesta, junto con el precio, antes de cualquier compromiso.",
-    "With a ready-made product you start using it at sign-up, with a 7-day trial on plans that offer one. A custom system has its deadline defined in the proposal, together with the price, before any commitment.",
+  "Nos produtos prontos com teste, você começa a usar no cadastro e testa grátis por 7 dias, sem cartão. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.": [
+    "En los productos listos con prueba, empiezas a usarlos al registrarte y pruebas gratis por 7 días, sin tarjeta. El sistema a medida tiene plazo definido en la propuesta, junto con el precio, antes de cualquier compromiso.",
+    "With ready-made products that offer a trial, you start using them at sign-up and try them free for 7 days, with no card required. A custom system has its deadline defined in the proposal, together with the price, before any commitment.",
   ],
   "Vocês oferecem suporte após a entrega?": [
     "¿Ofrecen soporte después de la entrega?",
@@ -579,9 +579,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Reports of what came in and what is still to be received",
   ],
   "Automação do trabalho repetitivo": ["Automatización del trabajo repetitivo", "Automation of repetitive work"],
-  "Fila do dia, lembrete de vencimento, mensagem pronta e relatório automático. A automação prepara; quem envia e decide é você.": [
-    "Fila del día, recordatorio de vencimiento, mensaje listo e informe automático. La automatización prepara; quien envía y decide eres tú.",
-    "Daily queue, due-date reminder, ready message and automatic report. Automation prepares; you send and decide.",
+  "Fila do dia, lembrete de vencimento, mensagem pronta e relatório automático. O sistema prepara a mensagem; você confere e envia — e, se quiser envio automático, implementamos pela API oficial da Meta, à parte.": [
+    "Fila del día, recordatorio de vencimiento, mensaje listo e informe automático. El sistema prepara el mensaje; tú lo revisas y lo envías, y si quieres envío automático lo implementamos por la API oficial de Meta, con costo adicional.",
+    "Daily queue, due-date reminder, ready message and automatic report. The system prepares the message; you check and send it — and if you want automatic sending, we set it up through Meta official API as a paid add-on.",
   ],
   "Lembretes de vencimento e de horário": ["Recordatorios de vencimiento y de horario", "Due-date and appointment reminders"],
   "Mensagens prontas para o WhatsApp": ["Mensajes listos para WhatsApp", "Ready WhatsApp messages"],
@@ -944,9 +944,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Cobranza por Pix, boleto y carnê en la cuenta Asaas de la propia funeraria",
     "Billing by Pix, bank slip and payment booklet into the funeral home's own Asaas account",
   ],
-  "Fila de inadimplência com mensagem pronta para o WhatsApp, envio manual — quem envia é você": [
-    "Fila de morosidad con mensaje listo para WhatsApp, envío manual — quien envía eres tú",
-    "Delinquency queue with a ready WhatsApp message, sent manually — you press send",
+  "Fila de inadimplência com mensagem pronta para sua equipe conferir e enviar pelo WhatsApp; automação pela API oficial da Meta pode ser contratada à parte": [
+    "Fila de pagos atrasados con mensaje listo para que tu equipo lo revise y lo envíe por WhatsApp; la automatización por la API oficial de Meta puede contratarse por separado",
+    "Overdue queue with messages ready for your team to check and send on WhatsApp; automation through Meta official API available as a paid add-on",
   ],
   "Contratos, dependentes e carteirinha com QR Code, sem CPF no link": [
     "Contratos, dependientes y credencial con código QR, sin CPF en el enlace",
@@ -961,9 +961,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Embudo de prospección con fila del día, seguimiento de quien respondió y mensaje de contacto listo. Hoy funciona internamente en PrimeX: la versión multiempresa está en preparación y la contratación aún no está abierta. Entra en la lista de apertura para recibir el aviso.",
     "Prospecting funnel with a daily queue, follow-up for those who replied and ready outreach messages. Today it runs internally at PrimeX: the multi-company version is in preparation and sign-ups are not open yet. Join the opening list to be notified.",
   ],
-  "Só WhatsApp, com mensagem por nicho pronta e envio manual — quem envia é você": [
-    "Solo WhatsApp, con mensaje por nicho listo y envío manual — quien envía eres tú",
-    "WhatsApp only, with a ready message per niche and manual sending — you press send",
+  "Só WhatsApp, com mensagem por nicho pronta para conferir e enviar, um contato por vez; automação oficial só para quem já respondeu e autorizou contato, à parte": [
+    "Solo WhatsApp, con mensaje por nicho listo para revisar y enviar, un contacto a la vez; automatización oficial solo para quien ya respondió y autorizó el contacto, con costo adicional",
+    "WhatsApp only, with a ready message per niche for you to check and send, one contact at a time; official automation only for people who replied and opted in, priced separately",
   ],
   "Uma tentativa só: quem não respondeu fica em standby e não volta sozinho para a fila": [
     "Un solo intento: quien no respondió queda en standby y no vuelve solo a la fila",
@@ -993,9 +993,9 @@ export const dictionary: Record<string, [string, string]> = {
     "El cliente agenda por el enlace: servicio, profesional y horario, sin descargar aplicación",
     "Clients book through the link: service, professional and time, without downloading an app",
   ],
-  "Lista de espera com chamada pelo WhatsApp, envio manual — quem envia é você": [
-    "Lista de espera con aviso por WhatsApp, envío manual — quien envía eres tú",
-    "Waitlist with WhatsApp call-up, sent manually — you press send",
+  "Lista de espera com mensagem pronta para você conferir e chamar pelo seu WhatsApp; quer envio automático? Implementamos pela API oficial da Meta, à parte": [
+    "Lista de espera con mensaje listo para que lo revises y llames por tu WhatsApp; ¿quieres envío automático? Lo implementamos por la API oficial de Meta, con costo adicional",
+    "Waitlist with messages ready for you to check and send from your WhatsApp; want automatic sending? We set it up through Meta official API as a paid add-on",
   ],
   "Cliente remarca ou cancela por link seguro": [
     "El cliente reagenda o cancela por un enlace seguro",
@@ -1085,5 +1085,21 @@ export const dictionary: Record<string, [string, string]> = {
   "Sistemas prontos para cobrança, gestão funerária, presença local e agenda — e o CRM de prospecção em preparação, com lista de abertura. Além deles, criamos sob medida o que a sua empresa pedir.": [
     "Sistemas listos para cobranza, gestión funeraria, presencia local y agenda — y el CRM de prospección en preparación, con lista de apertura. Además, creamos a medida lo que tu empresa pida.",
     "Ready-made systems for billing, funeral management, local presence and scheduling — and the prospecting CRM in preparation, with an opening list. Beyond them, we build whatever your company asks for.",
+  ],
+  "O lembrete pelo WhatsApp é automático?": [
+    "¿El recordatorio por WhatsApp es automático?",
+    "Are WhatsApp reminders automatic?",
+  ],
+  "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial colocando seu número em risco.": [
+    "El mensaje ya viene redactado: se abre en tu WhatsApp, lo revisas y lo envías, sin escribir nada. ¿Quieres que salga solo? Implementamos el envío automático por la API oficial de Meta, con implementación y costos de uso por separado, sin robots no oficiales que pongan tu número en riesgo.",
+    "The message comes pre-written: it opens in your WhatsApp, you check and send it, no typing. Want it to go out on its own? We implement automatic sending through Meta official API, with setup and usage costs priced separately — no unofficial bots putting your number at risk.",
+  ],
+  "Teste grátis por 7 dias, sem cartão e sem taxa de implantação no plano mensal": [
+    "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación en el plan mensual",
+    "Free 7-day trial, no card required and no setup fee on the monthly plan",
+  ],
+  "Teste grátis por 7 dias, sem cartão e sem taxa de implantação": [
+    "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación",
+    "Free 7-day trial, no card required and no setup fee",
   ],
 }

@@ -78,7 +78,7 @@ export const solutions: Solution[] = [
     id: "solutions-ia",
     title: "Automação do trabalho repetitivo",
     description:
-      "Fila do dia, lembrete de vencimento, mensagem pronta e relatório automático. A automação prepara; quem envia e decide é você.",
+      "Fila do dia, lembrete de vencimento, mensagem pronta e relatório automático. O sistema prepara a mensagem; você confere e envia — e, se quiser envio automático, implementamos pela API oficial da Meta, à parte.",
     category: "ia",
     features: [
       "Lembretes de vencimento e de horário",

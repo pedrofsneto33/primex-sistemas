@@ -67,8 +67,8 @@ const OPS: Op[] = [
     id: "agenda",
     label: { pt: "Clínica, salão e agenda", es: "Clínica, salón y agenda", en: "Clinic, salon and scheduling" },
     modules: [
-      { pt: "Agendamento online com lembrete", es: "Reserva en línea con recordatorio", en: "Online booking with reminders" },
-      { pt: "Sinal ou mensalidade sem cobrança manual", es: "Seña o mensualidad sin cobro manual", en: "Deposit or monthly fee without manual billing" },
+      { pt: "Agendamento online com lembrete pronto para enviar", es: "Reserva en línea con recordatorio listo para enviar", en: "Online booking with ready-to-send reminders" },
+      { pt: "Sinal ou mensalidade com cobrança organizada", es: "Seña o mensualidad con cobro organizado", en: "Deposit or monthly fee with organized billing" },
       { pt: "Agenda da equipe com papéis separados", es: "Agenda del equipo con roles separados", en: "Team schedule with separate roles" },
     ],
   },
@@ -105,7 +105,7 @@ const DORES: { id: string; label: L; module: L }[] = [
   {
     id: "whatsapp",
     label: { pt: "WhatsApp bagunçado", es: "WhatsApp desordenado", en: "Messy WhatsApp" },
-    module: { pt: "Fila organizada com mensagem pronta — quem envia é a sua equipe", es: "Cola organizada con mensaje listo — quien envía es tu equipo", en: "Organized queue with ready messages — your team sends them" },
+    module: { pt: "Fila organizada com mensagem pronta para sua equipe conferir e enviar; automático pela API oficial da Meta à parte", es: "Cola organizada con mensaje listo para que tu equipo lo revise y lo envíe; automático por la API oficial de Meta, costo adicional", en: "Organized queue with ready messages for your team to check and send; automatic sending via Meta official API as a paid add-on" },
   },
   {
     id: "planilha",
@@ -147,9 +147,9 @@ const CAPS: { icon: typeof Smartphone; title: L; text: L }[] = [
     icon: MessageCircle,
     title: { pt: "Atendimento organizado", es: "Atención organizada", en: "Organized support" },
     text: {
-      pt: "Catálogo, orçamento e lembrete com conversa organizada — sem robô que coloca seu número em risco.",
-      es: "Catálogo, presupuesto y recordatorio con conversación organizada — sin robots que pongan tu número en riesgo.",
-      en: "Catalog, quotes and reminders with organized conversations — no bots putting your number at risk.",
+      pt: "Catálogo, orçamento e lembrete prontos para sua equipe conferir e enviar — ou automação pela API oficial da Meta, à parte, sem robô que coloca seu número em risco.",
+      es: "Catálogo, presupuesto y recordatorio listos para que tu equipo los revise y los envíe, o automatización por la API oficial de Meta con costo adicional, sin robots que pongan tu número en riesgo.",
+      en: "Catalog, quotes and reminders ready for your team to check and send — or automation through Meta official API as a paid add-on, no bots putting your number at risk.",
     },
   },
   {

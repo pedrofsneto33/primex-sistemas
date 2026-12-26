@@ -1114,4 +1114,44 @@ export const dictionary: Record<string, [string, string]> = {
     "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación",
     "Free 7-day trial, no card required and no setup fee",
   ],
+
+  // Websites sob medida + Decore Cortinas (26/12/2026)
+  "Website, app e sistema sob medida": ["Sitio web, app y sistema a medida", "Custom website, app and system"],
+  "Produtos prontos para a rotina da sua empresa — e, quando nenhum pronto resolve, desenhamos e construímos sob medida: website, aplicativo instalável no celular, sistema interno ou automação para o seu processo. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.": [
+    "Productos listos para la rutina de tu empresa — y, cuando ninguno resuelve, diseñamos y construimos a medida: sitio web, aplicación instalable en el celular, sistema interno o automatización para tu proceso. Atendemos empresas en toda Sudamérica, de forma remota, en portugués, español e inglés.",
+    "Ready-made products for your business routine — and when none of them fits, we design and build custom: a website, an installable phone app, an internal system or automation for your process. We serve businesses across South America, remotely, in Portuguese, Spanish and English.",
+  ],
+  "Websites sob medida, sem modelo pronto": ["Sitios web a medida, sin plantilla", "Custom websites, no template"],
+  "Desenvolvemos websites com a mais alta tecnologia — rápidos no celular, design sob medida para a sua marca e caminho direto para o seu WhatsApp. Não é só prompt: é código escrito, revisado e testado antes de ir ao ar. Sem promessa de ranking nem de venda: site bem feito facilita encontrar, entender e chamar.": [
+    "Desarrollamos sitios web con la más alta tecnología: rápidos en el celular, diseño a medida para tu marca y camino directo a tu WhatsApp. No es solo un prompt: es código escrito, revisado y probado antes de publicarse. Sin promesa de posicionamiento ni de ventas: un sitio bien hecho facilita encontrar, entender y contactar.",
+    "We develop websites with state-of-the-art technology — fast on the phone, custom design for your brand, and a direct path to your WhatsApp. It is not just a prompt: it is code written, reviewed and tested before going live. No promise of ranking or sales: a well-built website makes it easier to find you, understand you and reach out.",
+  ],
+  "Design sob medida, sem modelo pronto": ["Diseño a medida, sin plantilla", "Custom design, no template"],
+  "Feito para o celular primeiro": ["Hecho primero para el celular", "Built for the phone first"],
+  "Botão de WhatsApp com mensagem pronta": ["Botón de WhatsApp con mensaje listo", "WhatsApp button with a ready message"],
+  "Serviços, fotos e processo claros": ["Servicios, fotos y proceso claros", "Clear services, photos and process"],
+  "Base técnica para o Google entender a página": ["Base técnica para que Google entienda la página", "Technical base so Google understands the page"],
+  "Código revisado e testado antes de publicar": ["Código revisado y probado antes de publicar", "Code reviewed and tested before publishing"],
+  "Quero um website assim": ["Quiero un sitio así", "I want a website like this"],
+  "Ver exemplo real: Decore Cortinas": ["Ver ejemplo real: Decore Cortinas", "See a real example: Decore Cortinas"],
+  "Olá! Quero um website sob medida da PrimeX.": ["¡Hola! Quiero un sitio web a medida de PrimeX.", "Hi! I want a custom website from PrimeX."],
+  "Exemplo real · Website sob medida": ["Ejemplo real · Sitio web a medida", "Real example · Custom website"],
+  "Site real, no ar, feito sob medida para um ateliê de cortinas: ambientes, tecidos e o processo de trabalho apresentados com clareza — e um montador de pedido que abre o WhatsApp da loja com a mensagem pronta, para o cliente só conferir e enviar.": [
+    "Sitio real, en línea, hecho a medida para un taller de cortinas: ambientes, telas y el proceso de trabajo presentados con claridad, y un armador de pedido que abre el WhatsApp de la tienda con el mensaje listo para que el cliente solo lo revise y lo envíe.",
+    "A real website, live, custom-built for a curtain atelier: rooms, fabrics and the work process presented clearly — plus an order builder that opens the store WhatsApp with the message ready for the customer to check and send.",
+  ],
+  "Página inicial do site da Decore Cortinas, com ambiente de sala e cortinas sob medida": [
+    "Página inicial del sitio de Decore Cortinas, con ambiente de sala y cortinas a medida",
+    "Decore Cortinas website home page, with a living room and custom curtains",
+  ],
+  "Ver o site da Decore": ["Ver el sitio de Decore", "See the Decore website"],
+  "Sistemas prontos para cobrança, gestão funerária, presença local e agenda — e o CRM de prospecção em preparação, com lista de abertura. Além deles, desenvolvemos websites sob medida — como o da Decore Cortinas — e criamos sob medida o que a sua empresa pedir.": [
+    "Sistemas listos para cobranza, gestión funeraria, presencia local y agenda — y el CRM de prospección en preparación, con lista de apertura. Además, desarrollamos sitios web a medida, como el de Decore Cortinas, y creamos a medida lo que tu empresa pida.",
+    "Ready-made systems for billing, funeral management, local presence and scheduling — and the prospecting CRM in preparation, with an opening list. Beyond them, we develop custom websites, like Decore Cortinas, and build whatever your company asks for.",
+  ],
+  "Projetos reais,": ["Proyectos reales,", "Real projects,"],
+  "Websites e sistemas reais, construídos para resolver problemas reais. Veja o que já saiu do papel — e clique para ver funcionando.": [
+    "Sitios web y sistemas reales, construidos para resolver problemas reales. Mira lo que ya salió del papel — y haz clic para verlo funcionando.",
+    "Real websites and systems, built to solve real problems. See what is already off the drawing board — and click to see it working.",
+  ],
 }

@@ -33,7 +33,10 @@ export interface Case {
   description: string
   category: Category
   technologies?: string[]
+  image?: string
+  imageAlt?: string
   url?: string
+  ctaLabel?: string
   slug: string
 }
 

@@ -1,5 +1,6 @@
 import type { Solution } from "@/types"
 import { products } from "@/data/products"
+import { whatsappLink } from "@/data/site"
 
 /**
  * Soluções da Primex Sistemas: produtos próprios primeiro,
@@ -25,20 +26,25 @@ export const solutions: Solution[] = [
   ...productSolutions,
   {
     id: "solutions-web",
-    title: "Sites e páginas que vendem",
+    title: "Websites sob medida, sem modelo pronto",
     description:
-      "Página profissional com botão de WhatsApp, serviços e preços claros. É o mesmo trabalho da Presença Local: o cliente encontra, entende e chama.",
+      "Desenvolvemos websites com a mais alta tecnologia — rápidos no celular, design sob medida para a sua marca e caminho direto para o seu WhatsApp. Não é só prompt: é código escrito, revisado e testado antes de ir ao ar. Sem promessa de ranking nem de venda: site bem feito facilita encontrar, entender e chamar.",
     category: "web",
     features: [
-      "Aplicações React/Next.js",
-      "E-commerce e plataformas digitais",
-      "Dashboards e painéis administrativos",
-      "APIs RESTful e GraphQL",
-      "Sites institucionais e landing pages",
-      "PWA (Progressive Web Apps)",
+      "Design sob medida, sem modelo pronto",
+      "Feito para o celular primeiro",
+      "Botão de WhatsApp com mensagem pronta",
+      "Serviços, fotos e processo claros",
+      "Base técnica para o Google entender a página",
+      "Código revisado e testado antes de publicar",
     ],
     icon: "Globe",
     slug: "desenvolvimento-web",
+    ctaLabel: "Quero um website assim",
+    ctaHref: whatsappLink("Olá! Quero um website sob medida da PrimeX."),
+    external: true,
+    secondaryCtaLabel: "Ver exemplo real: Decore Cortinas",
+    secondaryCtaHref: "https://decorecortinas.primexsistemas.com",
   },
   {
     id: "solutions-mobile",

@@ -13,6 +13,7 @@
 import { useEffect, useState } from "react"
 import {
   ArrowRight,
+  ArrowUpRight,
   CalendarCheck,
   Check,
   ClipboardList,
@@ -23,18 +24,37 @@ import {
   Smartphone,
 } from "lucide-react"
 import { whatsappLink } from "@/data/site"
+import { decoreHeroImage } from "@/data/decore-photo"
 import { detectLang, LANG_EVENT, type Lang } from "@/lib/i18n"
 
 type L = Record<Lang, string>
 
 const t = {
   eyebrow: { pt: "Sob medida, sem molde", es: "A medida, sin molde", en: "Custom, no template" },
-  titleA: { pt: "Software feito para o seu processo.", es: "Software hecho para tu proceso.", en: "Software built for your process." },
+  titleA: { pt: "Website ou software feito para a sua empresa.", es: "Sitio web o software hecho para tu empresa.", en: "A website or software built for your business." },
   titleB: { pt: "Não o contrário.", es: "No al revés.", en: "Not the other way around." },
   sub: {
-    pt: "Os produtos prontos provam o que a gente sabe construir. Quando nenhum deles resolve, desenhamos e construímos a ferramenta da sua operação: aplicativo instalável no celular, sistema interno ou automação — do levantamento à publicação.",
-    es: "Los productos listos prueban lo que sabemos construir. Cuando ninguno resuelve, diseñamos y construimos la herramienta de tu operación: aplicación instalable en el celular, sistema interno o automatización — del relevamiento a la publicación.",
-    en: "Our ready-made products prove what we can build. When none of them fits, we design and build the tool your operation needs: an installable phone app, an internal system or automation — from discovery to launch.",
+    pt: "Desenvolvemos websites com a mais alta tecnologia — rápidos no celular, design sob medida sem modelo pronto e caminho direto para o seu WhatsApp. Não é só prompt: é código escrito, revisado e testado antes de ir ao ar. E quando o problema é operação, construímos o aplicativo instalável, o sistema interno ou a automação — do levantamento à publicação.",
+    es: "Desarrollamos sitios web con la más alta tecnología: rápidos en el celular, diseño a medida sin plantilla y camino directo a tu WhatsApp. No es solo un prompt: es código escrito, revisado y probado antes de publicarse. Y cuando el problema es la operación, construimos la aplicación instalable, el sistema interno o la automatización, del relevamiento a la publicación.",
+    en: "We develop websites with state-of-the-art technology — fast on the phone, custom design with no template, and a direct path to your WhatsApp. It is not just a prompt: it is code written, reviewed and tested before going live. And when the problem is operations, we build the installable app, the internal system or the automation — from discovery to launch.",
+  },
+  decoreEyebrow: { pt: "Exemplo real · Website sob medida", es: "Ejemplo real · Sitio web a medida", en: "Real example · Custom website" },
+  decoreText: {
+    pt: "Site real, no ar, feito sob medida para um ateliê de cortinas: ambientes, tecidos e o processo de trabalho apresentados com clareza — e um montador de pedido que abre o WhatsApp da loja com a mensagem pronta, para o cliente só conferir e enviar.",
+    es: "Sitio real, en línea, hecho a medida para un taller de cortinas: ambientes, telas y el proceso de trabajo presentados con claridad, y un armador de pedido que abre el WhatsApp de la tienda con el mensaje listo para que el cliente solo lo revise y lo envíe.",
+    en: "A real website, live, custom-built for a curtain atelier: rooms, fabrics and the work process presented clearly — plus an order builder that opens the store WhatsApp with the message ready for the customer to check and send.",
+  },
+  decoreAlt: {
+    pt: "Página inicial do site da Decore Cortinas, com ambiente de sala e cortinas sob medida",
+    es: "Página inicial del sitio de Decore Cortinas, con ambiente de sala y cortinas a medida",
+    en: "Decore Cortinas website home page, with a living room and custom curtains",
+  },
+  decoreCta: { pt: "Ver o site da Decore", es: "Ver el sitio de Decore", en: "See the Decore website" },
+  decoreWant: { pt: "Quero um website assim", es: "Quiero un sitio así", en: "I want a website like this" },
+  decoreWa: {
+    pt: "Olá! Vi o site da Decore Cortinas e quero um website sob medida da PrimeX.",
+    es: "¡Hola! Vi el sitio de Decore Cortinas y quiero un sitio web a medida de PrimeX.",
+    en: "Hi! I saw the Decore Cortinas website and I want a custom website from PrimeX.",
   },
   step1: { pt: "1 · Sua operação", es: "1 · Tu operación", en: "1 · Your operation" },
   step2: { pt: "2 · Onde trava hoje", es: "2 · Dónde se traba hoy", en: "2 · Where it gets stuck today" },
@@ -212,6 +232,37 @@ export default function ServicesSection() {
           {t.titleA[lang]} <span className="text-primex-green-text">{t.titleB[lang]}</span>
         </h2>
         <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
+
+        <article className="mt-12 overflow-hidden rounded-[28px] border border-primex-line bg-primex-white md:grid md:grid-cols-[1.1fr_0.9fr]">
+          <div className="aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-full">
+            {/* Screenshot real do site entregue; sem texto da PrimeX sobre a imagem. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={decoreHeroImage} alt={t.decoreAlt[lang]} width={1120} height={700} loading="lazy" className="h-full w-full object-cover" />
+          </div>
+          <div className="flex flex-col p-6 md:p-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.decoreEyebrow[lang]}</p>
+            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Decore Cortinas</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{t.decoreText[lang]}</p>
+            <div className="mt-auto pt-8">
+              <a
+                href="https://decorecortinas.primexsistemas.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-6 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+              >
+                {t.decoreCta[lang]} <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+              <a
+                href={whatsappLink(t.decoreWa[lang])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-semibold text-primex-ink underline underline-offset-4 transition-colors hover:text-primex-green-text"
+              >
+                {t.decoreWant[lang]}
+              </a>
+            </div>
+          </div>
+        </article>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_0.9fr]">
           <div className="rounded-[28px] border border-primex-line bg-primex-white p-6 md:p-10">

@@ -69,9 +69,10 @@ export function SolutionCard({ solution }: { solution: Solution }) {
         {solution.secondaryCtaHref && solution.secondaryCtaLabel && (
           <a
             href={solution.secondaryCtaHref}
+            {...(solution.secondaryCtaHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 text-sm font-semibold text-primex-ink underline underline-offset-4 transition-colors hover:text-primex-green-text"
           >
-            <Download size={16} aria-hidden="true" />
+            {solution.secondaryCtaHref.endsWith(".apk") ? <Download size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}
             {solution.secondaryCtaLabel}
           </a>
         )}

@@ -78,10 +78,14 @@ function translatePattern(text: string, lang: Exclude<Lang, "pt">): string | nul
   return null
 }
 
-function translateExact(text: string, lang: Exclude<Lang, "pt">): string | null {
+function translateDictionary(text: string, lang: Exclude<Lang, "pt">): string | null {
   const entry = dictionary[text]
   if (entry) return lang === "es" ? entry[0] : entry[1]
-  return translatePattern(text, lang)
+  return null
+}
+
+function translateExact(text: string, lang: Exclude<Lang, "pt">): string | null {
+  return translateDictionary(text, lang) ?? translatePattern(text, lang)
 }
 
 /**
@@ -93,7 +97,10 @@ export function translateText(raw: string, lang: Lang): string | null {
   if (lang === "pt") return null
   const text = normalize(raw)
   if (!text) return null
-  const exact = translateExact(text, lang)
+  // Só o dicionário aqui: o padrão "/mês" -> "/month" é último recurso,
+  // senão ele traduz a unidade e abandona o resto do composto em português
+  // (detalhe de preço dos cards Agenda/Cadeira/CRM).
+  const exact = translateDictionary(text, lang)
   if (exact !== null) return exact
 
   // Preços e listas com "·": traduz cada segmento conhecido.
@@ -140,5 +147,5 @@ export function translateText(raw: string, lang: Lang): string | null {
     }
     if (changed) return out.join(" ")
   }
-  return null
+  return translatePattern(text, lang)
 }

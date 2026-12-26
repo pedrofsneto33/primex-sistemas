@@ -117,7 +117,7 @@ export const products: Product[] = [
   {
     id: "agenda-online",
     title: "Agenda Online com Lembrete",
-    audience: "Para salão, clínica e quem vive de horário marcado",
+    audience: "Para salão, clínica, estética, oficina e pet shop",
     description:
       "O cliente marca pelo link, sem baixar aplicativo: escolhe serviço, profissional e horário livre. Você vê a agenda do dia numa tela e para de responder mensagem o dia todo só para agendar. Sem promessa de lotar a agenda: é organização, não marketplace nem emissão de nota fiscal.",
     features: [

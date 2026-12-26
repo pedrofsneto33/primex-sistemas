@@ -249,9 +249,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Meta conversation/template costs are the client's, charged separately by Meta",
   ],
   "Conversar sobre o atendimento": ["Hablar sobre la atención", "Talk about the support setup"],
-  "Para salão, clínica e quem vive de horário marcado": [
-    "Para salones, clínicas y quien vive de horarios agendados",
-    "For salons, clinics and anyone who lives by appointments",
+  "Para salão, clínica, estética, oficina e pet shop": [
+    "Para salones, clínicas, estética, talleres y pet shops",
+    "For salons, clinics, aesthetics, workshops and pet shops",
   ],
   "O cliente marca sozinho pelo celular, escolhe serviço e horário livre, e recebe lembrete para faltar menos. Você para de responder mensagem o dia todo só para agendar.": [
     "El cliente agenda solo desde el celular, elige servicio y horario libre, y recibe un recordatorio para faltar menos. Dejas de responder mensajes todo el día solo para agendar.",
@@ -371,6 +371,10 @@ export const dictionary: Record<string, [string, string]> = {
   ],
   "R$ 49/mês para até 3 barbeiros": ["R$ 49/mes para hasta 3 barberos", "R$ 49/month for up to 3 barbers"],
   "R$ 79/mês de 4 a 6 barbeiros": ["R$ 79/mes de 4 a 6 barberos", "R$ 79/month for 4 to 6 barbers"],
+  "R$ 49/mês para até 3 barbeiros · R$ 79/mês de 4 a 6 barbeiros": [
+    "R$ 49/mes para hasta 3 barberos · R$ 79/mes de 4 a 6 barberos",
+    "R$ 49/month for up to 3 barbers · R$ 79/month for 4 to 6 barbers",
+  ],
   "Conhecer o Cadeira Cheia": ["Conocer Cadeira Cheia", "See Cadeira Cheia"],
   "Ver exemplo de agendamento": ["Ver ejemplo de agendamiento", "See a booking example"],
   "Para lojas e escritórios de contabilidade": [
@@ -981,6 +985,10 @@ export const dictionary: Record<string, [string, string]> = {
     "Contratación aún no abierta — lista de apertura",
     "Sign-ups not open yet — opening list",
   ],
+  "Usuário adicional: R$ 19/mês · Sem taxa de implantação · Contratação ainda não aberta — lista de abertura": [
+    "Usuario adicional: R$ 19/mes · Sin costo de implementación · Contratación aún no abierta — lista de apertura",
+    "Additional user: R$ 19/month · No setup fee · Sign-ups not open yet — opening list",
+  ],
   "Entrar na lista de abertura do CRM": [
     "Entrar en la lista de apertura del CRM",
     "Join the CRM opening list",
@@ -1008,6 +1016,10 @@ export const dictionary: Record<string, [string, string]> = {
   "Depois, R$ 297 de implantação + R$ 49/mês": [
     "Después, R$ 297 de implementación + R$ 49/mes",
     "Then, R$ 297 setup + R$ 49/month",
+  ],
+  "Depois, R$ 297 de implantação + R$ 49/mês · Lembrete já vem escrito para você conferir e enviar pelo seu WhatsApp; envio automático pela API oficial da Meta é à parte, com custos de uso do cliente": [
+    "Después, R$ 297 de implementación + R$ 49/mes · El recordatorio ya viene redactado para que lo revises y lo envíes por tu WhatsApp; el envío automático por la API oficial de Meta es por separado, con costos de uso del cliente",
+    "Then, R$ 297 setup + R$ 49/month · Reminders come pre-written for you to check and send from your WhatsApp; automatic sending through Meta official API is priced separately, with usage costs on the client",
   ],
   "Você deixa o celular ou o computador gravando a reunião que já está acontecendo — presencial, no Meet, Zoom ou WhatsApp — e ele transcreve e monta a ata com resumo, decisões, responsáveis e prazos. Sem robô entrando na sala: o áudio nunca vai para servidor da PrimeX.": [
     "Dejas el celular o la computadora grabando la reunión que ya está ocurriendo — presencial, en Meet, Zoom o WhatsApp — y transcribe y arma el acta con resumen, decisiones, responsables y plazos. Sin robots entrando a la sala: el audio nunca va a un servidor de PrimeX.",

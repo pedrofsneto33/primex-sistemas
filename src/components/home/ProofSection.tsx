@@ -176,9 +176,9 @@ const PRODUCTS: Product[] = [
     href: "https://agenda.primexsistemas.com",
     name: "Agenda Online",
     audience: {
-      pt: "Salão, clínica e horário marcado",
-      es: "Salón, clínica y turnos",
-      en: "Salons, clinics and appointments",
+      pt: "Salão, clínica, estética, oficina e pet shop",
+      es: "Salón, clínica, estética, taller y pet shop",
+      en: "Salons, clinics, aesthetics, workshops and pet shops",
     },
     header: "#17394e",
     steps: [

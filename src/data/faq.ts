@@ -36,6 +36,18 @@ export const faqItems: FaqItem[] = [
       "Não. Os sistemas abrem no navegador do celular e do computador e podem ser instalados na tela inicial como aplicativo, no Android e no iPhone, sem loja de aplicativo.",
   },
   {
+    id: "7",
+    question: "Como é a segurança do acesso aos sistemas?",
+    answer:
+      "O login é global, com proteção reforçada e limite de tentativas. A recuperação de senha é por e-mail ou código, e trocar a senha encerra as sessões antigas.",
+  },
+  {
+    id: "8",
+    question: "O CRM já está aberto para contratação?",
+    answer:
+      "Ainda não. Hoje o CRM roda internamente na PrimeX e a versão multi-empresa está em preparação. O preço previsto é R$ 49/mês para até 3 usuários, com usuário adicional de R$ 19/mês e sem taxa de implantação. Quem quiser ser avisado na abertura pode entrar na lista pelo contato.",
+  },
+  {
     id: "6",
     question: "Vocês atendem empresas de toda a América do Sul?",
     answer:

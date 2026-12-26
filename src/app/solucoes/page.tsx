@@ -14,7 +14,7 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Produtos e soluções"
         title={<>Prontos para usar. <span className="text-primex-green-text">Sob medida</span> quando precisar.</>}
-        description="Sistemas prontos para cobrança, gestão funerária, presença local e prospecção. Além deles, criamos sob medida o que a sua empresa pedir."
+        description="Sistemas prontos para cobrança, gestão funerária, presença local e agenda — e o CRM de prospecção em preparação, com lista de abertura. Além deles, criamos sob medida o que a sua empresa pedir."
       />
       <SolutionGrid />
       <PageCta

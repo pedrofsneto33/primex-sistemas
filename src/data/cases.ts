@@ -39,7 +39,7 @@ export const cases: Case[] = [
     title: "CRM e Automação de Prospecção",
     tag: "Produto próprio",
     description:
-      "Funil de prospecção com fila do dia, follow-up de quem respondeu, no seu controle, e classificação da melhor oferta para cada perfil de negócio.",
+      "Funil de prospecção com fila do dia, follow-up de quem respondeu, no seu controle, e classificação da melhor oferta para cada perfil de negócio. Hoje roda internamente na PrimeX; a versão multi-empresa está em preparação e a contratação ainda não está aberta.",
     category: "produtos",
     slug: "crm-prospeccao",
   },

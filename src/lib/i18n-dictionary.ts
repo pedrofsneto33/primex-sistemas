@@ -200,34 +200,17 @@ export const dictionary: Record<string, [string, string]> = {
     "Para quien vende a empresas y pierde el control de los contactos",
     "For people who sell to businesses and lose track of outreach",
   ],
-  "Funil de prospecção com fila do dia, follow-up de quem respondeu, no seu controle, histórico de cada negócio e mensagem de abordagem pronta. A oferta certa para cada perfil de cliente, sem ofertar o produto errado.": [
-    "Embudo de prospección con fila del día, seguimiento de quien respondió, bajo tu control, historial de cada negocio y mensaje de contacto listo. La oferta correcta para cada perfil de cliente, sin ofrecer el producto equivocado.",
-    "Prospecting funnel with a daily queue, follow-up for those who replied, under your control, history of every deal and ready outreach messages. The right offer for each client profile, without pitching the wrong product.",
-  ],
   "Fila do dia com prioridades, temperatura e funil de vendas": [
     "Fila del día con prioridades, temperatura y embudo de ventas",
     "Daily queue with priorities, lead temperature and sales funnel",
-  ],
-  "Mensagem por nicho pronta para o WhatsApp, envio no seu controle": [
-    "Mensaje por nicho listo para WhatsApp, envío bajo tu control",
-    "Ready WhatsApp message per niche, sending under your control",
-  ],
-  "Teto e intervalo anti-spam, com uma tentativa só para quem não respondeu": [
-    "Límite e intervalo anti-spam, con un solo intento para quien no respondió",
-    "Anti-spam cap and interval, with a single attempt for those who did not reply",
   ],
   "Contato do dono só com fonte pública verificada, nunca inventado": [
     "Contacto del dueño solo con fuente pública verificada, nunca inventado",
     "Owner contact only from a verified public source, never invented",
   ],
-  "Teste acompanhado: a gente configura junto com você": [
-    "Prueba acompañada: lo configuramos junto contigo",
-    "Guided trial: we set it up together with you",
-  ],
   "R$ 49/mês para até 3 usuários": ["R$ 49/mes para hasta 3 usuarios", "R$ 49/month for up to 3 users"],
   "Usuário adicional: R$ 19/mês": ["Usuario adicional: R$ 19/mes", "Additional user: R$ 19/month"],
   "Sem taxa de implantação": ["Sin costo de implementación", "No setup fee"],
-  "Pedir teste acompanhado do CRM": ["Pedir prueba acompañada del CRM", "Request a guided CRM trial"],
   "Para loja, clínica e oficina que atende e orça pelo WhatsApp": [
     "Para tiendas, clínicas y talleres que atienden y cotizan por WhatsApp",
     "For stores, clinics and workshops that serve and quote via WhatsApp",
@@ -945,5 +928,161 @@ export const dictionary: Record<string, [string, string]> = {
   "Olá! Vim pelo site da Primex Sistemas e gostaria de saber mais sobre os serviços.": [
     "¡Hola! Vine por el sitio de Primex Sistemas y me gustaría saber más sobre los servicios.",
     "Hello! I came from the Primex Sistemas website and would like to know more about the services.",
+  ],
+
+  // Auditoria de segurança 25/12/2026 — textos atualizados dos produtos
+  "Sócio removido perde o acesso na hora e o código de convite é trocado automaticamente": [
+    "El socio eliminado pierde el acceso al instante y el código de invitación se cambia automáticamente",
+    "A removed partner loses access immediately and the invite code is changed automatically",
+  ],
+  "Senha recuperável por códigos de uso único ou link de e-mail válido por 60 minutos, também de uso único": [
+    "Contraseña recuperable por códigos de un solo uso o enlace de correo válido por 60 minutos, también de un solo uso",
+    "Password recovery via single-use codes or an email link valid for 60 minutes, also single-use",
+  ],
+  "Cobrança por Pix, boleto e carnê na conta Asaas da própria funerária": [
+    "Cobranza por Pix, boleto y carnê en la cuenta Asaas de la propia funeraria",
+    "Billing by Pix, bank slip and payment booklet into the funeral home's own Asaas account",
+  ],
+  "Fila de inadimplência com mensagem pronta para o WhatsApp, envio manual — quem envia é você": [
+    "Fila de morosidad con mensaje listo para WhatsApp, envío manual — quien envía eres tú",
+    "Delinquency queue with a ready WhatsApp message, sent manually — you press send",
+  ],
+  "Contratos, dependentes e carteirinha com QR Code, sem CPF no link": [
+    "Contratos, dependientes y credencial con código QR, sin CPF en el enlace",
+    "Contracts, dependents and member card with QR code, with no CPF in the link",
+  ],
+  "Dados de cada empresa isolados, com exportação dos seus dados": [
+    "Datos de cada empresa aislados, con exportación de tus datos",
+    "Each company's data isolated, with export of your data",
+  ],
+  "Piloto de 7 dias, sem cartão": ["Piloto de 7 días, sin tarjeta", "7-day pilot, no card required"],
+  "Funil de prospecção com fila do dia, follow-up de quem respondeu e mensagem de abordagem pronta. Hoje ele roda internamente na PrimeX: a versão multi-empresa está em preparação e a contratação ainda não está aberta. Entre na lista de abertura para ser avisado.": [
+    "Embudo de prospección con fila del día, seguimiento de quien respondió y mensaje de contacto listo. Hoy funciona internamente en PrimeX: la versión multiempresa está en preparación y la contratación aún no está abierta. Entra en la lista de apertura para recibir el aviso.",
+    "Prospecting funnel with a daily queue, follow-up for those who replied and ready outreach messages. Today it runs internally at PrimeX: the multi-company version is in preparation and sign-ups are not open yet. Join the opening list to be notified.",
+  ],
+  "Só WhatsApp, com mensagem por nicho pronta e envio manual — quem envia é você": [
+    "Solo WhatsApp, con mensaje por nicho listo y envío manual — quien envía eres tú",
+    "WhatsApp only, with a ready message per niche and manual sending — you press send",
+  ],
+  "Uma tentativa só: quem não respondeu fica em standby e não volta sozinho para a fila": [
+    "Un solo intento: quien no respondió queda en standby y no vuelve solo a la fila",
+    "One attempt only: whoever does not reply stays on standby and does not return to the queue on its own",
+  ],
+  "Versão multi-empresa em preparação; contratação ainda não aberta": [
+    "Versión multiempresa en preparación; contratación aún no abierta",
+    "Multi-company version in preparation; sign-ups not open yet",
+  ],
+  "Preço previsto: R$ 49/mês para até 3 usuários": [
+    "Precio previsto: R$ 49/mes para hasta 3 usuarios",
+    "Planned price: R$ 49/month for up to 3 users",
+  ],
+  "Contratação ainda não aberta — lista de abertura": [
+    "Contratación aún no abierta — lista de apertura",
+    "Sign-ups not open yet — opening list",
+  ],
+  "Entrar na lista de abertura do CRM": [
+    "Entrar en la lista de apertura del CRM",
+    "Join the CRM opening list",
+  ],
+  "O cliente marca pelo link, sem baixar aplicativo: escolhe serviço, profissional e horário livre. Você vê a agenda do dia numa tela e para de responder mensagem o dia todo só para agendar. Sem promessa de lotar a agenda: é organização, não marketplace nem emissão de nota fiscal.": [
+    "El cliente agenda por el enlace, sin descargar aplicación: elige servicio, profesional y horario libre. Ves la agenda del día en una pantalla y dejas de responder mensajes todo el día solo para agendar. Sin promesa de llenar la agenda: es organización, no un marketplace ni emisión de factura.",
+    "Clients book through the link, without downloading an app: they choose the service, professional and an open time. You see the day's schedule on one screen and stop answering messages all day just to schedule. No promise of a full schedule: it is organization, not a marketplace or invoice issuing.",
+  ],
+  "Cliente marca pelo link: serviço, profissional e horário, sem baixar aplicativo": [
+    "El cliente agenda por el enlace: servicio, profesional y horario, sin descargar aplicación",
+    "Clients book through the link: service, professional and time, without downloading an app",
+  ],
+  "Lista de espera com chamada pelo WhatsApp, envio manual — quem envia é você": [
+    "Lista de espera con aviso por WhatsApp, envío manual — quien envía eres tú",
+    "Waitlist with WhatsApp call-up, sent manually — you press send",
+  ],
+  "Cliente remarca ou cancela por link seguro": [
+    "El cliente reagenda o cancela por un enlace seguro",
+    "Clients reschedule or cancel through a secure link",
+  ],
+  "Teste grátis por 7 dias, com acesso total e sem cartão": [
+    "Prueba gratis por 7 días, con acceso total y sin tarjeta",
+    "Free 7-day trial, with full access and no card required",
+  ],
+  "Depois, R$ 297 de implantação + R$ 49/mês": [
+    "Después, R$ 297 de implementación + R$ 49/mes",
+    "Then, R$ 297 setup + R$ 49/month",
+  ],
+  "Você deixa o celular ou o computador gravando a reunião que já está acontecendo — presencial, no Meet, Zoom ou WhatsApp — e ele transcreve e monta a ata com resumo, decisões, responsáveis e prazos. Sem robô entrando na sala: o áudio nunca vai para servidor da PrimeX.": [
+    "Dejas el celular o la computadora grabando la reunión que ya está ocurriendo — presencial, en Meet, Zoom o WhatsApp — y transcribe y arma el acta con resumen, decisiones, responsables y plazos. Sin robots entrando a la sala: el audio nunca va a un servidor de PrimeX.",
+    "You let your phone or computer record the meeting already happening — in person, on Meet, Zoom or WhatsApp — and it transcribes and builds the minutes with summary, decisions, owners and deadlines. No bot joining the room: the audio never goes to a PrimeX server.",
+  ],
+  "Grava pelo microfone, pelo áudio da chamada ou de um áudio enviado, e transcreve em português no próprio aparelho": [
+    "Graba por el micrófono, por el audio de la llamada o desde un audio enviado, y transcribe en portugués en el propio dispositivo",
+    "Records via microphone, call audio or an uploaded audio file, and transcribes in Portuguese on the device itself",
+  ],
+  "Ata com resumo, decisões, responsáveis e prazos, para conferência humana antes de usar": [
+    "Acta con resumen, decisiones, responsables y plazos, para revisión humana antes de usar",
+    "Minutes with summary, decisions, owners and deadlines, for human review before use",
+  ],
+  "Peça o consentimento de quem participa antes de gravar": [
+    "Pide el consentimiento de quienes participan antes de grabar",
+    "Ask participants for consent before recording",
+  ],
+  "Sem conta, fica tudo no seu aparelho; conta gratuita opcional sincroniza celular e computador": [
+    "Sin cuenta, todo queda en tu dispositivo; la cuenta gratuita opcional sincroniza celular y computadora",
+    "Without an account, everything stays on your device; an optional free account syncs phone and computer",
+  ],
+  "O áudio nunca vai para servidor da PrimeX": [
+    "El audio nunca va a un servidor de PrimeX",
+    "The audio never goes to a PrimeX server",
+  ],
+  "Sem mensalidade para usar a ferramenta": [
+    "Sin mensualidad para usar la herramienta",
+    "No monthly fee to use the tool",
+  ],
+  "Revisor de cadastro fiscal: suba o XML da NF-e/NFC-e ou a planilha de produtos e veja, item a item, o que revisar em NCM, CEST, CFOP, código de barras, CST e cClassTrib de IBS/CBS antes que a nota seja rejeitada. O arquivo fica só no seu navegador. Dá para ver um exemplo fictício sem login e, com conta gratuita, revisar o seu próprio arquivo.": [
+    "Revisor de registro fiscal: sube el XML de la NF-e/NFC-e o la planilla de productos y ve, ítem por ítem, qué revisar en NCM, CEST, CFOP, código de barras, CST y cClassTrib de IBS/CBS antes de que la factura sea rechazada. El archivo queda solo en tu navegador. Puedes ver un ejemplo ficticio sin iniciar sesión y, con una cuenta gratuita, revisar tu propio archivo.",
+    "Tax registry reviewer: upload the NF-e/NFC-e XML or the product spreadsheet and see, item by item, what to review in NCM, CEST, CFOP, barcode, CST and IBS/CBS cClassTrib before the invoice is rejected. The file stays only in your browser. You can see a fictional example without logging in and, with a free account, review your own file.",
+  ],
+  "Revisa XML, CSV e Excel, tudo no seu navegador — o arquivo não sai do aparelho": [
+    "Revisa XML, CSV y Excel, todo en tu navegador — el archivo no sale del dispositivo",
+    "Reviews XML, CSV and Excel, all in your browser — the file never leaves the device",
+  ],
+  "Exemplo fictício sem login; conta gratuita para revisar o seu próprio arquivo": [
+    "Ejemplo ficticio sin iniciar sesión; cuenta gratuita para revisar tu propio archivo",
+    "Fictional example without logging in; free account to review your own file",
+  ],
+  "Revisão assistida por faixa de itens: R$ 300, R$ 600, R$ 1.000 ou R$ 1.500 por loja": [
+    "Revisión asistida por rango de ítems: R$ 300, R$ 600, R$ 1.000 o R$ 1.500 por tienda",
+    "Assisted review by item tier: R$ 300, R$ 600, R$ 1,000 or R$ 1,500 per store",
+  ],
+  "Exemplo fictício sem login": ["Ejemplo ficticio sin iniciar sesión", "Fictional example without logging in"],
+  "Conta gratuita para revisar o seu arquivo": [
+    "Cuenta gratuita para revisar tu archivo",
+    "Free account to review your file",
+  ],
+  "Revisão assistida de R$ 300 a R$ 1.500 por loja, conforme a faixa de itens": [
+    "Revisión asistida de R$ 300 a R$ 1.500 por tienda, según el rango de ítems",
+    "Assisted review from R$ 300 to R$ 1,500 per store, depending on the item tier",
+  ],
+  "Como é a segurança do acesso aos sistemas?": [
+    "¿Cómo es la seguridad del acceso a los sistemas?",
+    "How secure is access to the systems?",
+  ],
+  "O login é global, com proteção reforçada e limite de tentativas. A recuperação de senha é por e-mail ou código, e trocar a senha encerra as sessões antigas.": [
+    "El inicio de sesión es global, con protección reforzada y límite de intentos. La recuperación de contraseña es por correo o código, y cambiar la contraseña cierra las sesiones anteriores.",
+    "Sign-in is global, with reinforced protection and an attempt limit. Password recovery is by email or code, and changing your password ends previous sessions.",
+  ],
+  "O CRM já está aberto para contratação?": [
+    "¿El CRM ya está abierto para contratación?",
+    "Is the CRM open for sign-ups yet?",
+  ],
+  "Ainda não. Hoje o CRM roda internamente na PrimeX e a versão multi-empresa está em preparação. O preço previsto é R$ 49/mês para até 3 usuários, com usuário adicional de R$ 19/mês e sem taxa de implantação. Quem quiser ser avisado na abertura pode entrar na lista pelo contato.": [
+    "Todavía no. Hoy el CRM funciona internamente en PrimeX y la versión multiempresa está en preparación. El precio previsto es R$ 49/mes para hasta 3 usuarios, con usuario adicional de R$ 19/mes y sin costo de implementación. Quien quiera recibir el aviso de apertura puede entrar en la lista por el contacto.",
+    "Not yet. Today the CRM runs internally at PrimeX and the multi-company version is in preparation. The planned price is R$ 49/month for up to 3 users, with an additional user at R$ 19/month and no setup fee. If you want to be notified at opening, you can join the list through the contact page.",
+  ],
+  "Funil de prospecção com fila do dia, follow-up de quem respondeu, no seu controle, e classificação da melhor oferta para cada perfil de negócio. Hoje roda internamente na PrimeX; a versão multi-empresa está em preparação e a contratação ainda não está aberta.": [
+    "Embudo de prospección con fila del día, seguimiento de quien respondió, bajo tu control, y clasificación de la mejor oferta para cada perfil de negocio. Hoy funciona internamente en PrimeX; la versión multiempresa está en preparación y la contratación aún no está abierta.",
+    "Prospecting funnel with a daily queue, follow-up for those who replied, under your control, and ranking of the best offer for each business profile. Today it runs internally at PrimeX; the multi-company version is in preparation and sign-ups are not open yet.",
+  ],
+  "Sistemas prontos para cobrança, gestão funerária, presença local e agenda — e o CRM de prospecção em preparação, com lista de abertura. Além deles, criamos sob medida o que a sua empresa pedir.": [
+    "Sistemas listos para cobranza, gestión funeraria, presencia local y agenda — y el CRM de prospección en preparación, con lista de apertura. Además, creamos a medida lo que tu empresa pida.",
+    "Ready-made systems for billing, funeral management, local presence and scheduling — and the prospecting CRM in preparation, with an opening list. Beyond them, we build whatever your company asks for.",
   ],
 }

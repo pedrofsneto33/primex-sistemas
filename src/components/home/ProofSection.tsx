@@ -203,7 +203,7 @@ const PRODUCTS: Product[] = [
         cta: "Confirmar",
       },
       {
-        caption: "Lembrete automático reduz falta",
+        caption: "Lembrete pelo WhatsApp ajuda a faltar menos",
         title: "WhatsApp",
         rows: [],
         bubble: "Lembrete: seu horário é amanhã às 11:00. Responda CONFIRMO para manter.",
@@ -213,12 +213,12 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crm",
-    href: "https://crm.primexsistemas.com",
+    href: "/contato",
     name: "CRM PrimeX",
     audience: {
-      pt: "Prospecção local sem spam",
-      es: "Prospección local sin spam",
-      en: "Local prospecting without spam",
+      pt: "Prospecção local sem spam — versão multi-empresa em preparação, lista de abertura",
+      es: "Prospección local sin spam — versión multiempresa en preparación, lista de apertura",
+      en: "Local prospecting without spam — multi-company version in preparation, opening list",
     },
     header: "#0a2e1f",
     steps: [
@@ -289,7 +289,7 @@ const CAPTIONS: Record<string, [string, string]> = {
   "Confirmação e lembrete chegam no WhatsApp": ["Confirmación y recordatorio llegan por WhatsApp", "Confirmation and reminder arrive on WhatsApp"],
   "A linha do dia mostra todos os horários": ["La línea del día muestra todos los horarios", "The day timeline shows every appointment"],
   "O cliente marca sozinho pelo link": ["El cliente reserva solo desde el enlace", "The client books alone through the link"],
-  "Lembrete automático reduz falta": ["El recordatorio automático reduce ausencias", "Automatic reminders reduce no-shows"],
+  "Lembrete pelo WhatsApp ajuda a faltar menos": ["El recordatorio por WhatsApp ayuda a faltar menos", "WhatsApp reminders help reduce no-shows"],
   "A fila do dia traz só quem vale abordar": ["La fila del día trae solo a quien vale abordar", "The daily queue brings only worthwhile leads"],
   "Cada nicho tem seu vídeo: dor e solução": ["Cada nicho tiene su video: dolor y solución", "Each niche has its own video: pain and solution"],
   "Resposta pronta de amostra, sem venda forçada": ["Respuesta lista de muestra, sin venta forzada", "Ready sample reply, no forced selling"],

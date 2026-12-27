@@ -45,9 +45,9 @@ const t = {
     en: "A real website, live, custom-built for a curtain atelier: rooms, fabrics and the work process presented clearly — plus an order builder that opens the store WhatsApp with the message ready for the customer to check and send.",
   },
   decoreAlt: {
-    pt: "Página inicial do site da Decore Cortinas, com ambiente de sala e cortinas sob medida",
-    es: "Página inicial del sitio de Decore Cortinas, con ambiente de sala y cortinas a medida",
-    en: "Decore Cortinas website home page, with a living room and custom curtains",
+    pt: "Ambiente com cortinas sob medida da Decore Cortinas",
+    es: "Ambiente con cortinas a medida de Decore Cortinas",
+    en: "Room with custom curtains by Decore Cortinas",
   },
   decoreCta: { pt: "Ver o site da Decore", es: "Ver el sitio de Decore", en: "See the Decore website" },
   decoreWant: { pt: "Quero um website assim", es: "Quiero un sitio así", en: "I want a website like this" },
@@ -238,7 +238,7 @@ export default function ServicesSection() {
             {/* Screenshot real do site entregue; no mobile aparece inteiro, sem corte lateral.
                 Asset em public/ (antes base64 no chunk JS): cache HTTP + srcset do otimizador. */}
             <Image
-              src="/cases/decore-hero.webp"
+              src="https://decorecortinas.primexsistemas.com/assets/hero.jpg"
               alt={t.decoreAlt[lang]}
               width={1120}
               height={700}

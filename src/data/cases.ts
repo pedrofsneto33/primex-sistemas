@@ -1,5 +1,4 @@
 import type { Case } from "@/types"
-import { decoreHeroImage } from "@/data/decore-photo"
 
 /**
  * Projetos desenvolvidos pela Primex Sistemas.
@@ -13,7 +12,7 @@ export const cases: Case[] = [
     description:
       "Site real, no ar, feito sob medida para um ateliê de cortinas: ambientes, tecidos e o processo de trabalho apresentados com clareza — e um montador de pedido que abre o WhatsApp da loja com a mensagem pronta, para o cliente só conferir e enviar.",
     category: "web",
-    image: decoreHeroImage,
+    image: "/cases/decore-hero.webp",
     imageAlt: "Página inicial do site da Decore Cortinas, com ambiente de sala e cortinas sob medida",
     url: "https://decorecortinas.primexsistemas.com",
     ctaLabel: "Ver o site da Decore",

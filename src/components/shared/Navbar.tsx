@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { Logo } from "@/components/shared/Logo"
@@ -15,8 +15,12 @@ const navLinks = [
   { href: "/contato", label: "Contato" },
 ]
 
+const MOBILE_MENU_ID = "menu-mobile"
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : ""
@@ -25,8 +29,70 @@ export function Navbar() {
     }
   }, [isOpen])
 
+  // Menu aberto é modal na prática (tela cheia): Escape fecha devolvendo o
+  // foco ao botão, Tab fica contido no header e o resto da página fica
+  // inert (sem clique, sem foco, fora da árvore de acessibilidade).
+  useEffect(() => {
+    if (!isOpen) return
+    const header = headerRef.current
+    if (!header) return
+
+    const inerted: { el: HTMLElement; wasInert: boolean }[] = []
+    let node: HTMLElement = header
+    while (node.parentElement && node !== document.body) {
+      for (const sibling of Array.from(node.parentElement.children)) {
+        if (sibling !== node && sibling instanceof HTMLElement) {
+          inerted.push({ el: sibling, wasInert: sibling.inert })
+          sibling.inert = true
+        }
+      }
+      node = node.parentElement
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        setIsOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      if (event.key !== "Tab") return
+      const focusable = Array.from(
+        header.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden")
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey && (active === first || !header.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !header.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener("keydown", onKeyDown, true)
+
+    // Girar/redimensionar para desktop com o menu aberto não pode deixar a
+    // página travada (painel some no lg, mas overflow/inert ficariam).
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const onDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsOpen(false)
+    }
+    desktop.addEventListener("change", onDesktop)
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown, true)
+      desktop.removeEventListener("change", onDesktop)
+      for (const { el, wasInert } of inerted) el.inert = wasInert
+    }
+  }, [isOpen])
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white/95 backdrop-blur">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white/95 backdrop-blur">
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-1 px-3 min-[360px]:gap-2 min-[360px]:px-4 md:px-6">
         <Logo size={32} dark />
         <ul className="hidden items-center gap-5 xl:gap-8 lg:flex">
@@ -53,11 +119,13 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-0 lg:hidden">
           <LanguageSelector />
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="-mr-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-primex-ink min-[360px]:-mr-2 min-[360px]:min-h-12 min-[360px]:min-w-12"
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
+            aria-controls={MOBILE_MENU_ID}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -65,7 +133,7 @@ export function Navbar() {
       </nav>
       {/* Altura explícita: o backdrop-blur do header vira containing block do fixed e inset-0 zerava a altura do menu. */}
       {isOpen && (
-        <div className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto bg-primex-white lg:hidden">
+        <div id={MOBILE_MENU_ID} className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto bg-primex-white lg:hidden">
           <ul className="mx-auto flex max-w-[1200px] flex-col px-6 py-6">
             {navLinks.map((link) => (
               <li key={link.href} className="border-b border-primex-line">

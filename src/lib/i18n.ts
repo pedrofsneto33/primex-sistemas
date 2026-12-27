@@ -1,10 +1,44 @@
-import { dictionary } from "@/lib/i18n-dictionary"
-
 /**
  * Tradução PT/ES/EN custo zero, sem biblioteca e sem mudar rotas.
  * O português é a fonte única no JSX/dados; o dicionário traduz o texto
  * renderizado no navegador. Preços em R$, marca, CNPJ e links não mudam.
+ *
+ * O dicionário (96 KB) NÃO entra no bundle inicial: ele só é baixado via
+ * import() dinâmico quando o idioma ativo é ES ou EN (loadDictionary).
+ * Visitante em português nunca paga esse peso. translateText é síncrono
+ * e, enquanto o dicionário não carregou, devolve só os padrões sem
+ * dicionário (datas e "/mês") ou null — quem chama em ES/EN deve aguardar
+ * loadDictionary() antes (o componente <I18n/> faz isso no layout).
  */
+type Dictionary = Record<string, [string, string]>
+
+let dictionary: Dictionary | null = null
+let dictionaryPromise: Promise<void> | null = null
+
+export function isDictionaryLoaded(): boolean {
+  return dictionary !== null
+}
+
+/**
+ * Baixa o dicionário sob demanda. Idempotente: chamadas simultâneas
+ * compartilham a mesma promessa e, depois de carregado, resolve na hora.
+ * Se o download falhar, a promessa é limpa para a próxima chamada tentar
+ * de novo (o erro é propagado para quem chamou decidir).
+ */
+export function loadDictionary(): Promise<void> {
+  if (dictionary !== null) return Promise.resolve()
+  if (dictionaryPromise === null) {
+    dictionaryPromise = import("@/lib/i18n-dictionary")
+      .then((mod) => {
+        dictionary = mod.dictionary
+      })
+      .catch((error: unknown) => {
+        dictionaryPromise = null
+        throw error
+      })
+  }
+  return dictionaryPromise
+}
 export type Lang = "pt" | "es" | "en"
 
 export const LANG_STORAGE_KEY = "primex-lang"
@@ -79,6 +113,7 @@ function translatePattern(text: string, lang: Exclude<Lang, "pt">): string | nul
 }
 
 function translateDictionary(text: string, lang: Exclude<Lang, "pt">): string | null {
+  if (dictionary === null) return null
   const entry = dictionary[text]
   if (entry) return lang === "es" ? entry[0] : entry[1]
   return null

@@ -95,7 +95,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: var(--color-primex-gray-700);
   --input: var(--color-primex-gray-700);
-  --ring: var(--color-primex-green);
+  --ring: var(--color-primex-green-text); /* foco #007A33: >=3:1 em claro e escuro */
   --chart-1: var(--color-primex-green);
   --chart-2: var(--color-primex-green-hover);
   --chart-3: var(--color-primex-green-light);
@@ -109,7 +109,7 @@
   --sidebar-accent: var(--color-primex-gray-800);
   --sidebar-accent-foreground: var(--color-primex-white);
   --sidebar-border: var(--color-primex-gray-700);
-  --sidebar-ring: var(--color-primex-green);
+  --sidebar-ring: var(--color-primex-green-text);
 }
 
 .dark {
@@ -130,7 +130,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: var(--color-primex-gray-700);
   --input: var(--color-primex-gray-700);
-  --ring: var(--color-primex-green);
+  --ring: var(--color-primex-green-text); /* foco #007A33: >=3:1 em claro e escuro */
   --chart-1: var(--color-primex-green);
   --chart-2: var(--color-primex-green-hover);
   --chart-3: var(--color-primex-green-light);
@@ -143,7 +143,7 @@
   --sidebar-accent: var(--color-primex-gray-800);
   --sidebar-accent-foreground: var(--color-primex-white);
   --sidebar-border: var(--color-primex-gray-700);
-  --sidebar-ring: var(--color-primex-green);
+  --sidebar-ring: var(--color-primex-green-text);
 }
 
 @layer base {
@@ -160,6 +160,12 @@
        travar o body com overflow:hidden inline. */
     overflow-x: clip;
     overscroll-behavior-x: none;
+    /* Respiro inferior para o botão flutuante de WhatsApp (48px no
+       celular, 64px no desktop, + margem): âncora e foco de teclado
+       param acima dele em vez de ficar escondidos atrás. O rodapé já
+       tem pb-24 no celular, então nada de padding extra no body
+       (criaria faixa vazia duplicada abaixo do rodapé). */
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -204,9 +210,14 @@
 
 /* ========================================
    FOCES ACCESSÍVEIS
+   Verde de texto #007A33 (primex-green-text), não o verde vivo
+   #00C853: o vivo tinha ~2,24:1 sobre branco, abaixo dos 3:1 do
+   indicador de foco. #007A33 dá ~5,5:1 sobre branco, ~5,0:1 sobre
+   o offwhite do offset e ~3,6:1 sobre o preto — visível em
+   superfície clara e escura sem precisar de contorno duplo.
    ======================================== */
 :focus-visible {
-  @apply outline-none ring-2 ring-primex-green ring-offset-2 ring-offset-primex-offwhite;
+  @apply outline-none ring-2 ring-primex-green-text ring-offset-2 ring-offset-primex-offwhite;
 }
 
 /* ========================================

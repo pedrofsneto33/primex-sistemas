@@ -63,7 +63,11 @@ export default function ProductsSection() {
             const priceIdx = priceParts.findIndex((part) => part.includes("R$"))
             const priceMain = priceParts.length ? priceParts[priceIdx >= 0 ? priceIdx : 0] : "Preço sob conversa"
             const priceAlert = priceParts.find((part) => part.includes("não aberta"))
-            const priceNote = priceParts.filter((_, i) => i !== (priceIdx >= 0 ? priceIdx : 0)).join(" · ")
+            // O alerta já aparece sob o preço no resumo sempre visível; fora
+            // do detalhe para não duplicar (ex.: CRM "Contratação ainda não aberta").
+            const priceNote = priceParts
+              .filter((part, i) => i !== (priceIdx >= 0 ? priceIdx : 0) && part !== priceAlert)
+              .join(" · ")
             return (
               <article key={product.id} className="overflow-hidden rounded-[24px] border border-primex-line bg-primex-white shadow-[0_8px_24px_rgb(10_10_10/0.05)]">
                 <details className="px-faq group" open={index === 0}>
@@ -73,7 +77,8 @@ export default function ProductsSection() {
                         <Icon size={20} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1 pt-0.5">
-                        <span className="block text-balance font-display text-[17px] font-extrabold leading-tight tracking-tight">{product.title}</span>
+                        {/* h3 também no mobile: sem ele a navegação por títulos perdia os nove produtos (o h3 desktop está em grade oculta). */}
+                        <h3 className="block text-balance font-display text-[17px] font-extrabold leading-tight tracking-tight">{product.title}</h3>
                         <span className="mt-1 block text-pretty text-[13px] font-medium leading-snug text-primex-gray-700">{product.audience}</span>
                       </span>
                     </span>
@@ -95,7 +100,7 @@ export default function ProductsSection() {
                       </p>
                     ) : null}
                     <div className="mt-3.5 space-y-2.5 text-sm leading-[1.65] text-primex-gray-700">
-                      {product.description.split(/(?<=[.!?])\s+/).map((sentence) => (
+                      {product.description.split(/(?<=[.!])\s+/).map((sentence) => (
                         <p key={sentence} className="text-pretty">{sentence}</p>
                       ))}
                     </div>

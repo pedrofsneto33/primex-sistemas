@@ -4,8 +4,10 @@
  * Demonstração ilustrativa (25/12/2026): substitui a seção genérica "Hoje na sua empresa".
  * Mini-vídeos interativos ilustrativos — NÃO são as telas reais dos
  * aplicativos; dados de exemplo rotulados e links para ver cada produto. Sem vídeo pesado: animação
- * leve em CSS/JS, play/pause, toque para avançar e respeito a
- * prefers-reduced-motion. Nenhum dado real de cliente é exibido.
+ * leve em CSS/JS, play/pause visível, botão separado de próxima etapa e
+ * respeito a prefers-reduced-motion. O avanço automático pausa em
+ * hover/foco e após qualquer interação manual, e nunca troca de produto
+ * sozinho. Nenhum dado real de cliente é exibido.
  */
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play, Check, ChevronRight } from "lucide-react"
@@ -252,30 +254,71 @@ const PRODUCTS: Product[] = [
   },
 ]
 
-const UI: Record<Lang, { eyebrow: string; title: string; sub: string; note: string; tap: string; links: string }> = {
+type UiStrings = {
+  eyebrow: string
+  title: string
+  sub: string
+  note: string
+  links: string
+  chooseProduct: string
+  stepsLabel: string
+  play: string
+  pause: string
+  playLabel: string
+  pauseLabel: string
+  next: string
+  nextLabel: string
+  stepOf: (current: number, total: number) => string
+}
+
+const UI: Record<Lang, UiStrings> = {
   pt: {
     eyebrow: "Pequena demonstração",
     title: "Uma pequena demonstração.",
     sub: "Isto é só uma demonstração ilustrativa, com dados de exemplo — não são as telas reais dos aplicativos. Para olhar cada produto mais a fundo, use os links abaixo.",
     note: "Demonstração ilustrativa: telas simplificadas e dados fictícios, só para dar a ideia do fluxo.",
-    tap: "Toque na tela para avançar",
     links: "Ver mais a fundo:",
+    chooseProduct: "Escolher produto da demonstração",
+    stepsLabel: "Etapas da demonstração",
+    play: "Reproduzir",
+    pause: "Pausar",
+    playLabel: "Reproduzir demonstração automática",
+    pauseLabel: "Pausar demonstração automática",
+    next: "Próxima etapa",
+    nextLabel: "Próxima etapa da demonstração",
+    stepOf: (current, total) => `Etapa ${current} de ${total}`,
   },
   es: {
     eyebrow: "Pequeña demostración",
     title: "Una pequeña demostración.",
     sub: "Esto es solo una demostración ilustrativa, con datos de ejemplo — no son las pantallas reales de las aplicaciones. Para ver cada producto en detalle, usa los enlaces de abajo.",
     note: "Demostración ilustrativa: pantallas simplificadas y datos ficticios, solo para mostrar la idea del flujo.",
-    tap: "Toca la pantalla para avanzar",
     links: "Ver en detalle:",
+    chooseProduct: "Elegir producto de la demostración",
+    stepsLabel: "Etapas de la demostración",
+    play: "Reproducir",
+    pause: "Pausar",
+    playLabel: "Reproducir demostración automática",
+    pauseLabel: "Pausar demostración automática",
+    next: "Siguiente etapa",
+    nextLabel: "Siguiente etapa de la demostración",
+    stepOf: (current, total) => `Etapa ${current} de ${total}`,
   },
   en: {
     eyebrow: "Small demo",
     title: "A small demonstration.",
     sub: "This is only an illustrative demo with sample data — these are not the actual app screens. To look at each product in depth, use the links below.",
     note: "Illustrative demo: simplified screens and fictional data, just to show the idea of the flow.",
-    tap: "Tap the screen to advance",
     links: "See in depth:",
+    chooseProduct: "Choose demo product",
+    stepsLabel: "Demo steps",
+    play: "Play",
+    pause: "Pause",
+    playLabel: "Play automatic demo",
+    pauseLabel: "Pause automatic demo",
+    next: "Next step",
+    nextLabel: "Next step of the demonstration",
+    stepOf: (current, total) => `Step ${current} of ${total}`,
   },
 }
 
@@ -307,18 +350,33 @@ export default function ProofSection() {
   const [stepIdx, setStepIdx] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [inView, setInView] = useState(false)
+  // Pausas temporárias do avanço automático: ponteiro sobre a seção ou
+  // foco de teclado dentro dela. Separadas para uma não liberar a outra.
+  const [hoverHeld, setHoverHeld] = useState(false)
+  const [focusHeld, setFocusHeld] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
 
   const product = PRODUCTS[productIdx]
   const step = product.steps[stepIdx]
   const ui = UI[lang]
+  const caption =
+    lang === "pt" ? step.caption : CAPTIONS[step.caption]?.[lang === "es" ? 0 : 1] ?? step.caption
+  const running = playing && inView && !hoverHeld && !focusHeld
 
   useEffect(() => {
     setLangState(detectLang())
     const onLang = (e: Event) => setLangState((e as CustomEvent<Lang>).detail)
     window.addEventListener(LANG_EVENT, onLang)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false)
-    return () => window.removeEventListener(LANG_EVENT, onLang)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (reduced.matches) setPlaying(false)
+    const onReduced = (e: MediaQueryListEvent) => {
+      if (e.matches) setPlaying(false)
+    }
+    reduced.addEventListener("change", onReduced)
+    return () => {
+      window.removeEventListener(LANG_EVENT, onLang)
+      reduced.removeEventListener("change", onReduced)
+    }
   }, [])
 
   useEffect(() => {
@@ -330,28 +388,58 @@ export default function ProofSection() {
   }, [])
 
   useEffect(() => {
-    if (!playing || !inView) return
+    if (!running) return
     const id = window.setTimeout(() => {
+      // Avanço automático só anda dentro do produto atual: na última etapa
+      // ele para (play volta a aparecer) em vez de trocar de produto sozinho.
       if (stepIdx + 1 < product.steps.length) setStepIdx(stepIdx + 1)
-      else {
-        setProductIdx((productIdx + 1) % PRODUCTS.length)
-        setStepIdx(0)
-      }
+      else setPlaying(false)
     }, STEP_MS)
     return () => window.clearTimeout(id)
-  }, [playing, inView, stepIdx, productIdx, product.steps.length])
+  }, [running, stepIdx, product.steps.length])
 
+  // Interação manual assume o controle: pausa o automático até a pessoa
+  // apertar Reproduzir de novo.
   const pickProduct = (i: number) => {
+    setPlaying(false)
     setProductIdx(i)
     setStepIdx(0)
   }
+  const pickStep = (i: number) => {
+    setPlaying(false)
+    setStepIdx(i)
+  }
   const advance = () => {
-    if (stepIdx + 1 < product.steps.length) setStepIdx(stepIdx + 1)
-    else pickProduct((productIdx + 1) % PRODUCTS.length)
+    setPlaying(false)
+    setStepIdx(stepIdx + 1 < product.steps.length ? stepIdx + 1 : 0)
+  }
+  const togglePlaying = () => {
+    if (playing) {
+      setPlaying(false)
+      return
+    }
+    // Play explícito vence a pausa de hover/foco do momento (senão apertar
+    // Reproduzir com o ponteiro/foco na seção não faria nada visível);
+    // sair e voltar com ponteiro/foco pausa de novo. Na última etapa,
+    // reproduzir recomeça o mesmo produto.
+    if (stepIdx + 1 >= product.steps.length) setStepIdx(0)
+    setHoverHeld(false)
+    setFocusHeld(false)
+    setPlaying(true)
   }
 
   return (
-    <section ref={sectionRef} className="bg-primex-white" aria-label={ui.eyebrow}>
+    <section
+      ref={sectionRef}
+      className="bg-primex-white"
+      aria-label={ui.eyebrow}
+      onMouseEnter={() => setHoverHeld(true)}
+      onMouseLeave={() => setHoverHeld(false)}
+      onFocus={() => setFocusHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusHeld(false)
+      }}
+    >
       <div className="mx-auto max-w-[1200px] px-4 pb-10 md:px-6 md:pb-28">
         <div className="overflow-hidden rounded-[28px] bg-primex-black px-5 py-7 md:rounded-[32px] md:px-14 md:py-16 text-primex-white">
           <div className="grid min-w-0 items-center gap-6 md:gap-12 md:gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
@@ -362,12 +450,12 @@ export default function ProofSection() {
               </h2>
               <p className="mt-3 max-w-md text-[15px] md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-300">{ui.sub}</p>
 
-              <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-2 md:mt-8 md:flex md:flex-wrap" role="tablist" aria-label={ui.eyebrow}>
+              <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-2 md:mt-8 md:flex md:flex-wrap" role="group" aria-label={ui.chooseProduct}>
                 {PRODUCTS.map((p, i) => (
                   <button
                     key={p.id}
-                    role="tab"
-                    aria-selected={i === productIdx}
+                    type="button"
+                    aria-pressed={i === productIdx}
                     onClick={() => pickProduct(i)}
                     className={`${i===PRODUCTS.length-1?'col-span-2 md:col-span-1 ':''}flex h-full min-h-[56px] w-full items-center justify-center rounded-2xl px-3 py-2 text-center text-sm leading-tight md:min-h-[52px] md:w-auto md:rounded-full md:px-5 md:text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green ${
                       i === productIdx
@@ -381,8 +469,11 @@ export default function ProofSection() {
               </div>
 
               <p className="mt-4 text-sm font-semibold text-primex-green md:mt-6 md:text-[15px]">{product.audience[lang]}</p>
-              <p key={`${product.id}-${stepIdx}`} className="px-proof-caption mt-1 max-w-md text-lg md:mt-2 md:min-h-[56px] md:text-xl font-bold leading-snug">
-                {lang === "pt" ? step.caption : CAPTIONS[step.caption]?.[lang === "es" ? 0 : 1] ?? step.caption}
+              {/* Altura reservada também no mobile (até 4 linhas a 320 px
+                  no EN, 3 a partir de 400 px): sem isso cada etapa empurrava
+                  o telefone (layout shift contínuo do autoplay). */}
+              <p key={`${product.id}-${stepIdx}`} className="px-proof-caption mt-1 min-h-[100px] max-w-md text-lg min-[400px]:min-h-[76px] md:mt-2 md:min-h-[56px] md:text-xl font-bold leading-snug">
+                {caption}
               </p>
               <p className="mt-3 text-[13px] text-primex-gray-400 md:mt-4 md:text-sm">{ui.note}</p>
               <p className="mt-4 hidden text-sm font-bold text-primex-white md:mt-6 md:block">{ui.links}</p>
@@ -398,69 +489,66 @@ export default function ProofSection() {
             </div>
 
             <div className="mx-auto w-full min-w-0 max-w-[300px] md:max-w-[360px]">
-              {/* Barra de progresso estilo stories */}
-              <div className="mb-3 flex items-center gap-2">
+              {/* Barra de progresso estilo stories: cada segmento é um botão
+                  de etapa; a atual leva aria-current="step". */}
+              <div className="mb-3 flex items-center gap-2" role="group" aria-label={ui.stepsLabel}>
                 {product.steps.map((s, i) => (
                   <button
                     key={s.caption}
-                    aria-label={`${product.name} ${i + 1}`}
-                    onClick={() => setStepIdx(i)}
-                    className="flex h-11 flex-1 items-center"
+                    type="button"
+                    aria-label={`${product.name} — ${ui.stepOf(i + 1, product.steps.length)}`}
+                    aria-current={i === stepIdx ? "step" : undefined}
+                    onClick={() => pickStep(i)}
+                    className="flex h-11 min-w-0 flex-1 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green"
                   >
-                    <span className="block h-1.5 w-full overflow-hidden rounded-full bg-primex-gray-800">
+                    <span className="block h-1.5 w-full overflow-hidden rounded-full bg-primex-gray-800" aria-hidden="true">
                       <span
-                        key={i === stepIdx && playing && inView ? `run-${productIdx}-${stepIdx}` : `idle-${i}`}
+                        key={i === stepIdx ? `cur-${productIdx}-${stepIdx}` : `idle-${i}`}
                         className="block h-full rounded-full bg-primex-green"
                         style={{
-                          width: i < stepIdx ? "100%" : i === stepIdx ? undefined : "0%",
+                          width: i < stepIdx ? "100%" : i === stepIdx ? (playing ? undefined : "100%") : "0%",
                           animation:
-                            i === stepIdx && playing && inView
+                            i === stepIdx && playing
                               ? `px-proof-progress ${STEP_MS}ms linear forwards`
                               : undefined,
+                          // Congela a barra junto com a pausa de hover/foco/fora
+                          // da tela, em vez de ela seguir ou saltar.
+                          animationPlayState: i === stepIdx && playing ? (running ? "running" : "paused") : undefined,
                         }}
                       />
                     </span>
                   </button>
                 ))}
-                <button
-                  onClick={() => setPlaying(!playing)}
-                  aria-label={playing ? "Pause" : "Play"}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primex-gray-900 text-primex-white"
-                >
-                  {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-                </button>
               </div>
 
-              {/* Celular com tela ilustrativa da demonstração */}
-              <button
-                onClick={advance}
-                aria-label={ui.tap}
-                className="px-proof-phone block w-full cursor-pointer overflow-hidden rounded-[36px] border-[6px] border-primex-gray-900 bg-[#f4f6f4] text-left shadow-2xl"
-              >
-                <span className="block px-5 pb-4 pt-5 text-white" style={{ background: product.header }}>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-primex-green">
+              {/* Celular com tela ilustrativa: conteúdo legível (título, linhas
+                  e valores fora de qualquer botão); avançar é o botão
+                  separado abaixo do aparelho. */}
+              <div className="w-full overflow-hidden rounded-[36px] border-[6px] border-primex-gray-900 bg-[#f4f6f4] text-left shadow-2xl">
+                <div className="px-5 pb-4 pt-5 text-white" style={{ background: product.header }}>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primex-green">
                     {product.name}
-                  </span>
-                  <span className="mt-1 block font-display text-xl font-extrabold">{step.title}</span>
-                </span>
-                <span key={`${product.id}-${stepIdx}`} className="px-proof-screen block min-h-[205px] px-3 py-3 md:min-h-[300px] md:min-h-[300px] md:px-4 md:py-4">
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-extrabold">{step.title}</h3>
+                </div>
+                <div key={`${product.id}-${stepIdx}`} className="px-proof-screen min-h-[205px] px-3 py-3 md:min-h-[300px] md:px-4 md:py-4">
                   {step.bubble ? (
-                    <span className="px-proof-row block max-w-[88%] rounded-2xl rounded-tl-md bg-[#dcf8c6] px-4 py-3 text-[15px] leading-relaxed text-primex-black shadow-sm">
+                    <p className="px-proof-row max-w-[88%] rounded-2xl rounded-tl-md bg-[#dcf8c6] px-4 py-3 text-[15px] leading-relaxed text-primex-black shadow-sm">
                       {step.bubble}
-                    </span>
+                    </p>
                   ) : null}
-                  <span className="block space-y-2.5">
+                  <ul className="space-y-2.5">
                     {step.rows.map((row, i) => (
-                      <span
+                      <li
                         key={row.label}
-                        className="px-proof-row flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3 md:px-4 md:py-3.5 shadow-sm"
+                        className="px-proof-row flex items-center gap-2 rounded-2xl bg-white px-3 py-3 md:gap-3 md:px-4 md:py-3.5 shadow-sm"
                         style={{ animationDelay: `${i * 0.14}s` }}
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block break-words text-[15px] font-bold leading-snug text-primex-black">{row.label}</span>
+                          <span className="block break-words text-sm font-bold leading-snug md:text-[15px] text-primex-black">{row.label}</span>
                           {row.tag ? (
                             <span
-                              className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                              className={`mt-1 inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold ${
                                 row.tone === "red"
                                   ? "bg-red-100 text-red-700"
                                   : row.tone === "amber"
@@ -475,24 +563,49 @@ export default function ProofSection() {
                           ) : null}
                         </span>
                         {row.value ? (
-                          <span className="shrink-0 whitespace-nowrap text-right text-[15px] font-extrabold leading-snug text-primex-black">{row.value}</span>
+                          <span className="shrink-0 whitespace-nowrap text-right text-sm font-extrabold md:text-[15px] leading-snug text-primex-black">{row.value}</span>
                         ) : null}
-                      </span>
+                      </li>
                     ))}
-                  </span>
+                  </ul>
                   {step.done ? (
-                    <span className="px-proof-row mt-4 flex items-center gap-2 rounded-2xl bg-[#e7f6ee] px-4 py-3 text-[15px] font-bold text-primex-green-text">
+                    <p className="px-proof-row mt-4 flex items-center gap-2 rounded-2xl bg-[#e7f6ee] px-4 py-3 text-[15px] font-bold text-primex-green-text">
                       <Check size={18} aria-hidden="true" /> {step.done}
-                    </span>
+                    </p>
                   ) : null}
                   {step.cta ? (
-                    <span className="px-proof-cta mt-4 flex min-h-[52px] items-center justify-center gap-1 rounded-2xl bg-[#0a7a4b] px-4 text-[16px] font-bold text-white">
+                    <p className="px-proof-cta mt-4 flex min-h-[52px] items-center justify-center gap-1 rounded-2xl bg-[#0a7a4b] px-4 text-[16px] font-bold text-white">
                       {step.cta} <ChevronRight size={18} aria-hidden="true" />
-                    </span>
+                    </p>
                   ) : null}
-                </span>
-              </button>
-              <p className="mt-3 text-center text-sm text-primex-gray-400">{ui.tap}</p>
+                </div>
+              </div>
+
+              <p className="mt-3 text-center text-sm font-semibold text-primex-gray-400">
+                {ui.stepOf(stepIdx + 1, product.steps.length)}
+              </p>
+              {/* Controles visíveis e separados do telefone: play/pause com
+                  texto (não só ícone) e próxima etapa. flex-wrap evita
+                  overflow a 320 px nos 3 idiomas. */}
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={togglePlaying}
+                  aria-label={playing ? ui.pauseLabel : ui.playLabel}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primex-gray-900 px-4 text-sm font-bold text-primex-white transition-colors hover:bg-primex-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green"
+                >
+                  {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+                  {playing ? ui.pause : ui.play}
+                </button>
+                <button
+                  type="button"
+                  onClick={advance}
+                  aria-label={ui.nextLabel}
+                  className="flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-primex-green px-4 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green"
+                >
+                  {ui.next} <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -26,6 +26,7 @@ export function WhatsAppButton() {
   // No celular o botão fixo cobria texto/CTA durante a leitura
   // (revisão 26/12/2026): some enquanto rola e volta ao parar.
   const [scrolling, setScrolling] = useState(false)
+  const [focused, setFocused] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -42,13 +43,20 @@ export function WhatsAppButton() {
   }, [])
 
   const url = whatsappLink(WHATSAPP_MESSAGE)
-  const hidden = scrolling && !showTooltip
+  // Nunca esconder com foco de teclado: some ao rolar, mas quem
+  // tabulou até o botão continua vendo e podendo acioná-lo.
+  const hidden = scrolling && !showTooltip && !focused
 
   return (
+    // Sem aria-hidden: o contêiner tem link focável e aria-hidden
+    // com focável oculta o elemento focado da tecnologia assistiva.
+    // `invisible` (visibility:hidden) tira da árvore de acessibilidade
+    // e da ordem de tabulação só depois do fade, sem esse conflito.
     <div
-      aria-hidden={hidden}
-      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-50 flex items-end gap-3 transition-[opacity,transform] duration-300 ${
-        hidden ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100"
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-50 flex items-end gap-3 transition-[opacity,transform,visibility] duration-300 motion-reduce:transition-none ${
+        hidden
+          ? "pointer-events-none invisible translate-y-3 opacity-0"
+          : "visible opacity-100"
       }`}
     >
       {/* Tooltip */}
@@ -74,7 +82,11 @@ export function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label="Fale conosco pelo WhatsApp"
         tabIndex={hidden ? -1 : undefined}
-        onFocus={() => setScrolling(false)}
+        onFocus={() => {
+          setFocused(true)
+          setScrolling(false)
+        }}
+        onBlur={() => setFocused(false)}
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         initial={{ scale: 0, opacity: 0 }}
@@ -82,12 +94,21 @@ export function WhatsAppButton() {
         transition={{ delay: 1, type: "spring", stiffness: 200, damping: 15 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="relative w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#25D366] hover:bg-[#20BD5A] flex items-center justify-center text-white shadow-lg shadow-[#25D366]/40 transition-colors"
+        // Fundo escurecido (era #25D366): ícone branco sobre ele tinha
+        // contraste ~1,98:1; #128C4B dá ~4,3:1 e o hover #0E7A3E
+        // ~5,4:1, acima dos 3:1 de componente gráfico. O círculo
+        // também contrasta >=3:1 com fundo claro e com fundo escuro.
+        className="relative w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#128C4B] hover:bg-[#0E7A3E] flex items-center justify-center text-white shadow-lg shadow-[#128C4B]/40 transition-colors"
       >
         {/* Pulso: inset-2 (não inset-0) — o animate-ping dobra o
             tamanho e, colado na borda direita (right-6), estourava
-            até ~11px para fora da tela no celular (24/12/2026). */}
-        <span className="absolute inset-2 rounded-full bg-[#25D366] opacity-75 animate-ping pointer-events-none" />
+            até ~11px para fora da tela no celular (24/12/2026).
+            Decorativo (aria-hidden, sem focável) e desligado com
+            prefers-reduced-motion. */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full bg-[#128C4B] opacity-75 animate-ping motion-reduce:animate-none pointer-events-none"
+        />
         <span className="relative z-10">
           <WhatsAppIcon size={28} />
         </span>

@@ -11,6 +11,7 @@
  * escopo, prazo e preço fechados antes de começar.
  */
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,7 +25,6 @@ import {
   Smartphone,
 } from "lucide-react"
 import { whatsappLink } from "@/data/site"
-import { decoreHeroImage } from "@/data/decore-photo"
 import { detectLang, LANG_EVENT, type Lang } from "@/lib/i18n"
 
 type L = Record<Lang, string>
@@ -218,7 +218,7 @@ export default function ServicesSection() {
   const modules = [...op.modules, dor.module]
 
   const chip = (active: boolean) =>
-    `flex h-full min-h-[64px] w-full items-center justify-center rounded-2xl border-2 px-3 py-2 text-center text-sm leading-tight md:min-h-[56px] md:w-auto md:rounded-full md:px-5 md:text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
+    `flex h-full min-h-[73px] w-full items-center justify-center rounded-2xl border-2 px-3 py-2 text-center text-sm leading-tight min-[360px]:min-h-[64px] md:min-h-[56px] md:w-auto md:rounded-full md:px-5 md:text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
       active
         ? "border-primex-black bg-primex-black text-primex-white"
         : "border-primex-line bg-primex-white text-primex-ink hover:border-primex-black"
@@ -234,10 +234,18 @@ export default function ServicesSection() {
         <p className="mt-3 max-w-2xl text-[15px] md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
 
         <article className="mt-8 overflow-hidden rounded-[24px] md:mt-12 md:rounded-[28px] border border-primex-line bg-primex-white md:grid md:grid-cols-[1.1fr_0.9fr]">
-          <div className="aspect-[8/5] overflow-hidden border-b border-primex-line bg-[#f3efe9] md:aspect-auto md:min-h-full md:border-b-0">
-            {/* Screenshot real do site entregue; no mobile aparece inteiro, sem corte lateral. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={decoreHeroImage} alt={t.decoreAlt[lang]} width={1120} height={700} loading="lazy" className="h-full w-full object-contain md:object-cover" />
+          <div className="aspect-[8/5] min-w-0 overflow-hidden border-b border-primex-line bg-[#f3efe9] md:aspect-auto md:min-h-full md:border-b-0">
+            {/* Screenshot real do site entregue; no mobile aparece inteiro, sem corte lateral.
+                Asset em public/ (antes base64 no chunk JS): cache HTTP + srcset do otimizador. */}
+            <Image
+              src="/cases/decore-hero.webp"
+              alt={t.decoreAlt[lang]}
+              width={1120}
+              height={700}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 560px"
+              className="h-full w-full object-contain md:object-cover"
+            />
           </div>
           <div className="flex flex-col p-5 md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.decoreEyebrow[lang]}</p>

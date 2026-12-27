@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
   description:
-    "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida. Atendimento remoto em toda a América do Sul, em português, espanhol e inglês, com CNPJ e 10 anos de experiência.",
+    "Planos pagos a partir de R$ 49/mês e ferramentas com uso gratuito, para cobrar, agendar e vender pelo WhatsApp. Se o pronto não couber na sua rotina, a gente faz sob medida. Atendimento remoto em toda a América do Sul, em português, espanhol e inglês, com CNPJ.",
   keywords: ["PrimeX Credores", "EternityOS", "presença local", "CRM", "prospecção", "sistema sob medida", "automação"],
   authors: [{ name: "Primex Sistemas" }],
   creator: "Primex Sistemas",
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     siteName: "Primex Sistemas",
     title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
     description:
-      "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
+      "Planos pagos a partir de R$ 49/mês e ferramentas com uso gratuito, para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
   },
   twitter: {
     card: "summary_large_image",
     title: "PrimeX Sistemas — tecnologia para empresas que querem crescer",
     description:
-      "Sistemas prontos a partir de R$ 49/mês para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
+      "Planos pagos a partir de R$ 49/mês e ferramentas com uso gratuito, para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
 }

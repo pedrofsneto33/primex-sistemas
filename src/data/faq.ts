@@ -9,7 +9,7 @@ export const faqItems: FaqItem[] = [
     id: "1",
     question: "Quanto custa?",
     answer:
-      "Os produtos prontos têm preço publicado nesta página, a partir de R$ 49/mês. Para sistema sob medida, fazemos um diagnóstico gratuito e apresentamos escopo, prazo e preço fechado por escrito antes de começar.",
+      "Os produtos prontos têm preço publicado nesta página: planos pagos a partir de R$ 49/mês, além de ferramentas com uso gratuito. Para sistema sob medida, fazemos um diagnóstico gratuito e apresentamos escopo, prazo e preço fechado por escrito antes de começar.",
   },
   {
     id: "2",
@@ -51,7 +51,7 @@ export const faqItems: FaqItem[] = [
     id: "9",
     question: "O lembrete pelo WhatsApp é automático?",
     answer:
-      "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial colocando seu número em risco.",
+      "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial, respeitadas as políticas da Meta.",
   },
   {
     id: "6",

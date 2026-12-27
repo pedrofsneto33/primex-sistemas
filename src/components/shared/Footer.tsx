@@ -28,12 +28,12 @@ const produtos = [
 export function Footer() {
   return (
     <footer className="border-t border-primex-line bg-primex-white text-primex-ink">
-      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-6 md:py-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+      <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-8 md:px-6 md:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
           <div className="col-span-2 md:col-span-1">
             <Logo size={40} dark />
-            <p className="mt-3 line-clamp-2 max-w-xs text-sm md:mt-5 md:line-clamp-none md:mt-5 md:text-[15px] leading-relaxed text-primex-gray-700">
-              Atendimento remoto em toda a América do Sul, em português, espanhol e inglês. Empresa com CNPJ e 10 anos de experiência.
+            <p className="mt-3 max-w-xs text-sm md:mt-5 md:line-clamp-none md:mt-5 md:text-[15px] leading-relaxed text-primex-gray-700">
+              Atendimento remoto em toda a América do Sul, em português, espanhol e inglês. Empresa com CNPJ.
             </p>
           </div>
           <nav aria-label="Rodapé" className="col-span-2 md:col-span-1">
@@ -41,7 +41,7 @@ export function Footer() {
             <ul className="mt-2 flex flex-wrap gap-x-5 md:mt-4 md:block">
               {navegacao.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="inline-flex min-h-10 items-center text-sm md:min-h-11 md:text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center text-sm md:min-h-11 md:text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text">
                     {item.label}
                   </Link>
                 </li>
@@ -56,7 +56,7 @@ export function Footer() {
                   <Link
                     href={item.href}
                     {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex min-h-10 items-center text-sm md:min-h-11 md:text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text"
+                    className="inline-flex min-h-11 items-center text-sm md:min-h-11 md:text-[15px] text-primex-gray-700 transition-colors hover:text-primex-green-text"
                   >
                     {item.label}
                   </Link>

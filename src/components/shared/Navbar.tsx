@@ -27,7 +27,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white/95 backdrop-blur">
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-1 px-3 min-[360px]:gap-2 min-[360px]:px-4 md:px-6">
         <Logo size={32} dark />
         <ul className="hidden items-center gap-5 xl:gap-8 lg:flex">
           {navLinks.map((link) => (
@@ -50,12 +50,12 @@ export function Navbar() {
             Fale Conosco
           </Link>
         </div>
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex shrink-0 items-center gap-0 lg:hidden">
           <LanguageSelector />
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="-mr-3 inline-flex min-h-12 min-w-12 items-center justify-center rounded-full text-primex-ink"
+            className="-mr-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-primex-ink min-[360px]:-mr-2 min-[360px]:min-h-12 min-[360px]:min-w-12"
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
           >

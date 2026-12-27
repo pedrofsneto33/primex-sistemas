@@ -11,7 +11,7 @@ export function Logo({ className, size = 32, dark = false }: LogoProps): JSX.Ele
   return (
     <Link
       href="/"
-      className={`flex items-center gap-3 ${className ?? ""}`}
+      className={`flex min-h-11 items-center gap-2 md:gap-3 ${className ?? ""}`}
       aria-label="Primex Sistemas - Voltar ao início"
     >
       {/* Símbolo geométrico — cubo isométrico verdes */}
@@ -71,7 +71,7 @@ export function Logo({ className, size = 32, dark = false }: LogoProps): JSX.Ele
         <span style={{ fontFamily: "var(--font-display)", fontWeight: 700 }} className={`${dark ? "text-primex-ink" : "text-[color:var(--primex-white)]"} tracking-tight`}>
           PRIMEX
         </span>
-        <span className="text-primex-green-text font-medium tracking-[0.15em] uppercase text-xs">
+        <span className="hidden min-[410px]:inline text-primex-green-text font-medium tracking-[0.15em] uppercase text-xs">
           Sistemas
         </span>
       </span>

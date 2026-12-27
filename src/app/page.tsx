@@ -9,7 +9,7 @@ import Hero3D from "@/components/home/Hero3D"
 import ProofSection from "@/components/home/ProofSection"
 import { whatsappLink } from "@/data/site"
 
-const prova = ["9 produtos no ar", "Website, app e sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
+const prova = ["9 soluções", "Website, app e sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
 
 export default function Home() {
   return (
@@ -19,7 +19,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-10 pt-24 md:gap-14 md:px-6 md:pb-24 md:pt-40 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">
-              Atendimento em toda a América do Sul · 10 anos de experiência
+              Atendimento em toda a América do Sul · PT, ES e EN
             </p>
             <h1 className="px-rise-1 mt-4 font-display text-[34px] md:mt-6 font-extrabold leading-[1.05] tracking-tight md:text-[56px] lg:text-[60px]">
               Tecnologia para empresas que querem <span className="text-primex-green-text">crescer.</span>
@@ -47,8 +47,8 @@ export default function Home() {
             </div>
             <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-primex-line pt-5 text-sm md:mt-10 md:flex md:flex-wrap md:gap-x-8 md:gap-y-3 md:pt-6 md:text-[15px] font-semibold">
               {prova.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-primex-green" aria-hidden="true" />
+                <li key={item} className="flex items-start gap-2">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primex-green" aria-hidden="true" />
                   {item}
                 </li>
               ))}

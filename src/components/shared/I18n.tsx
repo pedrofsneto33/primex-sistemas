@@ -193,7 +193,7 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
       data-no-translate
       role="group"
       aria-label="Idioma / Idioma / Language"
-      className={`flex items-center rounded-full border border-primex-line bg-primex-white p-1 ${className}`}
+      className={`flex shrink-0 items-center rounded-full border border-primex-line bg-primex-white p-0.5 min-[360px]:p-1 ${className}`}
     >
       {OPTIONS.map((option) => (
         <button
@@ -202,7 +202,7 @@ export function LanguageSelector({ className = "" }: { className?: string }) {
           aria-label={option.aria}
           aria-pressed={lang === option.value}
           onClick={() => setLang(option.value)}
-          className={`inline-flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 text-[13px] font-bold transition-colors ${
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1 md:px-2 text-[13px] font-bold transition-colors ${
             lang === option.value
               ? "bg-primex-green text-primex-black"
               : "text-primex-gray-700 hover:text-primex-ink"

@@ -30,9 +30,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Primex Sistemas - Back to home",
   ],
   "Fale conosco pelo WhatsApp": ["Escríbenos por WhatsApp", "Chat with us on WhatsApp"],
-  "Atendimento remoto em toda a América do Sul, em português, espanhol e inglês. Empresa com CNPJ e 10 anos de experiência.": [
-    "Atención remota en toda Sudamérica, en portugués, español e inglés. Empresa con CNPJ y 10 años de experiencia.",
-    "Remote service across all of South America, in Portuguese, Spanish and English. Registered company (CNPJ) with 10 years of experience.",
+  "Atendimento remoto em toda a América do Sul, em português, espanhol e inglês. Empresa com CNPJ.": [
+    "Atención remota en toda Sudamérica, en portugués, español e inglés. Empresa con CNPJ.",
+    "Remote service across all of South America, in Portuguese, Spanish and English. Registered company (CNPJ).",
   ],
   "América do Sul · atendimento remoto em português, espanhol e inglês": [
     "Sudamérica · atención remota en portugués, español e inglés",
@@ -50,9 +50,9 @@ export const dictionary: Record<string, [string, string]> = {
   "Cadeira Cheia (barbearia)": ["Cadeira Cheia (barbería)", "Cadeira Cheia (barbershop)"],
 
   // Hero e home
-  "Atendimento em toda a América do Sul · 10 anos de experiência": [
-    "Atención en toda Sudamérica · 10 años de experiencia",
-    "Serving all of South America · 10 years of experience",
+  "Atendimento em toda a América do Sul · PT, ES e EN": [
+    "Atención en toda Sudamérica · PT, ES y EN",
+    "Serving all of South America · PT, ES and EN",
   ],
   "Tecnologia para empresas que querem": [
     "Tecnología para empresas que quieren",
@@ -66,7 +66,7 @@ export const dictionary: Record<string, [string, string]> = {
   "App e sistema sob medida": ["App y sistema a medida", "Custom app and system"],
   "Ver produtos e preços": ["Ver productos y precios", "See products and prices"],
   "Pedir sistema sob medida": ["Pedir un sistema a medida", "Request a custom system"],
-  "9 produtos no ar": ["9 productos en línea", "9 products live"],
+  "9 soluções": ["9 soluciones", "9 solutions"],
   "Sistema sob medida": ["Sistema a medida", "Custom system"],
   "Toda a América do Sul": ["Toda Sudamérica", "All of South America"],
   "Suporte seg a sex": ["Soporte de lun. a vie.", "Support Mon to Fri"],
@@ -101,7 +101,7 @@ export const dictionary: Record<string, [string, string]> = {
   "Pix recebido": ["Pix recibido", "Pix received"],
   "Produtos prontos": ["Productos listos", "Ready-made products"],
   Detalhes: ["Detalles", "Details"],
-  "Nove sistemas no ar.": ["Nueve sistemas en línea.", "Nine systems live."],
+  "Nove soluções.": ["Nueve soluciones.", "Nine solutions."],
   "Preço na página.": ["Precio en la página.", "Prices on the page."],
   "Cada um resolve uma dor concreta da rotina. Escolha pelo seu problema, não pelo nome do sistema.": [
     "Cada uno resuelve un dolor concreto de la rutina. Elige por tu problema, no por el nombre del sistema.",
@@ -188,9 +188,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Mostramos gratis cómo aparecen hoy en internet",
     "We show you for free how you appear online today",
   ],
-  "No mercado local, só o perfil no Google costuma custar R$ 297–450, uma landing page R$ 900–2.500 e a gestão R$ 250–500/mês. Aqui vem tudo junto, sem promessa de resultado, ranking ou vendas": [
-    "En el mercado local, solo el perfil de Google suele costar R$ 297–450, una landing page R$ 900–2.500 y la gestión R$ 250–500/mes. Aquí viene todo junto, sin promesa de resultados, posicionamiento o ventas",
-    "In the local market, a Google profile alone usually costs R$ 297–450, a landing page R$ 900–2,500 and management R$ 250–500/month. Here it all comes together, with no promise of results, ranking or sales",
+  "Perfil no Google, página profissional e gestão leve num pacote só, sem promessa de resultado, ranking ou vendas": [
+    "Perfil de Google, página profesional y gestión ligera en un solo paquete, sin promesa de resultados, posicionamiento o ventas",
+    "Google profile, professional page and light management in one package, with no promise of results, ranking or sales",
   ],
   "R$ 497 de implantação + R$ 97/mês": [
     "R$ 497 de implementación + R$ 97/mes",
@@ -217,9 +217,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Para tiendas, clínicas y talleres que atienden y cotizan por WhatsApp",
     "For stores, clinics and workshops that serve and quote via WhatsApp",
   ],
-  "Atendimento organizado na API oficial da Meta: caixa compartilhada, funil de conversa, respostas prontas e histórico de cada cliente. Sem robô não oficial e sem risco de banir o número da empresa.": [
-    "Atención organizada en la API oficial de Meta: bandeja compartida, embudo de conversación, respuestas listas e historial de cada cliente. Sin robots no oficiales y sin riesgo de que baneen el número de la empresa.",
-    "Organized support on Meta's official API: shared inbox, conversation funnel, ready replies and each client's history. No unofficial bots and no risk of the company number being banned.",
+  "Atendimento organizado na API oficial da Meta: caixa compartilhada, funil de conversa, respostas prontas e histórico de cada cliente. Sem robô não oficial: uso pela API oficial da Meta, respeitadas as políticas da plataforma.": [
+    "Atención organizada en la API oficial de Meta: bandeja compartida, embudo de conversación, respuestas listas e historial de cada cliente. Sin robots no oficiales: uso mediante la API oficial de Meta, respetando las políticas de la plataforma.",
+    "Organized support on Meta's official API: shared inbox, conversation funnel, ready replies and each client's history. No unofficial bots: use through Meta's official API, respecting platform policies.",
   ],
   "Número oficial da empresa, com vários atendentes": [
     "Número oficial de la empresa, con varios agentes",
@@ -237,9 +237,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Tu equipo revisa, decide y envía; automatización oficial configurada contigo, nada oculto",
     "Your team reviews, decides and sends; official automation set up with you, nothing hidden",
   ],
-  "No mercado, montar atendimento com IA custa R$ 1.500–3.500 e R$ 500–1.500/mês. Aqui a entrada é menor, sem promessa de resultado": [
-    "En el mercado, montar atención con IA cuesta R$ 1.500–3.500 y R$ 500–1.500/mes. Aquí la entrada es menor, sin promesa de resultados",
-    "In the market, setting up AI support costs R$ 1,500–3,500 plus R$ 500–1,500/month. Here entry is lower, with no promise of results",
+  "Implantação guiada e preço fechado por escrito, sem promessa de resultado": [
+    "Implementación guiada y precio cerrado por escrito, sin promesa de resultados",
+    "Guided setup and fixed price in writing, with no promise of results",
   ],
   "R$ 997 de implantação + R$ 197/mês": [
     "R$ 997 de implementación + R$ 197/mes",
@@ -469,9 +469,9 @@ export const dictionary: Record<string, [string, string]> = {
     "Price, deadline and support — straight, no fine print.",
   ],
   "Quanto custa?": ["¿Cuánto cuesta?", "How much does it cost?"],
-  "Os produtos prontos têm preço publicado nesta página, a partir de R$ 49/mês. Para sistema sob medida, fazemos um diagnóstico gratuito e apresentamos escopo, prazo e preço fechado por escrito antes de começar.": [
-    "Los productos listos tienen precio publicado en esta página, desde R$ 49/mes. Para un sistema a medida, hacemos un diagnóstico gratuito y presentamos alcance, plazo y precio cerrado por escrito antes de empezar.",
-    "Ready-made products have prices published on this page, starting at R$ 49/month. For a custom system, we do a free assessment and present scope, deadline and fixed price in writing before starting.",
+  "Os produtos prontos têm preço publicado nesta página: planos pagos a partir de R$ 49/mês, além de ferramentas com uso gratuito. Para sistema sob medida, fazemos um diagnóstico gratuito e apresentamos escopo, prazo e preço fechado por escrito antes de começar.": [
+    "Los productos listos tienen precio publicado en esta página: planes pagos desde R$ 49/mes, además de herramientas de uso gratuito. Para un sistema a medida, hacemos un diagnóstico gratuito y presentamos alcance, plazo y precio cerrado por escrito antes de empezar.",
+    "Ready-made products have prices published on this page: paid plans starting at R$ 49/month, plus tools with free use. For a custom system, we do a free assessment and present scope, deadline and fixed price in writing before starting.",
   ],
   "Qual é o prazo de entrega?": ["¿Cuál es el plazo de entrega?", "What is the delivery time?"],
   "Nos produtos prontos com teste, você começa a usar no cadastro e testa grátis por 7 dias, sem cartão. Sistema sob medida tem prazo definido na proposta, junto com o preço, antes de qualquer compromisso.": [
@@ -1014,14 +1014,6 @@ export const dictionary: Record<string, [string, string]> = {
     "Prueba gratis por 7 días, con acceso total y sin tarjeta",
     "Free 7-day trial, with full access and no card required",
   ],
-  "Depois, R$ 297 de implantação + R$ 49/mês": [
-    "Después, R$ 297 de implementación + R$ 49/mes",
-    "Then, R$ 297 setup + R$ 49/month",
-  ],
-  "Depois, R$ 297 de implantação + R$ 49/mês · Lembrete já vem escrito para você conferir e enviar pelo seu WhatsApp; envio automático pela API oficial da Meta é à parte, com custos de uso do cliente": [
-    "Después, R$ 297 de implementación + R$ 49/mes · El recordatorio ya viene redactado para que lo revises y lo envíes por tu WhatsApp; el envío automático por la API oficial de Meta es por separado, con costos de uso del cliente",
-    "Then, R$ 297 setup + R$ 49/month · Reminders come pre-written for you to check and send from your WhatsApp; automatic sending through Meta official API is priced separately, with usage costs on the client",
-  ],
   "Você deixa o celular ou o computador gravando a reunião que já está acontecendo — presencial, no Meet, Zoom ou WhatsApp — e ele transcreve e monta a ata com resumo, decisões, responsáveis e prazos. Sem robô entrando na sala: o áudio nunca vai para servidor da PrimeX.": [
     "Dejas el celular o la computadora grabando la reunión que ya está ocurriendo — presencial, en Meet, Zoom o WhatsApp — y transcribe y arma el acta con resumen, decisiones, responsables y plazos. Sin robots entrando a la sala: el audio nunca va a un servidor de PrimeX.",
     "You let your phone or computer record the meeting already happening — in person, on Meet, Zoom or WhatsApp — and it transcribes and builds the minutes with summary, decisions, owners and deadlines. No bot joining the room: the audio never goes to a PrimeX server.",
@@ -1103,9 +1095,9 @@ export const dictionary: Record<string, [string, string]> = {
     "¿El recordatorio por WhatsApp es automático?",
     "Are WhatsApp reminders automatic?",
   ],
-  "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial colocando seu número em risco.": [
-    "El mensaje ya viene redactado: se abre en tu WhatsApp, lo revisas y lo envías, sin escribir nada. ¿Quieres que salga solo? Implementamos el envío automático por la API oficial de Meta, con implementación y costos de uso por separado, sin robots no oficiales que pongan tu número en riesgo.",
-    "The message comes pre-written: it opens in your WhatsApp, you check and send it, no typing. Want it to go out on its own? We implement automatic sending through Meta official API, with setup and usage costs priced separately — no unofficial bots putting your number at risk.",
+  "A mensagem já vem escrita: abre no seu WhatsApp, você confere e envia, sem digitar nada. Quer que ela saia sozinha? Implementamos o envio automático pela API oficial da Meta, com implementação e custos de uso à parte — sem robô não oficial, respeitadas as políticas da Meta.": [
+    "El mensaje ya viene redactado: se abre en tu WhatsApp, lo revisas y lo envías, sin escribir nada. ¿Quieres que salga solo? Implementamos el envío automático por la API oficial de Meta, con implementación y costos de uso por separado, sin robots no oficiales, respetando las políticas de Meta.",
+    "The message comes pre-written: it opens in your WhatsApp, you check and send it, no typing. Want it to go out on its own? We implement automatic sending through Meta official API, with setup and usage costs priced separately — no unofficial bots, respecting Meta policies.",
   ],
   "Teste grátis por 7 dias, sem cartão e sem taxa de implantação no plano mensal": [
     "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación en el plan mensual",

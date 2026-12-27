@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, AnimatePresence } from "motion/react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { whatsappLink } from "@/data/site"
 
 const WHATSAPP_MESSAGE = "Olá! Vim pelo site da Primex Sistemas e gostaria de saber mais sobre os serviços."
@@ -23,11 +23,34 @@ function WhatsAppIcon({ size = 28 }: { size?: number }) {
 
 export function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false)
+  // No celular o botão fixo cobria texto/CTA durante a leitura
+  // (revisão 26/12/2026): some enquanto rola e volta ao parar.
+  const [scrolling, setScrolling] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolling(true)
+      if (timer.current) clearTimeout(timer.current)
+      timer.current = setTimeout(() => setScrolling(false), 900)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (timer.current) clearTimeout(timer.current)
+    }
+  }, [])
 
   const url = whatsappLink(WHATSAPP_MESSAGE)
+  const hidden = scrolling && !showTooltip
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-end gap-3">
+    <div
+      aria-hidden={hidden}
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-50 flex items-end gap-3 transition-[opacity,transform] duration-300 ${
+        hidden ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100"
+      }`}
+    >
       {/* Tooltip */}
       <AnimatePresence>
         {showTooltip && (
@@ -50,6 +73,8 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Fale conosco pelo WhatsApp"
+        tabIndex={hidden ? -1 : undefined}
+        onFocus={() => setScrolling(false)}
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         initial={{ scale: 0, opacity: 0 }}
@@ -57,7 +82,7 @@ export function WhatsAppButton() {
         transition={{ delay: 1, type: "spring", stiffness: 200, damping: 15 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="relative w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#25D366] hover:bg-[#20BD5A] flex items-center justify-center text-white shadow-lg shadow-[#25D366]/40 transition-colors"
+        className="relative w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#25D366] hover:bg-[#20BD5A] flex items-center justify-center text-white shadow-lg shadow-[#25D366]/40 transition-colors"
       >
         {/* Pulso: inset-2 (não inset-0) — o animate-ping dobra o
             tamanho e, colado na borda direita (right-6), estourava

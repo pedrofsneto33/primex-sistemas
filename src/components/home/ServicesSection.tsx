@@ -218,7 +218,7 @@ export default function ServicesSection() {
   const modules = [...op.modules, dor.module]
 
   const chip = (active: boolean) =>
-    `min-h-[48px] rounded-full border-2 px-5 text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
+    `min-h-11 shrink-0 rounded-full border-2 px-4 text-sm md:min-h-[48px] md:px-5 md:text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
       active
         ? "border-primex-black bg-primex-black text-primex-white"
         : "border-primex-line bg-primex-white text-primex-ink hover:border-primex-black"
@@ -226,24 +226,24 @@ export default function ServicesSection() {
 
   return (
     <section id="servicos" className="scroll-mt-20 bg-primex-surface text-primex-ink">
-      <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-28">
+      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-6 md:py-28">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.eyebrow[lang]}</p>
-        <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl font-display text-3xl md:mt-4 md:text-5xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
           {t.titleA[lang]} <span className="text-primex-green-text">{t.titleB[lang]}</span>
         </h2>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
+        <p className="mt-3 max-w-2xl text-[15px] md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
 
-        <article className="mt-12 overflow-hidden rounded-[28px] border border-primex-line bg-primex-white md:grid md:grid-cols-[1.1fr_0.9fr]">
-          <div className="aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-full">
+        <article className="mt-8 overflow-hidden rounded-[24px] md:mt-12 md:rounded-[28px] border border-primex-line bg-primex-white md:grid md:grid-cols-[1.1fr_0.9fr]">
+          <div className="aspect-[16/9] overflow-hidden md:aspect-auto md:min-h-full">
             {/* Screenshot real do site entregue; sem texto da PrimeX sobre a imagem. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={decoreHeroImage} alt={t.decoreAlt[lang]} width={1120} height={700} loading="lazy" className="h-full w-full object-cover" />
           </div>
-          <div className="flex flex-col p-6 md:p-10">
+          <div className="flex flex-col p-5 md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.decoreEyebrow[lang]}</p>
-            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Decore Cortinas</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{t.decoreText[lang]}</p>
-            <div className="mt-auto pt-8">
+            <h3 className="mt-2 font-display text-2xl md:mt-3 md:text-3xl font-extrabold tracking-tight">Decore Cortinas</h3>
+            <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-primex-gray-700 md:line-clamp-none md:text-[15px]">{t.decoreText[lang]}</p>
+            <div className="mt-auto pt-5 md:pt-8">
               <a
                 href="https://decorecortinas.primexsistemas.com"
                 target="_blank"
@@ -264,18 +264,18 @@ export default function ServicesSection() {
           </div>
         </article>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-[28px] border border-primex-line bg-primex-white p-6 md:p-10">
+        <div className="mt-8 grid gap-4 md:mt-12 md:gap-6 lg:grid-cols-[1fr_0.9fr]">
+          <div className="rounded-[24px] border border-primex-line bg-primex-white p-5 md:rounded-[28px] md:p-10">
             <p className="text-sm font-extrabold uppercase tracking-[0.14em]">{t.step1[lang]}</p>
-            <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t.step1[lang]}>
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-1 md:mt-4 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0" role="group" aria-label={t.step1[lang]}>
               {OPS.map((o) => (
                 <button key={o.id} type="button" aria-pressed={o.id === opId} onClick={() => setOpId(o.id)} className={chip(o.id === opId)}>
                   {o.label[lang]}
                 </button>
               ))}
             </div>
-            <p className="mt-10 text-sm font-extrabold uppercase tracking-[0.14em]">{t.step2[lang]}</p>
-            <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t.step2[lang]}>
+            <p className="mt-6 text-sm font-extrabold md:mt-10 uppercase tracking-[0.14em]">{t.step2[lang]}</p>
+            <div className="mt-3 flex gap-2 overflow-x-auto pb-1 md:mt-4 md:flex-wrap md:gap-3 md:overflow-visible md:pb-0" role="group" aria-label={t.step2[lang]}>
               {DORES.map((d) => (
                 <button key={d.id} type="button" aria-pressed={d.id === dorId} onClick={() => setDorId(d.id)} className={chip(d.id === dorId)}>
                   {d.label[lang]}
@@ -284,25 +284,25 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          <div className="flex flex-col rounded-[28px] bg-primex-black p-6 text-primex-white md:p-10" aria-live="polite">
+          <div className="flex flex-col rounded-[24px] bg-primex-black p-5 md:rounded-[28px] md:p-10 text-primex-white md:p-10" aria-live="polite">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-light">{t.panelTitle[lang]}</p>
-            <p className="mt-3 font-display text-2xl font-extrabold tracking-tight">
+            <p className="mt-2 font-display text-xl md:mt-3 md:text-2xl font-extrabold tracking-tight">
               {op.label[lang]} <span className="text-primex-green">+</span> {dor.label[lang]}
             </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-4 space-y-2 md:mt-6 md:space-y-3">
               {modules.map((m) => (
-                <li key={m.pt} className="flex items-start gap-3 rounded-2xl bg-primex-gray-900 px-4 py-3 text-[15px] font-semibold leading-snug">
+                <li key={m.pt} className="flex items-start gap-2.5 rounded-2xl bg-primex-gray-900 px-3.5 py-2.5 text-sm md:gap-3 md:px-4 md:py-3 md:text-[15px] font-semibold leading-snug">
                   <Check size={18} className="mt-0.5 shrink-0 text-primex-green" aria-hidden="true" />
                   {m[lang]}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm leading-relaxed text-primex-gray-300">{t.panelNote[lang]}</p>
+            <p className="mt-4 text-[13px] leading-relaxed text-primex-gray-300 md:mt-6 md:text-sm">{t.panelNote[lang]}</p>
             <a
               href={whatsappLink(t.wa[lang](op.label[lang], dor.label[lang]))}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+              className="mt-5 inline-flex min-h-12 md:mt-8 md:min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-[15px] font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
             >
               {t.cta[lang]}
               <ArrowRight size={18} aria-hidden="true" />
@@ -310,14 +310,14 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-6 lg:grid-cols-3">
           {CAPS.map((cap) => (
-            <article key={cap.title.pt} className="rounded-[28px] border border-primex-line bg-primex-white p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
+            <article key={cap.title.pt} className="rounded-[20px] border border-primex-line bg-primex-white p-4 md:rounded-[28px] md:p-7">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primex-green-soft md:h-12 md:w-12 md:rounded-2xl">
                 <cap.icon size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight">{cap.title[lang]}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-primex-gray-700">{cap.text[lang]}</p>
+              <h3 className="mt-3 font-display text-base leading-tight md:mt-5 md:text-xl font-extrabold tracking-tight">{cap.title[lang]}</h3>
+              <p className="mt-1.5 line-clamp-3 text-[13px] leading-snug md:line-clamp-none md:mt-2 md:text-[15px] md:leading-relaxed text-primex-gray-700">{cap.text[lang]}</p>
             </article>
           ))}
         </div>

@@ -352,24 +352,24 @@ export default function ProofSection() {
 
   return (
     <section ref={sectionRef} className="bg-primex-white" aria-label={ui.eyebrow}>
-      <div className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-28">
-        <div className="rounded-[32px] bg-primex-black px-6 py-12 text-primex-white md:px-14 md:py-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div className="mx-auto max-w-[1200px] px-4 pb-10 md:px-6 md:pb-28">
+        <div className="rounded-[28px] bg-primex-black px-5 py-7 md:rounded-[32px] md:px-14 md:py-16 text-primex-white">
+          <div className="grid items-center gap-6 md:gap-12 md:gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green">{ui.eyebrow}</p>
-              <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
+              <h2 className="mt-3 font-display text-3xl md:mt-4 md:text-5xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
                 {ui.title}
               </h2>
-              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-primex-gray-300">{ui.sub}</p>
+              <p className="mt-3 line-clamp-2 max-w-md text-[15px] md:line-clamp-none md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-300">{ui.sub}</p>
 
-              <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label={ui.eyebrow}>
+              <div className="mt-6 flex gap-2 overflow-x-auto pb-1 md:mt-8 md:flex-wrap md:overflow-visible md:pb-0" role="tablist" aria-label={ui.eyebrow}>
                 {PRODUCTS.map((p, i) => (
                   <button
                     key={p.id}
                     role="tab"
                     aria-selected={i === productIdx}
                     onClick={() => pickProduct(i)}
-                    className={`min-h-[48px] rounded-full px-5 text-[15px] font-bold transition-colors ${
+                    className={`min-h-11 shrink-0 rounded-full px-4 text-sm md:min-h-[48px] md:px-5 md:text-[15px] font-bold transition-colors ${
                       i === productIdx
                         ? "bg-primex-green text-primex-black"
                         : "bg-primex-gray-900 text-primex-white hover:bg-primex-gray-800"
@@ -380,16 +380,16 @@ export default function ProofSection() {
                 ))}
               </div>
 
-              <p className="mt-6 text-[15px] font-semibold text-primex-green">{product.audience[lang]}</p>
-              <p key={`${product.id}-${stepIdx}`} className="px-proof-caption mt-2 min-h-[56px] max-w-md text-xl font-bold leading-snug">
+              <p className="mt-4 text-sm font-semibold text-primex-green md:mt-6 md:text-[15px]">{product.audience[lang]}</p>
+              <p key={`${product.id}-${stepIdx}`} className="px-proof-caption mt-1 max-w-md text-lg md:mt-2 md:min-h-[56px] md:text-xl font-bold leading-snug">
                 {lang === "pt" ? step.caption : CAPTIONS[step.caption]?.[lang === "es" ? 0 : 1] ?? step.caption}
               </p>
-              <p className="mt-4 text-sm text-primex-gray-400">{ui.note}</p>
-              <p className="mt-6 text-sm font-bold text-primex-white">{ui.links}</p>
-              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              <p className="mt-3 text-[13px] text-primex-gray-400 md:mt-4 md:text-sm">{ui.note}</p>
+              <p className="mt-4 hidden text-sm font-bold text-primex-white md:mt-6 md:block">{ui.links}</p>
+              <ul className="mt-1 hidden gap-x-5 overflow-x-auto md:flex md:mt-2 md:flex-wrap md:gap-y-2 md:overflow-visible">
                 {PRODUCTS.map((p) => (
                   <li key={p.id}>
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center text-[15px] font-bold text-primex-green underline underline-offset-4">
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center text-sm md:min-h-[48px] md:text-[15px] font-bold text-primex-green underline underline-offset-4">
                       {p.name}
                     </a>
                   </li>
@@ -397,7 +397,7 @@ export default function ProofSection() {
               </ul>
             </div>
 
-            <div className="mx-auto w-full max-w-[360px]">
+            <div className="mx-auto w-full max-w-[300px] md:max-w-[360px]">
               {/* Barra de progresso estilo stories */}
               <div className="mb-3 flex items-center gap-2">
                 {product.steps.map((s, i) => (
@@ -443,7 +443,7 @@ export default function ProofSection() {
                   </span>
                   <span className="mt-1 block font-display text-xl font-extrabold">{step.title}</span>
                 </span>
-                <span key={`${product.id}-${stepIdx}`} className="px-proof-screen block min-h-[300px] px-4 py-4">
+                <span key={`${product.id}-${stepIdx}`} className="px-proof-screen block min-h-[205px] px-3 py-3 md:min-h-[300px] md:min-h-[300px] md:px-4 md:py-4">
                   {step.bubble ? (
                     <span className="px-proof-row block max-w-[88%] rounded-2xl rounded-tl-md bg-[#dcf8c6] px-4 py-3 text-[15px] leading-relaxed text-primex-black shadow-sm">
                       {step.bubble}
@@ -453,7 +453,7 @@ export default function ProofSection() {
                     {step.rows.map((row, i) => (
                       <span
                         key={row.label}
-                        className="px-proof-row flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm"
+                        className="px-proof-row flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3 md:px-4 md:py-3.5 shadow-sm"
                         style={{ animationDelay: `${i * 0.14}s` }}
                       >
                         <span className="flex-1">

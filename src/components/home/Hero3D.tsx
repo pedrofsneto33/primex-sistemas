@@ -54,7 +54,7 @@ export default function Hero3D() {
   return (
     <div
       ref={wrapRef}
-      className="px-hero3d relative mx-auto w-full max-w-[480px] pb-10 pt-4"
+      className="px-hero3d relative mx-auto w-full max-w-[320px] pb-4 pt-2 md:max-w-[480px] md:pb-10 md:pt-4"
       aria-hidden="true"
     >
       <div className="px-hero3d-stage" ref={stageRef}>
@@ -64,7 +64,7 @@ export default function Hero3D() {
         <div className="px-hero3d-ring" />
 
         {/* Celular */}
-        <div className="px-hero3d-phone relative w-[340px] max-w-full rounded-[40px] bg-primex-black p-2.5 shadow-[0_32px_64px_rgb(10_10_10/0.22)]">
+        <div className="px-hero3d-phone relative w-[292px] max-w-full md:w-[340px] rounded-[40px] bg-primex-black p-2.5 shadow-[0_32px_64px_rgb(10_10_10/0.22)]">
           <div className="overflow-hidden rounded-[32px] bg-primex-white">
             <div className="flex items-center justify-between px-5 pb-2 pt-4">
               <span className="font-display text-sm font-extrabold tracking-tight">
@@ -75,11 +75,11 @@ export default function Hero3D() {
             <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">
               O que a PrimeX faz
             </p>
-            <ul className="space-y-2.5 px-4 py-4">
+            <ul className="space-y-2 px-3 py-3 md:space-y-2.5 md:px-4 md:py-4">
               {fazemos.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3 rounded-2xl bg-primex-surface px-4 py-3"
+                  className="flex items-center gap-2.5 last:hidden md:last:flex rounded-2xl bg-primex-surface px-3 py-2.5 md:gap-3 md:px-4 md:py-3"
                 >
                   <item.icon size={20} strokeWidth={2} className="shrink-0 text-primex-green-text" />
                   <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{item.label}</span>
@@ -89,7 +89,7 @@ export default function Hero3D() {
                 </li>
               ))}
             </ul>
-            <p className="px-5 pb-5 text-xs leading-relaxed text-primex-gray-700">
+            <p className="px-4 pb-4 text-xs md:px-5 md:pb-5 leading-relaxed text-primex-gray-700">
               Produto pronto ou sob medida: a PrimeX monta do jeito da sua empresa.
             </p>
           </div>

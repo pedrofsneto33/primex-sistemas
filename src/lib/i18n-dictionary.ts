@@ -100,6 +100,7 @@ export const dictionary: Record<string, [string, string]> = {
   Responder: ["Responder", "Reply"],
   "Pix recebido": ["Pix recibido", "Pix received"],
   "Produtos prontos": ["Productos listos", "Ready-made products"],
+  Detalhes: ["Detalles", "Details"],
   "Nove sistemas no ar.": ["Nueve sistemas en línea.", "Nine systems live."],
   "Preço na página.": ["Precio en la página.", "Prices on the page."],
   "Cada um resolve uma dor concreta da rotina. Escolha pelo seu problema, não pelo nome do sistema.": [

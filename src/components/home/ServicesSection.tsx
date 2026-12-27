@@ -11,7 +11,6 @@
  * escopo, prazo e preço fechados antes de começar.
  */
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -43,11 +42,6 @@ const t = {
     pt: "Site real, no ar, feito sob medida para um ateliê de cortinas: ambientes, tecidos e o processo de trabalho apresentados com clareza — e um montador de pedido que abre o WhatsApp da loja com a mensagem pronta, para o cliente só conferir e enviar.",
     es: "Sitio real, en línea, hecho a medida para un taller de cortinas: ambientes, telas y el proceso de trabajo presentados con claridad, y un armador de pedido que abre el WhatsApp de la tienda con el mensaje listo para que el cliente solo lo revise y lo envíe.",
     en: "A real website, live, custom-built for a curtain atelier: rooms, fabrics and the work process presented clearly — plus an order builder that opens the store WhatsApp with the message ready for the customer to check and send.",
-  },
-  decoreAlt: {
-    pt: "Ambiente com cortinas sob medida da Decore Cortinas",
-    es: "Ambiente con cortinas a medida de Decore Cortinas",
-    en: "Room with custom curtains by Decore Cortinas",
   },
   decoreCta: { pt: "Ver o site da Decore", es: "Ver el sitio de Decore", en: "See the Decore website" },
   decoreWant: { pt: "Quero um website assim", es: "Quiero un sitio así", en: "I want a website like this" },
@@ -233,42 +227,29 @@ export default function ServicesSection() {
         </h2>
         <p className="mt-3 max-w-2xl text-[15px] md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-700">{t.sub[lang]}</p>
 
-        <article className="mt-8 overflow-hidden rounded-[24px] md:mt-12 md:rounded-[28px] border border-primex-line bg-primex-white md:grid md:grid-cols-[1.1fr_0.9fr]">
-          <div className="aspect-[8/5] min-w-0 overflow-hidden border-b border-primex-line bg-[#f3efe9] md:aspect-auto md:min-h-full md:border-b-0">
-            {/* Screenshot real do site entregue; no mobile aparece inteiro, sem corte lateral.
-                Asset em public/ (antes base64 no chunk JS): cache HTTP + srcset do otimizador. */}
-            <Image
-              src="https://decorecortinas.primexsistemas.com/assets/hero.jpg"
-              alt={t.decoreAlt[lang]}
-              width={1120}
-              height={700}
-              loading="lazy"
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="h-full w-full object-contain md:object-cover"
-            />
-          </div>
-          <div className="flex flex-col p-5 md:p-10">
+        <article className="mt-8 rounded-[24px] border border-primex-line bg-primex-white p-5 md:mt-12 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:rounded-[28px] md:p-10">
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">{t.decoreEyebrow[lang]}</p>
-            <h3 className="mt-2 font-display text-2xl md:mt-3 md:text-3xl font-extrabold tracking-tight">Decore Cortinas</h3>
-            <p className="mt-3 text-sm leading-relaxed text-primex-gray-700 md:text-[15px]">{t.decoreText[lang]}</p>
-            <div className="mt-auto pt-5 md:pt-8">
-              <a
-                href="https://decorecortinas.primexsistemas.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-6 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
-              >
-                {t.decoreCta[lang]} <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a
-                href={whatsappLink(t.decoreWa[lang])}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-semibold text-primex-ink underline underline-offset-4 transition-colors hover:text-primex-green-text"
-              >
-                {t.decoreWant[lang]}
-              </a>
-            </div>
+            <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight md:mt-3 md:text-3xl">Decore Cortinas</h3>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primex-gray-700 md:text-[15px]">{t.decoreText[lang]}</p>
+          </div>
+          <div className="mt-5 flex flex-col items-stretch md:mt-0 md:w-64">
+            <a
+              href="https://decorecortinas.primexsistemas.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-6 text-sm font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+            >
+              {t.decoreCta[lang]} <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <a
+              href={whatsappLink(t.decoreWa[lang])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-semibold text-primex-ink underline underline-offset-4 transition-colors hover:text-primex-green-text"
+            >
+              {t.decoreWant[lang]}
+            </a>
           </div>
         </article>
 

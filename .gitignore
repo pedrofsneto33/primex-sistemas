@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# binários do Sentinela gerados no build a partir de assets/*.b64
+/public/videos/sentinela-ugc-web.mp4
+/public/images/sentinela-ugc-poster.jpg

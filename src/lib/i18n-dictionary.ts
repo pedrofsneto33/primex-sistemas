@@ -110,6 +110,19 @@ export const dictionary: Record<string, [string, string]> = {
     "PrimeX Sentinela muestra por qué un Pix llamó la atención: cada punto del score tiene un motivo que el analista puede impugnar, la decisión es humana y queda registrada, con pista de auditoría. Es una demostración con datos ficticios, sin integración bancaria activa — y sin promesa de detectar todo fraude. PrimeX también tiene productos listos y sistemas a medida para empresas en toda Sudamérica, en portugués, español e inglés.",
     "PrimeX Sentinela shows why a Pix raised attention: every score point has a reason the analyst can challenge, the decision is human and recorded, with an audit trail. It is a demo with fictional data, with no active bank integration — and no promise to detect every fraud. PrimeX also offers ready-made products and custom systems for businesses across South America, in Portuguese, Spanish and English.",
   ],
+  "Veja o caso em 21 segundos.": ["Mira el caso en 21 segundos.", "See the case in 21 seconds."],
+  "Um Pix suspeito, a nota de risco e o motivo de cada ponto — para sua equipe decidir sem achismo.": [
+    "Un Pix sospechoso, la nota de riesgo y el motivo de cada punto — para que tu equipo decida sin suposiciones.",
+    "A suspicious Pix, the risk score and the reason for each point — so your team decides without guesswork.",
+  ],
+  "Demonstração com dados fictícios, ainda sem integração bancária.": [
+    "Demostración con datos ficticios, aún sin integración bancaria.",
+    "Demo with fictional data, no bank integration yet.",
+  ],
+  "PrimeX Sentinela — demonstração com dados fictícios.": [
+    "PrimeX Sentinela — demostración con datos ficticios.",
+    "PrimeX Sentinela — demo with fictional data.",
+  ],
   "Abrir demonstração do Sentinela": ["Abrir la demostración de Sentinela", "Open the Sentinela demo"],
   "Baixar APK Android do Sentinela": ["Descargar el APK Android de Sentinela", "Download the Sentinela Android APK"],
   "Carro-chefe": ["Producto insignia", "Flagship"],

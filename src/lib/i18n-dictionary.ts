@@ -123,6 +123,28 @@ export const dictionary: Record<string, [string, string]> = {
     "PrimeX Sentinela — demostración con datos ficticios.",
     "PrimeX Sentinela — demo with fictional data.",
   ],
+  "Integração e usos do Sentinela": ["Integración y usos de Sentinela", "Sentinela integration and uses"],
+  "PrimeX Sentinela — risco Pix com decisão humana": [
+    "PrimeX Sentinela — riesgo Pix con decisión humana",
+    "PrimeX Sentinela — Pix risk with human decision",
+  ],
+  "Avaliação de risco transacional explicável, integrada à sua fintech por API/webhook. Começa com piloto sombra de 30 dias: avalia e registra, sem decidir e sem movimentar Pix, e termina com relatório de precisão, recall e falso positivo nos seus dados. Hoje não há integração bancária ativa — a integração é construída com a empresa parceira, com sandbox, dados rotulados, LGPD e contrato.": [
+    "Evaluación de riesgo transaccional explicable, integrada a tu fintech por API/webhook. Empieza con un piloto sombra de 30 días: evalúa y registra, sin decidir y sin mover Pix, y termina con un informe de precisión, recall y falsos positivos en tus datos. Hoy no hay integración bancaria activa — la integración se construye con la empresa socia, con sandbox, datos etiquetados, LGPD y contrato.",
+    "Explainable transaction risk assessment, integrated with your fintech via API/webhook. It starts with a 30-day shadow pilot: it assesses and records, without deciding and without moving Pix, and ends with a report on precision, recall and false positives in your data. There is no active bank integration today — the integration is built with the partner company, with sandbox, labeled data, LGPD and a contract.",
+  ],
+  "Conhecer o Sentinela": ["Conocer Sentinela", "Meet Sentinela"],
+  "Onde o Sentinela ajuda a sua equipe a decidir": [
+    "Dónde Sentinela ayuda a tu equipo a decidir",
+    "Where Sentinela helps your team decide",
+  ],
+  "Avaliação de risco explicável para quem paga, repassa ou desembolsa: fornecedor novo, TED, boleto e transferência com sinais adaptados a cada trilho, cadastro com padrão de risco, marketplace, financeira e fila de análise de cooperativa. Cada alerta vem com os motivos em português e a decisão é sempre de uma pessoa da sua equipe, registrada com justificativa.": [
+    "Evaluación de riesgo explicable para quien paga, transfiere o desembolsa: proveedor nuevo, TED, boleto y transferencia con señales adaptadas a cada riel, registro con patrón de riesgo, marketplace, financiera y fila de análisis de cooperativa. Cada alerta viene con los motivos y la decisión es siempre de una persona de tu equipo, registrada con justificación.",
+    "Explainable risk assessment for those who pay, pass through or disburse: new suppliers, TED, boletos and transfers with signals adapted to each rail, registrations with risk patterns, marketplaces, finance companies and cooperative review queues. Every alert comes with its reasons and the decision is always made by a person on your team, recorded with justification.",
+  ],
+  "O Sentinela não movimenta Pix, não consulta banco sozinho, não prova crime, não substitui PLD/compliance e não bloqueia ninguém sozinho.": [
+    "Sentinela no mueve Pix, no consulta bancos por sí solo, no prueba delitos, no sustituye PLD/compliance y no bloquea a nadie por sí solo.",
+    "Sentinela does not move Pix, does not query banks on its own, does not prove crime, does not replace AML/compliance and does not block anyone on its own.",
+  ],
   "Abrir demonstração do Sentinela": ["Abrir la demostración de Sentinela", "Open the Sentinela demo"],
   "Baixar APK Android do Sentinela": ["Descargar el APK Android de Sentinela", "Download the Sentinela Android APK"],
   "Carro-chefe": ["Producto insignia", "Flagship"],

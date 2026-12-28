@@ -186,6 +186,43 @@ export default function Home() {
             </figcaption>
           </figure>
         </div>
+
+        {/* INTEGRAÇÃO E USOS — bloco curto aprovado, variante sem preço. */}
+        <div className="mx-auto max-w-[1200px] px-5 pb-14 md:px-6 md:pb-24">
+          <div className="grid min-w-0 gap-8 rounded-[28px] border border-primex-line bg-primex-surface p-6 md:p-10 lg:grid-cols-2 lg:gap-14">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">
+                Integração e usos do Sentinela
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight md:text-4xl">
+                PrimeX Sentinela — risco Pix com decisão humana
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-primex-gray-700 md:text-lg">
+                Avaliação de risco transacional explicável, integrada à sua fintech por API/webhook. Começa com piloto sombra de 30 dias: avalia e registra, sem decidir e sem movimentar Pix, e termina com relatório de precisão, recall e falso positivo nos seus dados. Hoje não há integração bancária ativa — a integração é construída com a empresa parceira, com sandbox, dados rotulados, LGPD e contrato.
+              </p>
+              <a
+                href="https://sentinela.primexsistemas.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-center text-base font-bold leading-tight text-primex-black transition-colors hover:bg-primex-green-hover sm:w-auto"
+              >
+                Conhecer o Sentinela
+                <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+              </a>
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-display text-xl font-extrabold leading-tight tracking-tight md:text-2xl">
+                Onde o Sentinela ajuda a sua equipe a decidir
+              </h3>
+              <p className="mt-4 text-[16px] leading-relaxed text-primex-gray-700 md:text-lg">
+                Avaliação de risco explicável para quem paga, repassa ou desembolsa: fornecedor novo, TED, boleto e transferência com sinais adaptados a cada trilho, cadastro com padrão de risco, marketplace, financeira e fila de análise de cooperativa. Cada alerta vem com os motivos em português e a decisão é sempre de uma pessoa da sua equipe, registrada com justificativa.
+              </p>
+              <p className="mt-5 rounded-2xl bg-primex-white px-5 py-4 text-[15px] font-semibold leading-relaxed text-primex-ink">
+                O Sentinela não movimenta Pix, não consulta banco sozinho, não prova crime, não substitui PLD/compliance e não bloqueia ninguém sozinho.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* PROVAS REAIS — mini-vídeos interativos dos produtos, nada genérico */}

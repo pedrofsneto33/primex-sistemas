@@ -43,3 +43,7 @@ next-env.d.ts
 # binários do Sentinela gerados no build a partir de assets/*.b64
 /public/videos/sentinela-ugc-web.mp4
 /public/images/sentinela-ugc-poster.jpg
+
+# ícones gerados no build por scripts/generate-icons.mjs (assets/*.png.b64)
+/src/app/apple-icon.png
+/public/icons/

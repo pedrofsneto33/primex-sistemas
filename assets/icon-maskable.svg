@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- PrimeX: cubo isometrico verde #00C853 com P (mesmo simbolo de Logo.tsx),
+       fundo escuro #0A0A0A para leitura em 16px. P em vetor, sem fonte. -->
+  <rect width="64" height="64" rx="0" fill="#0A0A0A"/>
+  <g transform="translate(6.4 6.4) scale(1.28)">
+    <polygon points="20,4 34,12 20,20 6,12" fill="#00C853"/>
+    <polygon points="20,20 34,12 34,28" fill="none" stroke="#00C853" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="20,20 6,12 6,28" fill="none" stroke="#00C853" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="20,20 34,28 20,36 6,28" fill="#0A0A0A" stroke="#00C853" stroke-width="1.6" stroke-linejoin="round"/>
+    <path fill="#0A0A0A" fill-rule="evenodd" d="M16.6 24V10.8h4.1a4.35 4.35 0 0 1 0 8.7h-1.5V24Z M19.2 13.4h1.4a1.75 1.75 0 0 1 0 3.5h-1.4Z"/>
+  </g>
+</svg>

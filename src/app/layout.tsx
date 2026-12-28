@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Navbar } from "@/components/shared/Navbar"
@@ -40,6 +40,13 @@ export const metadata: Metadata = {
       "Planos pagos a partir de R$ 49/mês e ferramentas com uso gratuito, para cobrar, agendar e vender pelo WhatsApp. E sob medida, o que a sua empresa pedir.",
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
+  // Ícones pelas convenções de arquivo do Next (favicon.ico, icon.svg,
+  // apple-icon.png, manifest.ts) — gerados no build por
+  // scripts/generate-icons.mjs. Não duplicar <link rel="icon"> manual.
+}
+
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
 }
 
 const organizationJsonLd = {
@@ -65,8 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${jakarta.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-        <meta name="theme-color" content="#FFFFFF" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </head>
       <body className="flex min-h-screen flex-col bg-primex-white font-sans text-primex-ink antialiased">

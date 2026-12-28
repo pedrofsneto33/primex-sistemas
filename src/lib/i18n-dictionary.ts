@@ -123,6 +123,10 @@ export const dictionary: Record<string, [string, string]> = {
     "PrimeX Sentinela — demostración con datos ficticios.",
     "PrimeX Sentinela — demo with fictional data.",
   ],
+  "PrimeX Sentinela — risco Pix explicado, decisão humana | PrimeX Sistemas": [
+    "PrimeX Sentinela — riesgo Pix explicado, decisión humana | PrimeX Sistemas",
+    "PrimeX Sentinela — explained Pix risk, human decision | PrimeX Sistemas",
+  ],
   "Integração e usos do Sentinela": ["Integración y usos de Sentinela", "Sentinela integration and uses"],
   "PrimeX Sentinela — risco Pix com decisão humana": [
     "PrimeX Sentinela — riesgo Pix con decisión humana",

@@ -42,10 +42,40 @@ export function WhatsAppButton() {
     }
   }, [])
 
+  // No celular, CTA largo parado na altura do botão flutuante ficava
+  // com o canto coberto (revisão 28/12/2026): se o flutuante sobrepõe
+  // um link grande visível do conteúdo, ele some até a rolagem tirar
+  // o CTA da frente. Checagem periódica barata (poucos links).
+  const [overCta, setOverCta] = useState(false)
+  useEffect(() => {
+    const check = () => {
+      const float = document.querySelector('a[aria-label="Fale conosco pelo WhatsApp"]')
+      if (!float) return
+      const a = float.getBoundingClientRect()
+      let hit = false
+      document.querySelectorAll("main a").forEach((cta) => {
+        if (hit) return
+        const b = cta.getBoundingClientRect()
+        if (b.width < 180 || b.height < 44 || b.bottom < 0 || b.top > window.innerHeight) return
+        const ix = Math.min(a.right, b.right) - Math.max(a.left, b.left)
+        const iy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+        if (ix > 0 && iy > 0) hit = true
+      })
+      setOverCta(hit)
+    }
+    check()
+    const id = setInterval(check, 400)
+    window.addEventListener("resize", check)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener("resize", check)
+    }
+  }, [])
+
   const url = whatsappLink(WHATSAPP_MESSAGE)
   // Nunca esconder com foco de teclado: some ao rolar, mas quem
   // tabulou até o botão continua vendo e podendo acioná-lo.
-  const hidden = scrolling && !showTooltip && !focused
+  const hidden = (scrolling || overCta) && !showTooltip && !focused
 
   return (
     // Sem aria-hidden: o contêiner tem link focável e aria-hidden

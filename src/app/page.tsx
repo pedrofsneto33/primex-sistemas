@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import ProductsSection from "@/components/home/ProductsSection"
 import ServicesSection from "@/components/home/ServicesSection"
@@ -6,6 +7,25 @@ import FaqSection from "@/components/home/FaqSection"
 import CtaSection from "@/components/home/CtaSection"
 import ProofSection from "@/components/home/ProofSection"
 import { whatsappLink } from "@/data/site"
+
+// SEO da home: Sentinela é o carro-chefe — título, descrição e OG citam
+// o produto, sem prometer detecção de fraude nem integração bancária ativa.
+export const metadata: Metadata = {
+  title: "PrimeX Sentinela — risco Pix explicado, decisão humana | PrimeX Sistemas",
+  description:
+    "O PrimeX Sentinela junta os sinais de alerta de um Pix, dá uma nota de risco de 0 a 100 e mostra o motivo de cada ponto para a sua equipe decidir. Demonstração com dados fictícios, ainda sem integração bancária ativa. A PrimeX também tem produtos prontos e sistema sob medida para empresas em toda a América do Sul.",
+  openGraph: {
+    title: "PrimeX Sentinela — risco Pix explicado, decisão humana",
+    description:
+      "Nota de risco de 0 a 100 com o motivo de cada ponto, para a sua equipe decidir: liberar, conferir ou reter. Demonstração com dados fictícios, ainda sem integração bancária ativa.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PrimeX Sentinela — risco Pix explicado, decisão humana",
+    description:
+      "Nota de risco de 0 a 100 com o motivo de cada ponto, para a sua equipe decidir: liberar, conferir ou reter. Demonstração com dados fictícios, ainda sem integração bancária ativa.",
+  },
+}
 
 const motivos = [
   "Valor mais de 10x a mediana",

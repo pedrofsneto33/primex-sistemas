@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "PrimeX Sistemas — atendimento em toda a América do Sul, com CNPJ"
+export const alt = "PrimeX Sentinela — risco Pix explicado, decisão humana. PrimeX Sistemas, atendimento em toda a América do Sul, com CNPJ"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -27,6 +27,9 @@ export default function OpengraphImage() {
         </div>
         <div style={{ fontSize: 34, color: "#3D3D3D", marginTop: 28 }}>
           Tecnologia para empresas que querem crescer.
+        </div>
+        <div style={{ fontSize: 30, color: "#007A33", fontWeight: 700, marginTop: 20 }}>
+          PrimeX Sentinela — risco Pix explicado, decisão humana.
         </div>
       </div>
     ),

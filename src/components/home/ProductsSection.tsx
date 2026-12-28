@@ -1,6 +1,7 @@
 import Link from "next/link"
 import {
   ArrowUpRight,
+  Calculator,
   CalendarCheck,
   Check,
   ChevronDown,
@@ -202,6 +203,29 @@ export default function ProductsSection() {
               </article>
             )
           })}
+        </div>
+
+        {/* Ferramenta gratuita: app, abre direto na calculadora (sem landing). */}
+        <div className="mt-6 flex flex-col gap-4 rounded-[24px] border border-primex-line bg-primex-offwhite p-5 md:mt-8 md:flex-row md:items-center md:justify-between md:p-6">
+          <div className="flex min-w-0 items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-primex-green-soft">
+              <Calculator size={22} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primex-green-text">Ferramenta gratuita</p>
+              <h3 className="mt-1 font-display text-lg font-extrabold leading-tight tracking-tight">PrimeX Preço Certo</h3>
+              <p className="mt-1 text-sm leading-relaxed text-primex-gray-700">Calcule o preço sem prejuízo, grátis — abre direto na calculadora.</p>
+            </div>
+          </div>
+          <a
+            href="https://preco.primexsistemas.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-primex-green px-5 text-center text-sm font-bold leading-tight text-primex-black transition-colors hover:bg-primex-green-hover md:w-auto"
+          >
+            Abrir o Preço Certo
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

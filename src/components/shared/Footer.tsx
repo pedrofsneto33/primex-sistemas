@@ -24,6 +24,7 @@ const produtos = [
   { href: "https://ata.primexsistemas.com/PrimeX-Ata.apk", label: "Baixar PrimeX Ata (Android)", external: true },
   { href: "https://barbearia.primexsistemas.com", label: "Cadeira Cheia (barbearia)", external: true },
   { href: "https://fiscal.primexsistemas.com", label: "PrimeX Fiscal", external: true },
+  { href: "https://preco.primexsistemas.com", label: "PrimeX Preço Certo (grátis)", external: true },
 ]
 
 export function Footer() {

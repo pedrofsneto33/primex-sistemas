@@ -503,6 +503,13 @@ export const dictionary: Record<string, [string, string]> = {
   ],
   "Conhecer o PrimeX Fiscal": ["Conocer PrimeX Fiscal", "See PrimeX Fiscal"],
   "Abrir o aplicativo": ["Abrir la aplicación", "Open the app"],
+  "Ferramenta gratuita": ["Herramienta gratuita", "Free tool"],
+  "Calcule o preço sem prejuízo, grátis — abre direto na calculadora.": [
+    "Calcula el precio sin pérdidas, gratis — abre directo en la calculadora.",
+    "Work out your price without losing money, free — opens straight into the calculator.",
+  ],
+  "Abrir o Preço Certo": ["Abrir Preço Certo", "Open Preço Certo"],
+  "PrimeX Preço Certo (grátis)": ["PrimeX Preço Certo (gratis)", "PrimeX Preço Certo (free)"],
 
   // Serviços sob medida, processo, manifesto, FAQ e CTA da home
   "Do produto pronto ao sistema": ["Del producto listo al sistema", "From ready-made product to"],

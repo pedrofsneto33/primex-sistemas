@@ -13,6 +13,7 @@ const navegacao = [
 ]
 
 const produtos = [
+  { href: "https://sentinela.primexsistemas.com/", label: "PrimeX Sentinela", external: true },
   { href: "https://credores.primexsistemas.com", label: "PrimeX Credores", external: true },
   { href: "https://eternityos.primexsistemas.com/landing", label: "EternityOS", external: true },
   { href: "/solucoes#presenca-local", label: "Presença Local PrimeX", external: false },

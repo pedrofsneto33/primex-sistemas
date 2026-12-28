@@ -10,6 +10,7 @@ import {
   Mic,
   ReceiptText,
   Scissors,
+  ShieldCheck,
   TrendingUp,
   Wallet,
   type LucideIcon,
@@ -25,6 +26,7 @@ const iconMap: Record<string, LucideIcon> = {
   CalendarCheck,
   Mic,
   Scissors,
+  ShieldCheck,
   ReceiptText,
 }
 
@@ -49,10 +51,10 @@ export default function ProductsSection() {
       <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-6 md:py-28">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Produtos prontos</p>
         <h2 className="mt-3 max-w-2xl font-display text-3xl md:mt-4 md:text-5xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-          Nove soluções. <span className="text-primex-green-text">Preço na página.</span>
+          Dez soluções. <span className="text-primex-green-text">Começando pelo Sentinela.</span>
         </h2>
         <p className="mt-3 max-w-2xl text-[15px] md:mt-5 md:text-[17px] leading-relaxed text-primex-gray-700">
-          Cada um resolve uma dor concreta da rotina. Escolha pelo seu problema, não pelo nome do sistema.
+          O carro-chefe é o PrimeX Sentinela, em demonstração com dados fictícios e preço sob conversa. Os demais produtos seguem com preço na página: escolha pelo seu problema, não pelo nome do sistema.
         </p>
 
         {/* Mobile: linha compacta expansível — nome, público, preço e link sempre visíveis */}
@@ -77,7 +79,10 @@ export default function ProductsSection() {
                         <Icon size={20} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1 pt-0.5">
-                        {/* h3 também no mobile: sem ele a navegação por títulos perdia os nove produtos (o h3 desktop está em grade oculta). */}
+                        {/* h3 também no mobile: sem ele a navegação por títulos perdia os dez produtos (o h3 desktop está em grade oculta). */}
+                        {product.id === "primex-sentinela" ? (
+                          <span className="mb-1.5 inline-block rounded-full bg-primex-green px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primex-black">Carro-chefe</span>
+                        ) : null}
                         <h3 className="block text-balance font-display text-[17px] font-extrabold leading-tight tracking-tight">{product.title}</h3>
                         <span className="mt-1 block text-pretty text-[13px] font-medium leading-snug text-primex-gray-700">{product.audience}</span>
                       </span>
@@ -143,11 +148,14 @@ export default function ProductsSection() {
               <article
                 key={product.id}
                 id={product.id}
-                className="flex scroll-mt-24 flex-col rounded-[28px] border border-primex-line bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] transition-colors hover:border-primex-green"
+                className={`flex scroll-mt-24 flex-col rounded-[28px] border bg-primex-white p-8 shadow-[0_1px_2px_rgb(10_10_10/0.04)] transition-colors hover:border-primex-green ${product.id === "primex-sentinela" ? "border-2 border-primex-green" : "border-primex-line"}`}
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primex-green-soft">
                   <Icon size={24} strokeWidth={2} className="text-primex-green-text" aria-hidden="true" />
                 </div>
+                {product.id === "primex-sentinela" ? (
+                  <p className="mt-6"><span className="inline-block rounded-full bg-primex-green px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-primex-black">Carro-chefe</span></p>
+                ) : null}
                 <p className="mt-6 text-sm font-semibold text-primex-green-text">{product.audience}</p>
                 <h3 className="mt-2 font-display text-[28px] font-extrabold leading-tight tracking-tight">{product.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-primex-gray-700">{product.description}</p>

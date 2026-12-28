@@ -9,42 +9,60 @@ import Hero3D from "@/components/home/Hero3D"
 import ProofSection from "@/components/home/ProofSection"
 import { whatsappLink } from "@/data/site"
 
-const prova = ["9 soluções", "Website, app e sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
+const prova = ["10 soluções", "Website, app e sistema sob medida", "Toda a América do Sul", "Suporte seg a sex"]
 
 export default function Home() {
   return (
     <div className="bg-primex-white text-primex-ink">
-      {/* HERO — posicionamento: tecnologia + sob medida. Texto à esquerda, oferta à direita. */}
+      {/* HERO — carro-chefe: PrimeX Sentinela (antifraude Pix explicável, demonstração fictícia). */}
       <section className="overflow-hidden">
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-10 pt-24 md:gap-14 md:px-6 md:pb-24 md:pt-40 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">
-              Atendimento em toda a América do Sul · PT, ES e EN
+              Carro-chefe PrimeX · Antifraude Pix explicável
             </p>
             <h1 className="px-rise-1 mt-4 font-display text-[34px] md:mt-6 font-extrabold leading-[1.05] tracking-tight md:text-[56px] lg:text-[60px]">
-              Tecnologia para empresas que querem <span className="text-primex-green-text">crescer.</span>
+              Cada Pix vira um <span className="text-primex-green-text">caso investigável.</span>
             </h1>
             <p className="px-rise-2 mt-4 max-w-xl text-[16px] md:mt-6 md:text-[17px] leading-relaxed text-primex-gray-700 md:text-lg">
-              Produtos prontos para a rotina da sua empresa — e, quando nenhum pronto resolve, desenhamos e construímos sob medida: website, aplicativo instalável no celular, sistema interno ou automação para o seu processo. Atendemos empresas em toda a América do Sul, de forma remota, em português, espanhol e inglês.
+              O PrimeX Sentinela mostra por que um Pix chamou atenção: cada ponto do score tem um motivo que o analista pode contestar, a decisão é humana e fica registrada, com trilha de auditoria. É uma demonstração com dados fictícios, sem integração bancária ativa — e sem promessa de detectar toda fraude. A PrimeX também tem produtos prontos e sistema sob medida para empresas em toda a América do Sul, em português, espanhol e inglês.
             </p>
-            <div className="px-rise-3 mt-6 flex flex-col gap-2.5 md:mt-10 md:gap-4 md:gap-4 sm:flex-row">
+            <div className="px-rise-3 mt-6 flex flex-col gap-2.5 md:mt-10 md:gap-4 sm:flex-row">
+              <a
+                href="https://sentinela.primexsistemas.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-center text-base font-bold leading-tight text-primex-black transition-colors hover:bg-primex-green-hover"
+              >
+                Abrir demonstração do Sentinela
+                <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
+              </a>
               <Link
                 href="/#produtos"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primex-green px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-green-hover"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-primex-black bg-primex-white px-8 text-center text-base font-bold leading-tight text-primex-black transition-colors hover:bg-primex-surface"
               >
                 Ver produtos e preços
-                <ArrowRight size={20} aria-hidden="true" />
               </Link>
+            </div>
+            <p className="mt-2 flex flex-wrap items-center gap-x-5">
+              <a
+                href="https://sentinela.primexsistemas.com/PrimeX-Sentinela.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-sm font-bold text-primex-green-text underline underline-offset-4"
+              >
+                Baixar APK Android do Sentinela
+              </a>
               <a
                 href={whatsappLink("Olá! Quero um sistema sob medida da PrimeX.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-primex-black bg-primex-white px-8 text-base font-bold text-primex-black transition-colors hover:bg-primex-surface"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primex-ink underline underline-offset-4"
               >
-                <MessageCircle size={20} aria-hidden="true" />
+                <MessageCircle size={16} aria-hidden="true" />
                 Pedir sistema sob medida
               </a>
-            </div>
+            </p>
             <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-primex-line pt-5 text-sm md:mt-10 md:flex md:flex-wrap md:gap-x-8 md:gap-y-3 md:pt-6 md:text-[15px] font-semibold">
               {prova.map((item) => (
                 <li key={item} className="flex items-start gap-2">

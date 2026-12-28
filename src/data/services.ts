@@ -21,7 +21,7 @@ export const services: Service[] = [
     id: "sistemas",
     title: "Produtos e sistemas sob medida",
     description:
-      "Nove produtos próprios no ar e desenvolvimento sob medida para cobrança, agenda, vendas, atendimento, financeiro e operação.",
+      "Dez produtos próprios — com o PrimeX Sentinela, antifraude Pix explicável, em demonstração com dados fictícios — e desenvolvimento sob medida para cobrança, agenda, vendas, atendimento, financeiro e operação.",
     icon: "Settings",
     slug: "sistemas-sob-medida",
   },

@@ -20,6 +20,27 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    id: "primex-sentinela",
+    title: "PrimeX Sentinela",
+    audience: "Carro-chefe PrimeX · Para quem recebe Pix e precisa investigar alerta com motivo, não caixa-preta",
+    description:
+      "Antifraude Pix explicável: cada Pix vira um caso investigável, com score determinístico, motivo de cada ponto para o analista contestar, decisão humana registrada e trilha de auditoria. Hoje é uma demonstração com dados fictícios: não há integração bancária ativa, não liquida Pix e não promete detectar toda fraude. A camada de decisão está pronta para integração futura com instituição parceira e homologação. O APK Android fica na página do Sentinela.",
+    features: [
+      "Score explicável: cada ponto tem um motivo que o analista pode contestar",
+      "Decisão humana registrada, com trilha de auditoria do caso",
+      "Demonstração com dados fictícios, sem integração bancária ativa e sem promessa de detectar toda fraude",
+      "Fila de alertas e simulador de transação na demonstração",
+      "APK Android disponível na página do Sentinela",
+    ],
+    price: "Demonstração com dados fictícios · Preço sob conversa",
+    ctaLabel: "Abrir demonstração do Sentinela",
+    ctaHref: "https://sentinela.primexsistemas.com/",
+    external: true,
+    secondaryCtaLabel: "Baixar APK Android do Sentinela",
+    secondaryCtaHref: "https://sentinela.primexsistemas.com/PrimeX-Sentinela.apk",
+    icon: "ShieldCheck",
+  },
+  {
     id: "primex-credores",
     title: "PrimeX Credores",
     audience: "Para quem empresta dinheiro e cobra no caderno ou na planilha",

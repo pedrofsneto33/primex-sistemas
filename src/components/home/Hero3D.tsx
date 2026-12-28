@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { CalendarCheck, MessageCircle, Wallet } from "lucide-react"
+import { ListChecks, ShieldCheck, UserCheck } from "lucide-react"
 
 const fazemos = [
-  { label: "Produtos prontos para usar", tag: "9 no ar", icon: Wallet },
-  { label: "Sistema sob medida", tag: "Do seu jeito", icon: CalendarCheck },
-  { label: "Sites e presença digital", tag: "Google", icon: MessageCircle },
-  { label: "Automação e integrações", tag: "Rotina", icon: Wallet },
+  { label: "Score explicável, ponto a ponto", tag: "Motivo", icon: ShieldCheck },
+  { label: "Decisão humana registrada", tag: "Analista", icon: UserCheck },
+  { label: "Trilha de auditoria do caso", tag: "Contestável", icon: ListChecks },
+  { label: "Demonstração com dados fictícios", tag: "Sem banco", icon: ShieldCheck },
 ]
 
 /**
@@ -68,12 +68,12 @@ export default function Hero3D() {
           <div className="overflow-hidden rounded-[32px] bg-primex-white">
             <div className="flex items-center justify-between px-5 pb-2 pt-4">
               <span className="font-display text-sm font-extrabold tracking-tight">
-                PRIMEX<span className="text-primex-green-text"> Sistemas</span>
+                PRIMEX<span className="text-primex-green-text"> Sentinela</span>
               </span>
               <span className="h-1.5 w-10 rounded-full bg-primex-line" />
             </div>
             <p className="px-5 text-xs font-bold uppercase tracking-[0.18em] text-primex-green-text">
-              O que a PrimeX faz
+              Antifraude Pix explicável
             </p>
             <ul className="space-y-2 px-3 py-3 md:space-y-2.5 md:px-4 md:py-4">
               {fazemos.map((item) => (
@@ -90,7 +90,7 @@ export default function Hero3D() {
               ))}
             </ul>
             <p className="px-4 pb-4 text-xs md:px-5 md:pb-5 leading-relaxed text-primex-gray-700">
-              Produto pronto ou sob medida: a PrimeX monta do jeito da sua empresa.
+              Sem caixa-preta: o analista vê o motivo de cada ponto, decide e registra.
             </p>
           </div>
         </div>
@@ -98,15 +98,15 @@ export default function Hero3D() {
         {/* Chips flutuando na frente, fora do texto do celular */}
         <div className="px-hero3d-chip px-hero3d-chip-a">
           <span className="block text-[11px] font-bold uppercase tracking-wide text-primex-green-text">
-            Produtos no ar
+            Carro-chefe
           </span>
-          <span className="font-display text-xl font-extrabold leading-none">9</span>
+          <span className="font-display text-xl font-extrabold leading-none">Sentinela</span>
         </div>
         <div className="px-hero3d-chip px-hero3d-chip-b">
           <span className="block text-[11px] font-bold uppercase tracking-wide text-primex-green-text">
-            Sob medida
+            Produtos no ar
           </span>
-          <span className="font-display text-base font-extrabold leading-none">Do seu jeito</span>
+          <span className="font-display text-base font-extrabold leading-none">10 soluções</span>
         </div>
       </div>
     </div>

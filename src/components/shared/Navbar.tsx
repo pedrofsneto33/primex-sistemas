@@ -92,7 +92,7 @@ export function Navbar() {
   }, [isOpen])
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white/95 backdrop-blur">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-primex-line bg-primex-white">
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-1 px-3 min-[360px]:gap-2 min-[360px]:px-4 md:px-6">
         <Logo size={32} dark />
         <ul className="hidden items-center gap-5 xl:gap-8 lg:flex">
@@ -131,7 +131,7 @@ export function Navbar() {
           </button>
         </div>
       </nav>
-      {/* Altura explícita: o backdrop-blur do header vira containing block do fixed e inset-0 zerava a altura do menu. */}
+      {/* Altura explícita: inset-0 zerava a altura do menu dentro do header fixo. */}
       {isOpen && (
         <div id={MOBILE_MENU_ID} className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto bg-primex-white lg:hidden">
           <ul className="mx-auto flex max-w-[1200px] flex-col px-6 py-6">

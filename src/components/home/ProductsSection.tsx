@@ -50,7 +50,7 @@ export default function ProductsSection() {
   return (
     <section id="produtos" className="scroll-mt-20 bg-primex-white text-primex-ink">
       <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-6 md:py-28">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primex-green-text">Produtos prontos</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primex-green-text md:tracking-[0.2em]">Produtos prontos</p>
         <h2 className="mt-3 max-w-2xl font-display text-3xl md:mt-4 md:text-5xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
           Dez soluções. <span className="text-primex-green-text">Começando pelo Sentinela.</span>
         </h2>

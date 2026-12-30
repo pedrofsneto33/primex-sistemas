@@ -45,7 +45,7 @@ export const products: Product[] = [
     title: "PrimeX Credores",
     audience: "Para quem empresta dinheiro e cobra no caderno ou na planilha",
     description:
-      "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador. Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso integral solicitado ao suporte.",
+      "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador. Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso manual dos R$ 497 e da primeira mensalidade, se já cobrada, solicitado ao suporte.",
     features: [
       "Quem vence hoje e quem está atrasado, numa tela só",
       "Parcelas com juros, multa e mora calculados",
@@ -53,9 +53,9 @@ export const products: Product[] = [
       "Comprovantes, recibo em PDF e backup dos dados",
       "Sócio removido perde o acesso na hora e o código de convite é trocado automaticamente",
       "Senha recuperável por códigos de uso único ou link de e-mail válido por 60 minutos, também de uso único",
-      "Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso integral solicitado ao suporte",
+      "Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso manual dos R$ 497 e da primeira mensalidade, se já cobrada, solicitado ao suporte",
     ],
-    price: "Teste grátis por 7 dias, sem cartão (um por e-mail) e sem taxa de implantação no plano mensal · R$ 497 único ou R$ 49/mês",
+    price: "R$ 497 pelo aplicativo + R$ 49/mês de manutenção e atualizações · Teste grátis por 7 dias, sem cartão (um por e-mail) · Primeira mensalidade só 30 dias após a aprovação dos R$ 497",
     ctaLabel: "Conhecer e testar grátis",
     ctaHref: "https://credores.primexsistemas.com",
     external: true,

@@ -49,11 +49,14 @@ export function WhatsAppButton() {
   const [overCta, setOverCta] = useState(false)
   useEffect(() => {
     const check = () => {
-      const float = document.querySelector('a[aria-label="Fale conosco pelo WhatsApp"]')
+      // Seletor por data-attribute, nunca pelo aria-label: o i18n traduz
+      // o aria-label em ES/EN e o seletor antigo falhava, deixando o
+      // flutuante sobre o CTA do card (print ES 390, 30/12/2026).
+      const float = document.querySelector("a[data-whatsapp-float]")
       if (!float) return
       const a = float.getBoundingClientRect()
       let hit = false
-      document.querySelectorAll("main a").forEach((cta) => {
+      document.querySelectorAll("main a, .px-hero3d-phone").forEach((cta) => {
         if (hit) return
         const b = cta.getBoundingClientRect()
         if (b.width < 180 || b.height < 44 || b.bottom < 0 || b.top > window.innerHeight) return
@@ -111,6 +114,7 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Fale conosco pelo WhatsApp"
+        data-whatsapp-float=""
         tabIndex={hidden ? -1 : undefined}
         onFocus={() => {
           setFocused(true)

@@ -190,6 +190,23 @@ export const dictionary: Record<string, [string, string]> = {
     "Demostración con datos ficticios, sin integración bancaria activa y sin promesa de detectar todo fraude",
     "Demo with fictional data, no active bank integration and no promise to detect every fraud",
   ],
+  // Hero Sentinela (faltava no dicionario: ES mostrava portugues)
+  "Uma empresa de 3 dias pede": ["Una empresa de 3 días pide", "A 3-day-old company asks for"],
+  "Você pagaria?": ["¿La pagarías?", "Would you pay it?"],
+  "O PrimeX Sentinela junta os sinais de alerta de um Pix, dá uma nota de risco de 0 a 100 e mostra o motivo de cada ponto. Sua equipe decide: liberar, conferir ou reter.": [
+    "PrimeX Sentinela reúne las señales de alerta de un Pix, da una nota de riesgo de 0 a 100 y muestra el motivo de cada punto. Tu equipo decide: liberar, revisar o retener.",
+    "PrimeX Sentinela gathers the warning signs of a Pix payment, scores the risk from 0 to 100 and shows the reason for each point. Your team decides: release, review or hold.",
+  ],
+  "Para financeiro de empresas, cooperativas e fintechs.": [
+    "Para áreas financieras de empresas, cooperativas y fintechs.",
+    "For finance teams at companies, cooperatives and fintechs.",
+  ],
+  "Ver o caso suspeito": ["Ver el caso sospechoso", "See the suspicious case"],
+  "Precisa de um sistema para o seu processo?": [
+    "¿Necesitas un sistema para tu proceso?",
+    "Need a system for your process?",
+  ],
+  "Falar com a PrimeX": ["Hablar con PrimeX", "Talk to PrimeX"],
   "Produtos prontos": ["Productos listos", "Ready-made products"],
   Detalhes: ["Detalles", "Details"],
   "Dez soluções.": ["Diez soluciones.", "Ten solutions."],
@@ -201,23 +218,45 @@ export const dictionary: Record<string, [string, string]> = {
 
   // Produtos
   "Para quem empresta dinheiro e cobra no caderno ou na planilha": [
-    "Para quien presta dinero y cobra en el cuaderno o en la planilla",
+    "Para quien presta dinero y lleva las cuentas en un cuaderno o en una hoja de cálculo",
     "For people who lend money and track collections in a notebook or spreadsheet",
   ],
-  "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador.": [
-    "Control de clientes, préstamos, intereses, cuotas y vencimientos, con fila de cobro del día y mensaje listo para que lo revises y lo envíes por tu WhatsApp. ¿Quieres envío automático? Lo implementamos por la API oficial de Meta, con implementación y costos de uso por separado. Funciona en el celular y en la computadora.",
-    "Control of clients, loans, interest, installments and due dates, with a daily collection queue and messages ready for you to check and send from your WhatsApp. Want automatic sending? We set it up through Meta official API, with setup and usage costs priced separately. Works on phone and computer.",
+  "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador. Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso manual dos R$ 497 e da primeira mensalidade, se já cobrada, solicitado ao suporte.": [
+    "Controla clientes, préstamos, intereses, cuotas y vencimientos, con la lista de cobros del día y el mensaje ya redactado para revisarlo y enviarlo desde tu WhatsApp. ¿Quieres que se envíe solo? Implementamos el envío automático con la API oficial de Meta, con la puesta en marcha y los costos de uso por separado. Funciona en el celular y en la computadora. Garantía de 7 días calendario desde que termina la puesta en marcha guiada, confirmada por escrito en WhatsApp, con reembolso manual de R$ 497 y de la primera mensualidad, si ya se cobró, solicitándolo a soporte.",
+    "Control clients, loans, interest, installments and due dates, with a daily collection queue and messages ready for you to check and send from your WhatsApp. Want automatic sending? We set it up through Meta official API, with setup and usage costs priced separately. Works on phone and computer. 7-calendar-day guarantee from completion of the guided setup, confirmed in writing on WhatsApp, with a manual refund of the R$ 497 and the first monthly payment, if already charged, requested from support.",
+  ],
+  // Corpo do card Credores frase a frase (mobile quebra a descrição em
+  // parágrafos por frase; a entrada combinada acima só casa no desktop).
+  "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp.": [
+    "Controla clientes, préstamos, intereses, cuotas y vencimientos, con la lista de cobros del día y el mensaje ya redactado para revisarlo y enviarlo desde tu WhatsApp.",
+    "Control of clients, loans, interest, installments and due dates, with a daily collection queue and messages ready for you to check and send from your WhatsApp.",
+  ],
+  "Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte.": [
+    "¿Quieres que se envíe solo? Implementamos el envío automático con la API oficial de Meta, con la puesta en marcha y los costos de uso por separado.",
+    "Want automatic sending? We set it up through Meta official API, with setup and usage costs priced separately.",
+  ],
+  "Funciona no celular e no computador.": [
+    "Funciona en el celular y en la computadora.",
+    "Works on phone and computer.",
+  ],
+  "Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso manual dos R$ 497 e da primeira mensalidade, se já cobrada, solicitado ao suporte.": [
+    "Garantía de 7 días calendario desde que termina la puesta en marcha guiada, confirmada por escrito en WhatsApp, con reembolso manual de R$ 497 y de la primera mensualidad, si ya se cobró, solicitándolo a soporte.",
+    "7-calendar-day guarantee from completion of the guided setup, confirmed in writing on WhatsApp, with a manual refund of the R$ 497 and the first monthly payment, if already charged, requested from support.",
+  ],
+  "Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso manual dos R$ 497 e da primeira mensalidade, se já cobrada, solicitado ao suporte": [
+    "Garantía de 7 días calendario desde que termina la puesta en marcha guiada, confirmada por escrito en WhatsApp, con reembolso manual de R$ 497 y de la primera mensualidad, si ya se cobró, solicitándolo a soporte",
+    "7-calendar-day guarantee from completion of the guided setup, confirmed in writing on WhatsApp, with a manual refund of the R$ 497 and the first monthly payment, if already charged, requested from support",
   ],
   "Quem vence hoje e quem está atrasado, numa tela só": [
-    "Quién vence hoy y quién está atrasado, en una sola pantalla",
+    "Quién vence hoy y quién tiene pagos atrasados, en una sola pantalla",
     "Who is due today and who is overdue, on one screen",
   ],
   "Parcelas com juros, multa e mora calculados": [
-    "Cuotas con intereses, multa y mora calculados",
+    "Cuotas con intereses, multa y cargos por mora calculados",
     "Installments with interest, penalties and late fees calculated",
   ],
   "Pix copia-e-cola com o valor da parcela": [
-    "Pix copia y pega con el valor de la cuota",
+    "Pix copia y pega con el importe de la cuota",
     "Pix copy-and-paste with the installment amount",
   ],
   "Comprovantes, recibo em PDF e backup dos dados": [
@@ -228,8 +267,17 @@ export const dictionary: Record<string, [string, string]> = {
     "Prueba gratis por 7 días, sin tarjeta",
     "Free 7-day trial, no card required",
   ],
-  "R$ 497 único ou R$ 49/mês": ["R$ 497 único o R$ 49/mes", "R$ 497 one-time or R$ 49/month"],
-  "Conhecer e testar grátis": ["Conocer y probar gratis", "See it and try for free"],
+  "R$ 497 pelo aplicativo + R$ 49/mês de manutenção e atualizações": [
+    "R$ 497 por la app + R$ 49/mes de mantenimiento y actualizaciones",
+    "R$ 497 for the app + R$ 49/month for maintenance and updates",
+  ],
+  // Fragmentos do PriceText mobile (ProductsSection quebra o preço em spans).
+  "pelo aplicativo +": ["por la app +", "for the app +"],
+  "de manutenção e atualizações": [
+    "de mantenimiento y actualizaciones",
+    "for maintenance and updates",
+  ],
+  "Conhecer e testar grátis": ["Verla y probarla gratis", "See it and try for free"],
   "Para funerárias e planos assistenciais": [
     "Para funerarias y planes asistenciales",
     "For funeral homes and assistance plans",
@@ -1197,9 +1245,13 @@ export const dictionary: Record<string, [string, string]> = {
     "El mensaje ya viene redactado: se abre en tu WhatsApp, lo revisas y lo envías, sin escribir nada. ¿Quieres que salga solo? Implementamos el envío automático por la API oficial de Meta, con implementación y costos de uso por separado, sin robots no oficiales, respetando las políticas de Meta.",
     "The message comes pre-written: it opens in your WhatsApp, you check and send it, no typing. Want it to go out on its own? We implement automatic sending through Meta official API, with setup and usage costs priced separately — no unofficial bots, respecting Meta policies.",
   ],
-  "Teste grátis por 7 dias, sem cartão e sem taxa de implantação no plano mensal": [
-    "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación en el plan mensual",
-    "Free 7-day trial, no card required and no setup fee on the monthly plan",
+  "Teste grátis por 7 dias, sem cartão (um por e-mail)": [
+    "Prueba gratuita de 7 días, sin tarjeta (una por correo electrónico)",
+    "Free 7-day trial, no card required (one per email)",
+  ],
+  "Primeira mensalidade só 30 dias após a aprovação dos R$ 497": [
+    "La primera mensualidad se cobra 30 días después de aprobado el pago de R$ 497, no antes",
+    "First monthly payment only 30 days after approval of the R$ 497",
   ],
   "Teste grátis por 7 dias, sem cartão e sem taxa de implantação": [
     "Prueba gratis por 7 días, sin tarjeta y sin costo de implementación",

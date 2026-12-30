@@ -18,7 +18,9 @@ import {
   Check,
   ClipboardList,
   CreditCard,
+  Landmark,
   LayoutDashboard,
+  Lock,
   MessageCircle,
   Plug,
   Smartphone,
@@ -49,6 +51,27 @@ const t = {
     pt: "Olá! Vi o site da Decore Cortinas e quero um website sob medida da PrimeX.",
     es: "¡Hola! Vi el sitio de Decore Cortinas y quiero un sitio web a medida de PrimeX.",
     en: "Hi! I saw the Decore Cortinas website and I want a custom website from PrimeX.",
+  },
+  mesaEyebrow: { pt: "Exemplo real · Gestão pública", es: "Ejemplo real · Gestión pública", en: "Real example · Public sector" },
+  mesaLead: { pt: "Também desenvolvemos para órgãos públicos.", es: "También desarrollamos para organismos públicos.", en: "We also build for public-sector organizations." },
+  mesaText: {
+    pt: "Software de integração do controle interno, desenvolvido para apoiar uma rotina de fiscalização em prefeitura: a equipe registra o trabalho em lançamento manual assistido, confere antes do fechamento e acompanha os relatórios internos dos lançamentos registrados — sem planilha paralela. Não se integra automaticamente aos sistemas oficiais do órgão nem os substitui: trabalha ao lado deles, como ferramenta de apoio à organização interna.",
+    es: "Software de integración del control interno, desarrollado para apoyar una rutina de fiscalización en una municipalidad: el equipo registra el trabajo con carga manual asistida, lo verifica antes del cierre y sigue los informes internos de los registros cargados, sin planillas paralelas. No se integra automáticamente a los sistemas oficiales del organismo ni los reemplaza: trabaja junto a ellos, como herramienta de apoyo a la organización interna.",
+    en: "Internal-control integration software built to support a city hall inspection routine: the team records work through assisted manual entry, checks it before closing, and follows internal reports of the recorded entries — no parallel spreadsheets. It does not automatically integrate with or replace the agency's official systems: it works alongside them as a tool supporting internal organization.",
+  },
+  mesaB1: { pt: "Lançamento guiado para a equipe", es: "Carga guiada para el equipo", en: "Guided entry for the team" },
+  mesaB2: { pt: "Conferência antes do fechamento", es: "Verificación antes del cierre", en: "Checks before closing" },
+  mesaB3: { pt: "Relatórios dos lançamentos registrados", es: "Informes de los registros cargados", en: "Reports of the recorded entries" },
+  mesaNote: {
+    pt: "Sistema interno sob medida, sem venda nem demonstração pública — por isso não há link de entrada nesta página.",
+    es: "Sistema interno a medida, sin venta ni demostración pública, por lo que no hay enlace de ingreso en esta página.",
+    en: "A custom internal system, not for sale and with no public demo — which is why there is no sign-in link on this page.",
+  },
+  mesaCta: { pt: "Conversar no WhatsApp", es: "Hablar por WhatsApp", en: "Chat on WhatsApp" },
+  mesaWa: {
+    pt: "Olá! Vi a Mesa Fiscal no site da PrimeX e quero conversar sobre um sistema para órgão público.",
+    es: "¡Hola! Vi Mesa Fiscal en el sitio de PrimeX y quiero hablar sobre un sistema para un organismo público.",
+    en: "Hi! I saw Mesa Fiscal on the PrimeX website and I'd like to talk about a public-sector system.",
   },
   step1: { pt: "1 · Sua operação", es: "1 · Tu operación", en: "1 · Your operation" },
   step2: { pt: "2 · Onde trava hoje", es: "2 · Dónde se traba hoy", en: "2 · Where it gets stuck today" },
@@ -111,6 +134,15 @@ const OPS: Op[] = [
       { pt: "Tarefas, aprovações e responsáveis claros", es: "Tareas, aprobaciones y responsables claros", en: "Tasks, approvals and clear owners" },
       { pt: "Dono, equipe e cliente cada um no seu acesso", es: "Dueño, equipo y cliente, cada uno en su acceso", en: "Owner, team and client each with their own access" },
       { pt: "Relatório pronto, sem esperar o fim do mês", es: "Informe listo, sin esperar fin de mes", en: "Reports ready, no waiting for month-end" },
+    ],
+  },
+  {
+    id: "publico",
+    label: { pt: "Órgão público e fiscalização", es: "Organismo público y fiscalización", en: "Public sector and inspection" },
+    modules: [
+      { pt: "Lançamento manual assistido, guiado para a equipe", es: "Carga manual asistida, guiada para el equipo", en: "Assisted manual entry, guided for the team" },
+      { pt: "Conferência e responsáveis antes do fechamento", es: "Verificación y responsables antes del cierre", en: "Checks and owners before closing" },
+      { pt: "Relatório interno por período, sem planilha paralela", es: "Informe interno por período, sin planilla paralela", en: "Internal period reports, no parallel spreadsheet" },
     ],
   },
 ]
@@ -209,7 +241,12 @@ export default function ServicesSection() {
 
   const op = OPS.find((o) => o.id === opId) ?? OPS[0]
   const dor = DORES.find((d) => d.id === dorId) ?? DORES[0]
-  const modules = [...op.modules, dor.module]
+  const publicDor: L = {
+    pt: "Controle interno organizado, sem planilha paralela",
+    es: "Control interno organizado, sin planilla paralela",
+    en: "Organized internal control, no parallel spreadsheet",
+  }
+  const modules = [...op.modules, op.id === "publico" ? publicDor : dor.module]
 
   const chip = (active: boolean) =>
     `flex h-full min-h-[73px] w-full items-center justify-center rounded-2xl border-2 px-3 py-2 text-center text-sm leading-tight min-[360px]:min-h-[64px] md:min-h-[56px] md:w-auto md:rounded-full md:px-5 md:text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primex-green-text ${
@@ -253,12 +290,48 @@ export default function ServicesSection() {
           </div>
         </article>
 
+        <article id="orgaos-publicos" className="mt-4 scroll-mt-24 rounded-[24px] bg-primex-black p-5 text-primex-white md:mt-6 md:rounded-[28px] md:p-10">
+          <div className="grid min-w-0 gap-6 md:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primex-green-light md:text-xs">
+                <Landmark size={16} aria-hidden="true" className="shrink-0" />
+                {t.mesaEyebrow[lang]}
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight md:mt-3 md:text-3xl">Mesa Fiscal</h3>
+              <p className="mt-2 font-display text-lg font-bold leading-snug text-primex-green md:text-xl">{t.mesaLead[lang]}</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primex-gray-300 md:text-[15px]">{t.mesaText[lang]}</p>
+              <a
+                href={whatsappLink(t.mesaWa[lang])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primex-green px-6 text-center text-sm font-bold leading-tight text-primex-black transition-colors hover:bg-primex-green-hover sm:w-auto"
+              >
+                {t.mesaCta[lang]} <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+              </a>
+            </div>
+            <div className="min-w-0 lg:border-l lg:border-primex-gray-800 lg:pl-10">
+              <ul className="space-y-2.5">
+                {[t.mesaB1, t.mesaB2, t.mesaB3].map((b) => (
+                  <li key={b.pt} className="flex items-start gap-2.5 text-sm font-semibold leading-snug md:text-[15px]">
+                    <Check size={18} className="mt-0.5 shrink-0 text-primex-green" aria-hidden="true" />
+                    <span className="min-w-0">{b[lang]}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 flex items-start gap-2.5 border-t border-primex-gray-700 pt-4 text-[13px] leading-relaxed text-primex-gray-300 md:text-sm">
+                <Lock size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-primex-green" />
+                <span className="min-w-0">{t.mesaNote[lang]}</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
         <div className="mt-8 grid min-w-0 gap-4 md:mt-12 md:gap-6 lg:grid-cols-[1fr_0.9fr]">
           <div className="min-w-0 rounded-[24px] border border-primex-line bg-primex-white p-5 md:rounded-[28px] md:p-10">
             <p className="text-sm font-extrabold uppercase tracking-[0.14em]">{t.step1[lang]}</p>
             <div className="mt-3 grid auto-rows-fr grid-cols-2 gap-2 md:mt-4 md:flex md:flex-wrap md:gap-3" role="group" aria-label={t.step1[lang]}>
-              {OPS.map((o, oi) => (
-                <button key={o.id} type="button" aria-pressed={o.id === opId} onClick={() => setOpId(o.id)} className={`${chip(o.id === opId)}${oi === OPS.length - 1 ? " col-span-2 md:col-span-1" : ""}`}>
+              {OPS.map((o) => (
+                <button key={o.id} type="button" aria-pressed={o.id === opId} onClick={() => setOpId(o.id)} className={chip(o.id === opId)}>
                   {o.label[lang]}
                 </button>
               ))}

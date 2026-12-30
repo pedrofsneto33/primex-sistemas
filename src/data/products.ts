@@ -45,7 +45,7 @@ export const products: Product[] = [
     title: "PrimeX Credores",
     audience: "Para quem empresta dinheiro e cobra no caderno ou na planilha",
     description:
-      "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador.",
+      "Controle de clientes, empréstimos, juros, parcelas e vencimentos, com fila de cobrança do dia e mensagem pronta para você conferir e enviar pelo seu WhatsApp. Quer envio automático? Implementamos pela API oficial da Meta, com implementação e custos de uso à parte. Funciona no celular e no computador. Garantia de 7 dias corridos da conclusão da implantação acompanhada, confirmada por escrito no WhatsApp, com reembolso integral solicitado ao suporte.",
     features: [
       "Quem vence hoje e quem está atrasado, numa tela só",
       "Parcelas com juros, multa e mora calculados",

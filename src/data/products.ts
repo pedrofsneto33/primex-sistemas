@@ -198,7 +198,7 @@ export const products: Product[] = [
       "Clube de assinatura com corte reservado no agendamento e debitado só na conclusão, avaliações e histórico do cliente",
       "Instalável no celular, no Android e no iPhone",
     ],
-    price: "Teste grátis por 7 dias, sem cartão (um por e-mail) e sem taxa de implantação · R$ 49/mês para até 3 barbeiros · R$ 79/mês de 4 a 6 barbeiros",
+    price: "R$ 49/mês para até 3 barbeiros ou R$ 441/ano · R$ 79/mês de 4 a 6 barbeiros ou R$ 711/ano · Mais de 6 barbeiros sob consulta · Plano anual com 25% de desconto · Plano grátis para 1 profissional, até 50 agendamentos por mês · Teste grátis por 7 dias, sem cartão (um por e-mail) e sem taxa de implantação",
     ctaLabel: "Conhecer o Cadeira Cheia",
     ctaHref: "https://barbearia.primexsistemas.com",
     external: true,

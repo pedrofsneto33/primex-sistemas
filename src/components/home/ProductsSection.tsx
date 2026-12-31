@@ -32,7 +32,7 @@ const iconMap: Record<string, LucideIcon> = {
 }
 
 function PriceText({ text }: { text: string }) {
-  const parts = text.split(/(ou\s+R\$\s?[\d.,]+(?:\/mês)?|R\$\s?[\d.,]+(?:\/mês)?)/g).filter(Boolean)
+  const parts = text.split(/(ou\s+R\$\s?[\d.,]+(?:\/(?:mês|ano))?|R\$\s?[\d.,]+(?:\/(?:mês|ano))?)/g).filter(Boolean)
   return (
     <>
       {parts.map((part, index) =>

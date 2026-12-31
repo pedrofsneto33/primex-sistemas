@@ -509,12 +509,33 @@ export const dictionary: Record<string, [string, string]> = {
     "Instalable en el celular, en Android y en iPhone",
     "Installable on the phone, on Android and iPhone",
   ],
-  "R$ 49/mês para até 3 barbeiros": ["R$ 49/mes para hasta 3 barberos", "R$ 49/month for up to 3 barbers"],
-  "R$ 79/mês de 4 a 6 barbeiros": ["R$ 79/mes de 4 a 6 barberos", "R$ 79/month for 4 to 6 barbers"],
-  "R$ 49/mês para até 3 barbeiros · R$ 79/mês de 4 a 6 barbeiros": [
-    "R$ 49/mes para hasta 3 barberos · R$ 79/mes de 4 a 6 barberos",
-    "R$ 49/month for up to 3 barbers · R$ 79/month for 4 to 6 barbers",
+  "R$ 49/mês para até 3 barbeiros ou R$ 441/ano": [
+    "R$ 49/mes para hasta 3 barberos o R$ 441/año",
+    "R$ 49/month for up to 3 barbers or R$ 441/year",
   ],
+  "R$ 79/mês de 4 a 6 barbeiros ou R$ 711/ano": [
+    "R$ 79/mes de 4 a 6 barberos o R$ 711/año",
+    "R$ 79/month for 4 to 6 barbers or R$ 711/year",
+  ],
+  "Mais de 6 barbeiros sob consulta": [
+    "Más de 6 barberos: precio a consultar",
+    "More than 6 barbers: price on request",
+  ],
+  "Plano anual com 25% de desconto": [
+    "Plan anual con 25% de descuento",
+    "Annual plan with 25% discount",
+  ],
+  "Plano grátis para 1 profissional, até 50 agendamentos por mês": [
+    "Plan gratis para 1 profesional, hasta 50 agendamientos por mes",
+    "Free plan for 1 professional, up to 50 appointments per month",
+  ],
+  "Teste grátis por 7 dias, sem cartão (um por e-mail) e sem taxa de implantação": [
+    "Prueba gratuita de 7 días, sin tarjeta (una por correo electrónico) y sin costo de implementación",
+    "Free 7-day trial, no card required (one per email) and no setup fee",
+  ],
+  // Fragmentos do preço principal no mobile (PriceText quebra em spans):
+  "para até 3 barbeiros": ["para hasta 3 barberos", "for up to 3 barbers"],
+  "ou R$ 441/ano": ["o R$ 441/año", "or R$ 441/year"],
   "Conhecer o Cadeira Cheia": ["Conocer Cadeira Cheia", "See Cadeira Cheia"],
   "Ver exemplo de agendamento": ["Ver ejemplo de agendamiento", "See a booking example"],
   "Para lojas e escritórios de contabilidade": [

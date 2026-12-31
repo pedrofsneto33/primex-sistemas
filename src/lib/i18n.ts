@@ -107,6 +107,7 @@ function translatePattern(text: string, lang: Exclude<Lang, "pt">): string | nul
   // Unidades de preço e fragmentos recorrentes, mantendo os valores em R$.
   const out = text
     .replace(/\/mês/g, lang === "es" ? "/mes" : "/month")
+    .replace(/\/ano/g, lang === "es" ? "/año" : "/year")
     .replace(/min de leitura/g, lang === "es" ? "min de lectura" : "min read")
   if (out !== text) return out
   return null
